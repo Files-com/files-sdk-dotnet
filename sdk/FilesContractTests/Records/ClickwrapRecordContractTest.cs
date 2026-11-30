@@ -75,7 +75,7 @@ namespace FilesContractTests.Records
             Clickwrap created = await Simulator.Sdk(operation).Clickwraps.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["body"] = "string", ["use_with_bundles"] = "string", ["use_with_inboxes"] = "string", ["use_with_users"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Clickwrap.create", "name", "body", "use_with_bundles", "use_with_inboxes", "use_with_users");
+            Simulator.Kept(sent, record, "Clickwrap.create", "name", "body", "use_with_bundles", "use_with_inboxes", "use_with_users");
             AssertModel(record, created, "Clickwrap.create");
         }
 
@@ -121,7 +121,7 @@ namespace FilesContractTests.Records
             Clickwrap updated = await Simulator.Sdk(operation).Clickwraps.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["body"] = "string", ["use_with_bundles"] = "string", ["use_with_inboxes"] = "string", ["use_with_users"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Clickwrap.update", "name", "body", "use_with_bundles", "use_with_inboxes", "use_with_users");
+            Simulator.Kept(sent, now, "Clickwrap.update", "name", "body", "use_with_bundles", "use_with_inboxes", "use_with_users");
             AssertModel(now, updated, "Clickwrap.update");
         }
 

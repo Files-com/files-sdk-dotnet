@@ -25,6 +25,7 @@
   "successful_operations": 1,
   "failed_operations": 1,
   "definition": "example",
+  "application_actions": "example",
   "node_states": "example",
   "execution_nodes": [
     {
@@ -78,6 +79,7 @@
 * `successful_operations` / `SuccessfulOperations`  (Nullable<Int64>): Count of successful operations.
 * `failed_operations` / `FailedOperations`  (Nullable<Int64>): Count of failed operations.
 * `definition` / `Definition`  (object): Automation definition snapshot pinned by this run. For performance reasons, this is not provided when listing Automation runs.
+* `application_actions` / `ApplicationActions`  (object): Normalized application action metadata keyed by pinned action fingerprint.
 * `node_states` / `NodeStates`  (object): Status and execution stage for each node in this run. For performance reasons, this is not provided when listing Automation runs.
 * `execution_nodes` / `ExecutionNodes`  (AutomationExecutionNode[]): Execution status, timing, and bounded output summaries for each node. For performance reasons, this is not provided when listing Automation runs.
 * `journal_url` / `JournalUrl`  (string): Link to the run journal artifact.

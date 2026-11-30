@@ -70,7 +70,7 @@ namespace FilesContractTests.Records
             BundleRecipient created = await Simulator.Sdk(operation).BundleRecipients.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["bundle_id"] = "number", ["recipient"] = "string", ["name"] = "string", ["company"] = "string", ["note"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "BundleRecipient.create", "recipient", "name", "company", "note");
+            Simulator.Kept(sent, record, "BundleRecipient.create", "recipient", "name", "company", "note");
             AssertModel(record, created, "BundleRecipient.create");
         }
 

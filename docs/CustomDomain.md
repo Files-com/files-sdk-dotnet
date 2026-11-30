@@ -31,7 +31,7 @@
 * `available_to_all_workspaces` / `AvailableToAllWorkspaces`  (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `outbound_ip_addresses` / `OutboundIpAddresses`  (string[]): Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
 * `domain` / `Domain`  (string): Customer-owned domain name.
-* `destination` / `Destination`  (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `destination` / `Destination`  (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
 * `dns_status` / `DnsStatus`  (string): Current DNS verification status.
 * `ssl_certificate_id` / `SslCertificateId`  (Nullable<Int64>): Current SSL certificate ID.
 * `brick_managed` / `BrickManaged`  (bool): Is this domain's SSL certificate automatically managed and renewed by Files.com?
@@ -126,7 +126,7 @@ Task<CustomDomain> client.CustomDomains.CreateAsync(
 
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
-* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Required - Customer-owned domain name.
@@ -189,7 +189,7 @@ Task<CustomDomain> client.CustomDomains.UpdateAsync(
 * `id` (Nullable<Int64>): Required - Custom Domain ID.
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
-* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Customer-owned domain name.
@@ -250,7 +250,7 @@ When it succeeds, the object takes the attributes Files.com returns. The `Custom
 * `id` (Nullable<Int64>): Required - Custom Domain ID.
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
-* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Customer-owned domain name.

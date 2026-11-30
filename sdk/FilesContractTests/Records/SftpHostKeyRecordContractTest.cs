@@ -76,7 +76,7 @@ namespace FilesContractTests.Records
             SftpHostKey created = await Simulator.Sdk(operation).SftpHostKeys.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["active"] = "boolean", ["custom_domain_id"] = "number", ["name"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "SftpHostKey.create", "active", "custom_domain_id", "name");
+            Simulator.Kept(sent, record, "SftpHostKey.create", "active", "custom_domain_id", "name");
             AssertModel(record, created, "SftpHostKey.create");
         }
 
@@ -120,7 +120,7 @@ namespace FilesContractTests.Records
             SftpHostKey updated = await Simulator.Sdk(operation).SftpHostKeys.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["active"] = "boolean", ["custom_domain_id"] = "number", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "SftpHostKey.update", "active", "custom_domain_id", "name");
+            Simulator.Kept(sent, now, "SftpHostKey.update", "active", "custom_domain_id", "name");
             AssertModel(now, updated, "SftpHostKey.update");
         }
 

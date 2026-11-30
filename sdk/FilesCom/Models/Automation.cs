@@ -80,6 +80,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("definition", null);
             }
+            if (!this.attributes.ContainsKey("application_actions"))
+            {
+                this.attributes.Add("application_actions", null);
+            }
             if (!this.attributes.ContainsKey("destination_replace_from"))
             {
                 this.attributes.Add("destination_replace_from", null);
@@ -396,6 +400,16 @@ namespace FilesCom.Models
         {
             get { return (object)attributes["definition"]; }
             set { attributes["definition"] = value; unsaved.Add("definition"); }
+        }
+
+        /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        [JsonPropertyName("application_actions")]
+        public object ApplicationActions
+        {
+            get { return (object)attributes["application_actions"]; }
+            set { attributes["application_actions"] = value; unsaved.Add("application_actions"); }
         }
 
         /// <summary>
@@ -864,7 +878,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/automations/{System.Uri.EscapeDataString(attributes["id"].ToString())}/upgrade", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/automations/{System.Uri.EscapeDataString(parameters["id"].ToString())}/upgrade", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             Automation result = JsonUtil.DeserializeModelResponse<Automation>(responseJson, context, requestOptions);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
@@ -922,7 +936,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            await FilesClient.SendRequestAndDiscard(context, $"/automations/{System.Uri.EscapeDataString(attributes["id"].ToString())}/manual_run", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            await FilesClient.SendRequestAndDiscard(context, $"/automations/{System.Uri.EscapeDataString(parameters["id"].ToString())}/manual_run", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
         }
@@ -1210,7 +1224,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/automations/{System.Uri.EscapeDataString(attributes["id"].ToString())}", new HttpMethod("PATCH"), parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/automations/{System.Uri.EscapeDataString(parameters["id"].ToString())}", new HttpMethod("PATCH"), parameters, requestOptions, cancellationToken);
             Automation updated = JsonUtil.DeserializeModelResponse<Automation>(responseJson, context, requestOptions);
             // This object takes its own reading of the response, so that it shares no array or nested model with the
             // one returned, and a change to either leaves the other alone.
@@ -1280,7 +1294,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            await FilesClient.SendRequestAndDiscard(context, $"/automations/{System.Uri.EscapeDataString(attributes["id"].ToString())}", System.Net.Http.HttpMethod.Delete, parameters, requestOptions, cancellationToken);
+            await FilesClient.SendRequestAndDiscard(context, $"/automations/{System.Uri.EscapeDataString(parameters["id"].ToString())}", System.Net.Http.HttpMethod.Delete, parameters, requestOptions, cancellationToken);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
         }
@@ -1528,6 +1542,93 @@ namespace FilesCom.Models
             string responseJson = await FilesClient.SendStringRequest(context, $"/automations/{System.Uri.EscapeDataString(parameters["id"].ToString())}", System.Net.Http.HttpMethod.Get, parameters, options, cancellationToken);
 
             return JsonUtil.DeserializeModelResponse<Automation>(responseJson, context, options);
+        }
+
+        /// <summary>
+        /// Parameters:
+        ///   cursor - string - Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+        ///   per_page - int64 - Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
+        ///   application_key (required) - string - Application key returned by the Automation applications list.
+        /// </summary>
+        /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
+        /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
+        public static FilesList<AutomationApplicationAction> ListApplicationActions(
+
+            Dictionary<string, object> parameters = null,
+            Dictionary<string, object> options = null
+        )
+        {
+            return ListApplicationActionsCore(FilesClient.Instance, parameters, options);
+        }
+
+        internal static FilesList<AutomationApplicationAction> ListApplicationActionsCore(
+            FilesClient client,
+
+            Dictionary<string, object> parameters,
+            Dictionary<string, object> options
+        )
+        {
+            parameters = parameters != null ? parameters : new Dictionary<string, object>();
+            options = options != null ? options : new Dictionary<string, object>();
+            object parameterValue;
+
+            if (!parameters.TryGetValue("application_key", out parameterValue) || parameterValue == null)
+            {
+                throw new MissingParameterException("Parameter missing: application_key", "application_key");
+            }
+            if (parameters.TryGetValue("cursor", out parameterValue) && !(parameterValue is string))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: cursor is null, which cannot be sent" : "Bad parameter: cursor must be of type string", "cursor");
+            }
+            if (parameters.TryGetValue("per_page", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: per_page is null, which cannot be sent" : "Bad parameter: per_page must be of type Nullable<Int64>", "per_page");
+            }
+            if (parameters.TryGetValue("application_key", out parameterValue) && !(parameterValue is string))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: application_key is null, which cannot be sent" : "Bad parameter: application_key must be of type string", "application_key");
+            }
+
+            return new FilesList<AutomationApplicationAction>(client, $"/automations/application_actions", System.Net.Http.HttpMethod.Get, parameters, options);
+        }
+
+        /// <summary>
+        /// Parameters:
+        ///   cursor - string - Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+        ///   per_page - int64 - Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
+        /// </summary>
+        /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
+        /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
+        public static FilesList<AutomationApplication> ListApplications(
+
+            Dictionary<string, object> parameters = null,
+            Dictionary<string, object> options = null
+        )
+        {
+            return ListApplicationsCore(FilesClient.Instance, parameters, options);
+        }
+
+        internal static FilesList<AutomationApplication> ListApplicationsCore(
+            FilesClient client,
+
+            Dictionary<string, object> parameters,
+            Dictionary<string, object> options
+        )
+        {
+            parameters = parameters != null ? parameters : new Dictionary<string, object>();
+            options = options != null ? options : new Dictionary<string, object>();
+            object parameterValue;
+
+            if (parameters.TryGetValue("cursor", out parameterValue) && !(parameterValue is string))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: cursor is null, which cannot be sent" : "Bad parameter: cursor must be of type string", "cursor");
+            }
+            if (parameters.TryGetValue("per_page", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: per_page is null, which cannot be sent" : "Bad parameter: per_page must be of type Nullable<Int64>", "per_page");
+            }
+
+            return new FilesList<AutomationApplication>(client, $"/automations/applications", System.Net.Http.HttpMethod.Get, parameters, options);
         }
 
         /// <summary>

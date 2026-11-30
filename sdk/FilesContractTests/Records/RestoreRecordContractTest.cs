@@ -86,7 +86,7 @@ namespace FilesContractTests.Records
             Restore created = await Simulator.Sdk(operation).Restores.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["earliest_date"] = "string", ["prefix"] = "string", ["restoration_type"] = "string", ["restore_deleted_permissions"] = "boolean", ["restore_in_place"] = "boolean", ["update_timestamps"] = "boolean", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "Restore.create", "earliest_date", "prefix", "restoration_type", "restore_deleted_permissions", "restore_in_place", "update_timestamps", "workspace_id");
+            Simulator.Kept(sent, record, "Restore.create", "earliest_date", "prefix", "restoration_type", "restore_deleted_permissions", "restore_in_place", "update_timestamps", "workspace_id");
             AssertModel(record, created, "Restore.create");
         }
 

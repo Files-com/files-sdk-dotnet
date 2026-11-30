@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             EventTarget created = await Simulator.Sdk(operation).EventTargets.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["workspace_id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["enabled"] = "boolean", ["config"] = "object", ["target_type"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "EventTarget.create", "name", "workspace_id", "apply_to_all_workspaces", "enabled", "config", "target_type");
+            Simulator.Kept(sent, record, "EventTarget.create", "name", "workspace_id", "apply_to_all_workspaces", "enabled", "config", "target_type");
             AssertModel(record, created, "EventTarget.create");
         }
 
@@ -122,7 +122,7 @@ namespace FilesContractTests.Records
             EventTarget updated = await Simulator.Sdk(operation).EventTargets.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["enabled"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "EventTarget.update", "name", "workspace_id", "apply_to_all_workspaces", "enabled");
+            Simulator.Kept(sent, now, "EventTarget.update", "name", "workspace_id", "apply_to_all_workspaces", "enabled");
             AssertModel(now, updated, "EventTarget.update");
         }
 

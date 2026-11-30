@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             Permission created = await Simulator.Sdk(operation).Permissions.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["path"] = "string", ["group_id"] = "number", ["permission"] = "string", ["recursive"] = "boolean", ["partner_id"] = "number", ["user_id"] = "number", ["username"] = "string", ["group_name"] = "string", ["site_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "Permission.create", "path", "group_id", "permission", "recursive", "partner_id", "user_id", "username", "group_name", "site_id");
+            Simulator.Kept(sent, record, "Permission.create", "path", "group_id", "permission", "recursive", "partner_id", "user_id", "username", "group_name", "site_id");
             AssertModel(record, created, "Permission.create");
         }
 

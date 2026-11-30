@@ -95,7 +95,7 @@ namespace FilesContractTests.Records
             Notification created = await Simulator.Sdk(operation).Notifications.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["notify_on_copy"] = "boolean", ["notify_on_delete"] = "boolean", ["notify_on_download"] = "boolean", ["notify_on_move"] = "boolean", ["notify_on_upload"] = "boolean", ["notify_user_actions"] = "boolean", ["recursive"] = "boolean", ["send_interval"] = "string", ["subject"] = "string", ["message"] = "string", ["triggering_filenames"] = "array", ["triggering_group_ids"] = "array", ["triggering_user_ids"] = "array", ["trigger_by_share_recipients"] = "boolean", ["workspace_id"] = "number", ["group_id"] = "number", ["path"] = "string", ["username"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Notification.create", "user_id", "notify_on_copy", "notify_on_delete", "notify_on_download", "notify_on_move", "notify_on_upload", "notify_user_actions", "recursive", "send_interval", "subject", "message", "triggering_filenames", "triggering_group_ids", "triggering_user_ids", "trigger_by_share_recipients", "workspace_id", "group_id", "path", "username");
+            Simulator.Kept(sent, record, "Notification.create", "user_id", "notify_on_copy", "notify_on_delete", "notify_on_download", "notify_on_move", "notify_on_upload", "notify_user_actions", "recursive", "send_interval", "subject", "message", "triggering_filenames", "triggering_group_ids", "triggering_user_ids", "trigger_by_share_recipients", "workspace_id", "group_id", "path", "username");
             AssertModel(record, created, "Notification.create");
         }
 
@@ -151,7 +151,7 @@ namespace FilesContractTests.Records
             Notification updated = await Simulator.Sdk(operation).Notifications.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["notify_on_copy"] = "boolean", ["notify_on_delete"] = "boolean", ["notify_on_download"] = "boolean", ["notify_on_move"] = "boolean", ["notify_on_upload"] = "boolean", ["notify_user_actions"] = "boolean", ["recursive"] = "boolean", ["send_interval"] = "string", ["subject"] = "string", ["message"] = "string", ["triggering_filenames"] = "array", ["triggering_group_ids"] = "array", ["triggering_user_ids"] = "array", ["trigger_by_share_recipients"] = "boolean", ["workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Notification.update", "notify_on_copy", "notify_on_delete", "notify_on_download", "notify_on_move", "notify_on_upload", "notify_user_actions", "recursive", "send_interval", "subject", "message", "triggering_filenames", "triggering_group_ids", "triggering_user_ids", "trigger_by_share_recipients", "workspace_id");
+            Simulator.Kept(sent, now, "Notification.update", "notify_on_copy", "notify_on_delete", "notify_on_download", "notify_on_move", "notify_on_upload", "notify_user_actions", "recursive", "send_interval", "subject", "message", "triggering_filenames", "triggering_group_ids", "triggering_user_ids", "trigger_by_share_recipients", "workspace_id");
             AssertModel(now, updated, "Notification.update");
         }
 

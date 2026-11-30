@@ -76,7 +76,7 @@ namespace FilesContractTests.Records
             ExternalEvent created = await Simulator.Sdk(operation).ExternalEvents.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["status"] = "string", ["body"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ExternalEvent.create", "status", "body");
+            Simulator.Kept(sent, record, "ExternalEvent.create", "status", "body");
             AssertModel(record, created, "ExternalEvent.create");
         }
 

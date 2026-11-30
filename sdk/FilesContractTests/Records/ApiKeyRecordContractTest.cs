@@ -87,7 +87,7 @@ namespace FilesContractTests.Records
             ApiKey created = await Simulator.Sdk(operation).ApiKeys.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["description"] = "string", ["expires_at"] = "string", ["name"] = "string", ["aws_style_credentials"] = "boolean", ["permission_set"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ApiKey.create", "user_id", "description", "expires_at", "name", "aws_style_credentials", "permission_set", "workspace_id");
+            Simulator.Kept(sent, record, "ApiKey.create", "user_id", "description", "expires_at", "name", "aws_style_credentials", "permission_set", "workspace_id");
             AssertModel(record, created, "ApiKey.create");
         }
 
@@ -131,7 +131,7 @@ namespace FilesContractTests.Records
             ApiKey updated = await Simulator.Sdk(operation).ApiKeys.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["description"] = "string", ["expires_at"] = "string", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "ApiKey.update", "description", "expires_at", "name");
+            Simulator.Kept(sent, now, "ApiKey.update", "description", "expires_at", "name");
             AssertModel(now, updated, "ApiKey.update");
         }
 

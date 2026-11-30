@@ -944,7 +944,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            await FilesClient.SendRequestAndDiscard(context, $"/sso_strategies/{System.Uri.EscapeDataString(attributes["id"].ToString())}/sync", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            await FilesClient.SendRequestAndDiscard(context, $"/sso_strategies/{System.Uri.EscapeDataString(parameters["id"].ToString())}/sync", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
         }

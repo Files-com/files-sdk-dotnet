@@ -195,7 +195,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        /// Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
         /// </summary>
         [JsonPropertyName("destination")]
         public string Destination
@@ -281,7 +281,7 @@ namespace FilesCom.Models
         /// Parameters:
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
-        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.
@@ -300,7 +300,7 @@ namespace FilesCom.Models
         /// Parameters:
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
-        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.
@@ -362,7 +362,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/custom_domains/{System.Uri.EscapeDataString(attributes["id"].ToString())}", new HttpMethod("PATCH"), parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/custom_domains/{System.Uri.EscapeDataString(parameters["id"].ToString())}", new HttpMethod("PATCH"), parameters, requestOptions, cancellationToken);
             CustomDomain updated = JsonUtil.DeserializeModelResponse<CustomDomain>(responseJson, context, requestOptions);
             // This object takes its own reading of the response, so that it shares no array or nested model with the
             // one returned, and a change to either leaves the other alone.
@@ -432,7 +432,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            await FilesClient.SendRequestAndDiscard(context, $"/custom_domains/{System.Uri.EscapeDataString(attributes["id"].ToString())}", System.Net.Http.HttpMethod.Delete, parameters, requestOptions, cancellationToken);
+            await FilesClient.SendRequestAndDiscard(context, $"/custom_domains/{System.Uri.EscapeDataString(parameters["id"].ToString())}", System.Net.Http.HttpMethod.Delete, parameters, requestOptions, cancellationToken);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
         }
@@ -629,7 +629,7 @@ namespace FilesCom.Models
         /// Parameters:
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
-        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain (required) - string - Customer-owned domain name.
@@ -754,7 +754,7 @@ namespace FilesCom.Models
         /// Parameters:
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
-        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.

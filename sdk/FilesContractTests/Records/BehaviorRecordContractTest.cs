@@ -81,7 +81,7 @@ namespace FilesContractTests.Records
             Behavior created = await Simulator.Sdk(operation).Behaviors.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["disable_parent_folder_behavior"] = "boolean", ["recursive"] = "boolean", ["name"] = "string", ["description"] = "string", ["path"] = "string", ["behavior"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Behavior.create", "disable_parent_folder_behavior", "recursive", "name", "description", "path", "behavior");
+            Simulator.Kept(sent, record, "Behavior.create", "disable_parent_folder_behavior", "recursive", "name", "description", "path", "behavior");
             AssertModel(record, created, "Behavior.create");
         }
 
@@ -126,7 +126,7 @@ namespace FilesContractTests.Records
             Behavior updated = await Simulator.Sdk(operation).Behaviors.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["disable_parent_folder_behavior"] = "boolean", ["recursive"] = "boolean", ["name"] = "string", ["description"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Behavior.update", "disable_parent_folder_behavior", "recursive", "name", "description");
+            Simulator.Kept(sent, now, "Behavior.update", "disable_parent_folder_behavior", "recursive", "name", "description");
             AssertModel(now, updated, "Behavior.update");
         }
 

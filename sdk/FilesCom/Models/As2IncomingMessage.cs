@@ -667,7 +667,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/as2_incoming_messages/{System.Uri.EscapeDataString(attributes["id"].ToString())}/replay", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/as2_incoming_messages/{System.Uri.EscapeDataString(parameters["id"].ToString())}/replay", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             As2IncomingMessage result = JsonUtil.DeserializeModelResponse<As2IncomingMessage>(responseJson, context, requestOptions);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;

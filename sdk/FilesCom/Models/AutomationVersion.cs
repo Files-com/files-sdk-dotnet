@@ -72,6 +72,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("definition", null);
             }
+            if (!this.attributes.ContainsKey("application_actions"))
+            {
+                this.attributes.Add("application_actions", null);
+            }
         }
 
         /// <summary>
@@ -217,6 +221,17 @@ namespace FilesCom.Models
         }
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        [JsonInclude]
+        [JsonPropertyName("application_actions")]
+        public object ApplicationActions
+        {
+            get { return (object)attributes["application_actions"]; }
+            private set { attributes["application_actions"] = value; }
+        }
+
+        /// <summary>
         /// Restore an Automation v2 definition as a new current version
         /// </summary>
         /// <param name="parameters">The operation takes no parameters besides id, which this object supplies.</param>
@@ -257,7 +272,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_versions/{System.Uri.EscapeDataString(attributes["id"].ToString())}/restore", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_versions/{System.Uri.EscapeDataString(parameters["id"].ToString())}/restore", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             Automation result = JsonUtil.DeserializeModelResponse<Automation>(responseJson, context, requestOptions);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;

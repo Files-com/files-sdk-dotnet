@@ -70,7 +70,7 @@ namespace FilesContractTests.Records
             Request created = await Simulator.Sdk(operation).Requests.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["path"] = "string", ["destination"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "Request.create", "path", "destination");
+            Simulator.Kept(sent, record, "Request.create", "path", "destination");
             AssertModel(record, created, "Request.create");
         }
 

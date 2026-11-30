@@ -94,7 +94,7 @@ namespace FilesContractTests.Records
             AiTask created = await Simulator.Sdk(operation).AiTasks.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["description"] = "string", ["disabled"] = "boolean", ["holiday_region"] = "string", ["interval"] = "string", ["name"] = "string", ["path"] = "string", ["permission_set"] = "string", ["prompt"] = "string", ["recurring_day"] = "number", ["recurring_days"] = "array", ["schedule_id"] = "number", ["schedule_days_of_week"] = "array", ["schedule_interval_minutes"] = "number", ["schedule_time_zone"] = "string", ["schedule_times_of_day"] = "array", ["source"] = "string", ["trigger"] = "string", ["trigger_actions"] = "array", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "AiTask.create", "description", "disabled", "holiday_region", "interval", "name", "path", "permission_set", "prompt", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_time_zone", "schedule_times_of_day", "source", "trigger", "trigger_actions", "workspace_id");
+            Simulator.Kept(sent, record, "AiTask.create", "description", "disabled", "holiday_region", "interval", "name", "path", "permission_set", "prompt", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_time_zone", "schedule_times_of_day", "source", "trigger", "trigger_actions", "workspace_id");
             AssertModel(record, created, "AiTask.create");
         }
 
@@ -154,7 +154,7 @@ namespace FilesContractTests.Records
             AiTask updated = await Simulator.Sdk(operation).AiTasks.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["description"] = "string", ["disabled"] = "boolean", ["holiday_region"] = "string", ["interval"] = "string", ["name"] = "string", ["path"] = "string", ["permission_set"] = "string", ["prompt"] = "string", ["recurring_day"] = "number", ["recurring_days"] = "array", ["schedule_id"] = "number", ["schedule_days_of_week"] = "array", ["schedule_interval_minutes"] = "number", ["schedule_time_zone"] = "string", ["schedule_times_of_day"] = "array", ["source"] = "string", ["trigger"] = "string", ["trigger_actions"] = "array", ["workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "AiTask.update", "description", "disabled", "holiday_region", "interval", "name", "path", "permission_set", "prompt", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_time_zone", "schedule_times_of_day", "source", "trigger", "trigger_actions", "workspace_id");
+            Simulator.Kept(sent, now, "AiTask.update", "description", "disabled", "holiday_region", "interval", "name", "path", "permission_set", "prompt", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_time_zone", "schedule_times_of_day", "source", "trigger", "trigger_actions", "workspace_id");
             AssertModel(now, updated, "AiTask.update");
         }
 

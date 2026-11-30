@@ -74,7 +74,7 @@ namespace FilesContractTests.Records
             UserAdditionalEmailRecipient created = await Simulator.Sdk(operation).UserAdditionalEmailRecipients.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["email"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "UserAdditionalEmailRecipient.create", "user_id", "email");
+            Simulator.Kept(sent, record, "UserAdditionalEmailRecipient.create", "user_id", "email");
             AssertModel(record, created, "UserAdditionalEmailRecipient.create");
         }
 
@@ -116,7 +116,7 @@ namespace FilesContractTests.Records
             UserAdditionalEmailRecipient updated = await Simulator.Sdk(operation).UserAdditionalEmailRecipients.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["email"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "UserAdditionalEmailRecipient.update", "email");
+            Simulator.Kept(sent, now, "UserAdditionalEmailRecipient.update", "email");
             AssertModel(now, updated, "UserAdditionalEmailRecipient.update");
         }
 

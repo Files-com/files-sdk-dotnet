@@ -82,7 +82,7 @@ namespace FilesContractTests.Records
             CustomDomain created = await Simulator.Sdk(operation).CustomDomains.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "CustomDomain.create", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
+            Simulator.Kept(sent, record, "CustomDomain.create", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
             AssertModel(record, created, "CustomDomain.create");
         }
 
@@ -129,7 +129,7 @@ namespace FilesContractTests.Records
             CustomDomain updated = await Simulator.Sdk(operation).CustomDomains.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "CustomDomain.update", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
+            Simulator.Kept(sent, now, "CustomDomain.update", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
             AssertModel(now, updated, "CustomDomain.update");
         }
 

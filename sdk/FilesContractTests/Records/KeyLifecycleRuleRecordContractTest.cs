@@ -76,7 +76,7 @@ namespace FilesContractTests.Records
             KeyLifecycleRule created = await Simulator.Sdk(operation).KeyLifecycleRules.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["apply_to_all_workspaces"] = "boolean", ["expiration_days"] = "number", ["key_type"] = "string", ["inactivity_days"] = "number", ["name"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "KeyLifecycleRule.create", "apply_to_all_workspaces", "expiration_days", "key_type", "inactivity_days", "name", "workspace_id");
+            Simulator.Kept(sent, record, "KeyLifecycleRule.create", "apply_to_all_workspaces", "expiration_days", "key_type", "inactivity_days", "name", "workspace_id");
             AssertModel(record, created, "KeyLifecycleRule.create");
         }
 
@@ -123,7 +123,7 @@ namespace FilesContractTests.Records
             KeyLifecycleRule updated = await Simulator.Sdk(operation).KeyLifecycleRules.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["expiration_days"] = "number", ["key_type"] = "string", ["inactivity_days"] = "number", ["name"] = "string", ["workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "KeyLifecycleRule.update", "apply_to_all_workspaces", "expiration_days", "key_type", "inactivity_days", "name", "workspace_id");
+            Simulator.Kept(sent, now, "KeyLifecycleRule.update", "apply_to_all_workspaces", "expiration_days", "key_type", "inactivity_days", "name", "workspace_id");
             AssertModel(now, updated, "KeyLifecycleRule.update");
         }
 

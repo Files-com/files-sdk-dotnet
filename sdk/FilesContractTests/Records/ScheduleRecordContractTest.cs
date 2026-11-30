@@ -78,7 +78,7 @@ namespace FilesContractTests.Records
             Schedule created = await Simulator.Sdk(operation).Schedules.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["schedule_days_of_week"] = "array", ["schedule_times_of_day"] = "array", ["schedule_time_zone"] = "string", ["holiday_region"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Schedule.create", "name", "schedule_days_of_week", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
+            Simulator.Kept(sent, record, "Schedule.create", "name", "schedule_days_of_week", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
             AssertModel(record, created, "Schedule.create");
         }
 
@@ -124,7 +124,7 @@ namespace FilesContractTests.Records
             Schedule updated = await Simulator.Sdk(operation).Schedules.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["schedule_days_of_week"] = "array", ["schedule_times_of_day"] = "array", ["schedule_time_zone"] = "string", ["holiday_region"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Schedule.update", "name", "schedule_days_of_week", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
+            Simulator.Kept(sent, now, "Schedule.update", "name", "schedule_days_of_week", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
             AssertModel(now, updated, "Schedule.update");
         }
 

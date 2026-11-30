@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             EventChannel created = await Simulator.Sdk(operation).EventChannels.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["workspace_id"] = "number", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "EventChannel.create", "name", "workspace_id", "description", "enabled", "default_channel");
+            Simulator.Kept(sent, record, "EventChannel.create", "name", "workspace_id", "description", "enabled", "default_channel");
             AssertModel(record, created, "EventChannel.create");
         }
 
@@ -123,7 +123,7 @@ namespace FilesContractTests.Records
             EventChannel updated = await Simulator.Sdk(operation).EventChannels.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "EventChannel.update", "name", "workspace_id", "description", "enabled", "default_channel");
+            Simulator.Kept(sent, now, "EventChannel.update", "name", "workspace_id", "description", "enabled", "default_channel");
             AssertModel(now, updated, "EventChannel.update");
         }
 

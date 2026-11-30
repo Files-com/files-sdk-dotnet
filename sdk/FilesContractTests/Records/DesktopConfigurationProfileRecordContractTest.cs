@@ -74,7 +74,7 @@ namespace FilesContractTests.Records
             DesktopConfigurationProfile created = await Simulator.Sdk(operation).DesktopConfigurationProfiles.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["mount_mappings"] = "object", ["workspace_id"] = "number", ["use_for_all_users"] = "boolean", ["disable_drive_mounting"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "DesktopConfigurationProfile.create", "name", "mount_mappings", "workspace_id", "use_for_all_users", "disable_drive_mounting");
+            Simulator.Kept(sent, record, "DesktopConfigurationProfile.create", "name", "mount_mappings", "workspace_id", "use_for_all_users", "disable_drive_mounting");
             AssertModel(record, created, "DesktopConfigurationProfile.create");
         }
 
@@ -119,7 +119,7 @@ namespace FilesContractTests.Records
             DesktopConfigurationProfile updated = await Simulator.Sdk(operation).DesktopConfigurationProfiles.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["use_for_all_users"] = "boolean", ["disable_drive_mounting"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "DesktopConfigurationProfile.update", "name", "workspace_id", "use_for_all_users", "disable_drive_mounting");
+            Simulator.Kept(sent, now, "DesktopConfigurationProfile.update", "name", "workspace_id", "use_for_all_users", "disable_drive_mounting");
             AssertModel(now, updated, "DesktopConfigurationProfile.update");
         }
 

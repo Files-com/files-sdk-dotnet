@@ -45,6 +45,11 @@ namespace FilesCom
         public AppOperations Apps => new AppOperations(this);
 
         /// <summary>
+        /// ApplicationConnection operations that run with this client.
+        /// </summary>
+        public ApplicationConnectionOperations ApplicationConnections => new ApplicationConnectionOperations(this);
+
+        /// <summary>
         /// As2IncomingMessage operations that run with this client.
         /// </summary>
         public As2IncomingMessageOperations As2IncomingMessages => new As2IncomingMessageOperations(this);

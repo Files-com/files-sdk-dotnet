@@ -81,7 +81,7 @@ namespace FilesContractTests.Records
             GpgKey created = await Simulator.Sdk(operation).GpgKeys.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["partner_id"] = "number", ["name"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "GpgKey.create", "user_id", "partner_id", "name", "workspace_id");
+            Simulator.Kept(sent, record, "GpgKey.create", "user_id", "partner_id", "name", "workspace_id");
             AssertModel(record, created, "GpgKey.create");
         }
 
@@ -124,7 +124,7 @@ namespace FilesContractTests.Records
             GpgKey updated = await Simulator.Sdk(operation).GpgKeys.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["partner_id"] = "number", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "GpgKey.update", "partner_id", "name");
+            Simulator.Kept(sent, now, "GpgKey.update", "partner_id", "name");
             AssertModel(now, updated, "GpgKey.update");
         }
 

@@ -72,7 +72,7 @@ namespace FilesContractTests.Records
             MetadataCategory created = await Simulator.Sdk(operation).MetadataCategories.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["default_columns"] = "array" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "MetadataCategory.create", "name", "default_columns");
+            Simulator.Kept(sent, record, "MetadataCategory.create", "name", "default_columns");
             AssertModel(record, created, "MetadataCategory.create");
         }
 
@@ -115,7 +115,7 @@ namespace FilesContractTests.Records
             MetadataCategory updated = await Simulator.Sdk(operation).MetadataCategories.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["default_columns"] = "array" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "MetadataCategory.update", "name", "default_columns");
+            Simulator.Kept(sent, now, "MetadataCategory.update", "name", "default_columns");
             AssertModel(now, updated, "MetadataCategory.update");
         }
 

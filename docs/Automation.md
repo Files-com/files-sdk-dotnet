@@ -36,6 +36,7 @@
       }
     ]
   },
+  "application_actions": "example",
   "destination_replace_from": "example",
   "destination_replace_to": "example",
   "destinations": [
@@ -144,6 +145,7 @@
 * `deleted` / `Deleted`  (bool): Indicates if the automation has been deleted.
 * `description` / `Description`  (string): Description for the this Automation.
 * `definition` / `Definition`  (object): Automation v2 graph definition.
+* `application_actions` / `ApplicationActions`  (object): Normalized application action metadata keyed by pinned action fingerprint.
 * `destination_replace_from` / `DestinationReplaceFrom`  (string): If set, this string in the destination path will be replaced with the value in `destination_replace_to`.
 * `destination_replace_to` / `DestinationReplaceTo`  (string): If set, this string will replace the value `destination_replace_from` in the destination filename. You can use special patterns here.
 * `destinations` / `Destinations`  (string[]): Destination Paths
@@ -248,6 +250,63 @@ Task<Automation> client.Automations.FindAsync(
 ### Parameters
 
 * `id` (Nullable<Int64>): Required - Automation ID.
+
+
+---
+
+## List actions available for an Automation application
+
+```
+FilesList<AutomationApplicationAction> Automation.ListApplicationActions(
+    
+    Dictionary<string, object> parameters = null,
+    Dictionary<string, object> options = null
+)
+```
+
+With a client, which runs it with its own site and credentials:
+
+```
+FilesList<AutomationApplicationAction> client.Automations.ListApplicationActions(
+    
+    Dictionary<string, object> parameters = null,
+    Dictionary<string, object> options = null
+)
+```
+
+### Parameters
+
+* `cursor` (string): Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+* `per_page` (Nullable<Int64>): Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
+* `application_key` (string): Required - Application key returned by the Automation applications list.
+
+
+---
+
+## List applications available in the Automation builder
+
+```
+FilesList<AutomationApplication> Automation.ListApplications(
+    
+    Dictionary<string, object> parameters = null,
+    Dictionary<string, object> options = null
+)
+```
+
+With a client, which runs it with its own site and credentials:
+
+```
+FilesList<AutomationApplication> client.Automations.ListApplications(
+    
+    Dictionary<string, object> parameters = null,
+    Dictionary<string, object> options = null
+)
+```
+
+### Parameters
+
+* `cursor` (string): Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.
+* `per_page` (Nullable<Int64>): Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).
 
 
 ---

@@ -69,7 +69,7 @@ namespace FilesContractTests.Records
             InboxRecipient created = await Simulator.Sdk(operation).InboxRecipients.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["inbox_id"] = "number", ["recipient"] = "string", ["name"] = "string", ["company"] = "string", ["note"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "InboxRecipient.create", "recipient", "name", "company", "note");
+            Simulator.Kept(sent, record, "InboxRecipient.create", "recipient", "name", "company", "note");
             AssertModel(record, created, "InboxRecipient.create");
         }
 

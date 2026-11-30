@@ -83,7 +83,7 @@ namespace FilesContractTests.Records
             ActionNotificationExport created = await Simulator.Sdk(operation).ActionNotificationExports.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["workspace_id"] = "number", ["start_at"] = "string", ["end_at"] = "string", ["query_message"] = "string", ["query_request_method"] = "string", ["query_request_url"] = "string", ["query_status"] = "string", ["query_success"] = "boolean", ["query_path"] = "string", ["query_folder"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ActionNotificationExport.create", "workspace_id", "start_at", "end_at", "query_message", "query_request_method", "query_request_url", "query_status", "query_success", "query_path", "query_folder");
+            Simulator.Kept(sent, record, "ActionNotificationExport.create", "workspace_id", "start_at", "end_at", "query_message", "query_request_method", "query_request_url", "query_status", "query_success", "query_path", "query_folder");
             AssertModel(record, created, "ActionNotificationExport.create");
         }
 

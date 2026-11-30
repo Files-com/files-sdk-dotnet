@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             Secret created = await Simulator.Sdk(operation).Secrets.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["description"] = "string", ["secret_type"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Secret.create", "name", "description", "secret_type", "workspace_id");
+            Simulator.Kept(sent, record, "Secret.create", "name", "description", "secret_type", "workspace_id");
             AssertModel(record, created, "Secret.create");
         }
 
@@ -121,7 +121,7 @@ namespace FilesContractTests.Records
             Secret updated = await Simulator.Sdk(operation).Secrets.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["description"] = "string", ["secret_type"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Secret.update", "name", "description", "secret_type");
+            Simulator.Kept(sent, now, "Secret.update", "name", "description", "secret_type");
             AssertModel(now, updated, "Secret.update");
         }
 

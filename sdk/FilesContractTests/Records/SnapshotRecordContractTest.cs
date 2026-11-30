@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             Snapshot created = await Simulator.Sdk(operation).Snapshots.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["expires_at"] = "string", ["name"] = "string", ["workspace_id"] = "number", ["shared_workflow_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Snapshot.create", "expires_at", "name", "workspace_id", "shared_workflow_id");
+            Simulator.Kept(sent, record, "Snapshot.create", "expires_at", "name", "workspace_id", "shared_workflow_id");
             AssertModel(record, created, "Snapshot.create");
         }
 
@@ -120,7 +120,7 @@ namespace FilesContractTests.Records
             Snapshot updated = await Simulator.Sdk(operation).Snapshots.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["expires_at"] = "string", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Snapshot.update", "expires_at", "name");
+            Simulator.Kept(sent, now, "Snapshot.update", "expires_at", "name");
             AssertModel(now, updated, "Snapshot.update");
         }
 

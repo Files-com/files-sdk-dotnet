@@ -84,7 +84,7 @@ namespace FilesContractTests.Records
             UserLifecycleRule created = await Simulator.Sdk(operation).UserLifecycleRules.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["action"] = "string", ["apply_to_all_workspaces"] = "boolean", ["authentication_method"] = "string", ["group_ids"] = "array", ["inactivity_days"] = "number", ["include_site_admins"] = "boolean", ["include_folder_admins"] = "boolean", ["name"] = "string", ["notify_users"] = "boolean", ["partner_tag"] = "string", ["user_state"] = "string", ["user_tag"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "UserLifecycleRule.create", "action", "apply_to_all_workspaces", "authentication_method", "group_ids", "inactivity_days", "include_site_admins", "include_folder_admins", "name", "notify_users", "partner_tag", "user_state", "user_tag", "workspace_id");
+            Simulator.Kept(sent, record, "UserLifecycleRule.create", "action", "apply_to_all_workspaces", "authentication_method", "group_ids", "inactivity_days", "include_site_admins", "include_folder_admins", "name", "notify_users", "partner_tag", "user_state", "user_tag", "workspace_id");
             AssertModel(record, created, "UserLifecycleRule.create");
         }
 
@@ -138,7 +138,7 @@ namespace FilesContractTests.Records
             UserLifecycleRule updated = await Simulator.Sdk(operation).UserLifecycleRules.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["action"] = "string", ["apply_to_all_workspaces"] = "boolean", ["authentication_method"] = "string", ["group_ids"] = "array", ["inactivity_days"] = "number", ["include_site_admins"] = "boolean", ["include_folder_admins"] = "boolean", ["name"] = "string", ["notify_users"] = "boolean", ["partner_tag"] = "string", ["user_state"] = "string", ["user_tag"] = "string", ["workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "UserLifecycleRule.update", "action", "apply_to_all_workspaces", "authentication_method", "group_ids", "inactivity_days", "include_site_admins", "include_folder_admins", "name", "notify_users", "partner_tag", "user_state", "user_tag", "workspace_id");
+            Simulator.Kept(sent, now, "UserLifecycleRule.update", "action", "apply_to_all_workspaces", "authentication_method", "group_ids", "inactivity_days", "include_site_admins", "include_folder_admins", "name", "notify_users", "partner_tag", "user_state", "user_tag", "workspace_id");
             AssertModel(now, updated, "UserLifecycleRule.update");
         }
 

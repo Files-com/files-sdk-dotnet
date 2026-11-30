@@ -76,7 +76,7 @@ namespace FilesContractTests.Records
             DatabaseDestination created = await Simulator.Sdk(operation).DatabaseDestinations.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["provider"] = "string", ["config"] = "object", ["secret_id"] = "number", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "DatabaseDestination.create", "name", "provider", "config", "secret_id", "workspace_id");
+            Simulator.Kept(sent, record, "DatabaseDestination.create", "name", "provider", "config", "secret_id", "workspace_id");
             AssertModel(record, created, "DatabaseDestination.create");
         }
 
@@ -119,7 +119,7 @@ namespace FilesContractTests.Records
             DatabaseDestination updated = await Simulator.Sdk(operation).DatabaseDestinations.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["secret_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "DatabaseDestination.update", "name", "secret_id");
+            Simulator.Kept(sent, now, "DatabaseDestination.update", "name", "secret_id");
             AssertModel(now, updated, "DatabaseDestination.update");
         }
 

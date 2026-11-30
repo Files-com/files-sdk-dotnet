@@ -556,6 +556,7 @@ var bundle = await Bundle.Find(1L);
 
 var parameters = new Dictionary<string, object>();
 
+parameters.Add("path", "path");
 parameters.Add("recursive", true);
 
 await bundle.UpdateBundle(parameters);

@@ -87,7 +87,7 @@ namespace FilesContractTests.Records
             Group created = await Simulator.Sdk(operation).Groups.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["notes"] = "string", ["user_ids"] = "string", ["admin_ids"] = "string", ["ai_assistant_personality_id"] = "number", ["ftp_permission"] = "boolean", ["sftp_permission"] = "boolean", ["dav_permission"] = "boolean", ["restapi_permission"] = "boolean", ["s3_compatible_endpoint_permission"] = "boolean", ["desktop_configuration_profile_id"] = "number", ["integration_centric_profile_id"] = "number", ["allowed_ips"] = "string", ["name"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Group.create", "notes", "user_ids", "admin_ids", "ai_assistant_personality_id", "ftp_permission", "sftp_permission", "dav_permission", "restapi_permission", "s3_compatible_endpoint_permission", "desktop_configuration_profile_id", "integration_centric_profile_id", "allowed_ips", "name", "workspace_id");
+            Simulator.Kept(sent, record, "Group.create", "notes", "user_ids", "admin_ids", "ai_assistant_personality_id", "ftp_permission", "sftp_permission", "dav_permission", "restapi_permission", "s3_compatible_endpoint_permission", "desktop_configuration_profile_id", "integration_centric_profile_id", "allowed_ips", "name", "workspace_id");
             AssertModel(record, created, "Group.create");
         }
 
@@ -142,7 +142,7 @@ namespace FilesContractTests.Records
             Group updated = await Simulator.Sdk(operation).Groups.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["notes"] = "string", ["user_ids"] = "string", ["admin_ids"] = "string", ["ai_assistant_personality_id"] = "number", ["ftp_permission"] = "boolean", ["sftp_permission"] = "boolean", ["dav_permission"] = "boolean", ["restapi_permission"] = "boolean", ["s3_compatible_endpoint_permission"] = "boolean", ["desktop_configuration_profile_id"] = "number", ["integration_centric_profile_id"] = "number", ["allowed_ips"] = "string", ["name"] = "string", ["preferred_workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Group.update", "notes", "user_ids", "admin_ids", "ai_assistant_personality_id", "ftp_permission", "sftp_permission", "dav_permission", "restapi_permission", "s3_compatible_endpoint_permission", "desktop_configuration_profile_id", "integration_centric_profile_id", "allowed_ips", "name", "preferred_workspace_id");
+            Simulator.Kept(sent, now, "Group.update", "notes", "user_ids", "admin_ids", "ai_assistant_personality_id", "ftp_permission", "sftp_permission", "dav_permission", "restapi_permission", "s3_compatible_endpoint_permission", "desktop_configuration_profile_id", "integration_centric_profile_id", "allowed_ips", "name", "preferred_workspace_id");
             AssertModel(now, updated, "Group.update");
         }
 

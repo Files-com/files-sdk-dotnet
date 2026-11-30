@@ -469,6 +469,58 @@
         }
       }
     },
+    "ApplicationConnection": {
+      "type": "ApplicationConnection",
+      "operations_property": "ApplicationConnections",
+      "properties": {
+        "application_key": "ApplicationKey",
+        "authentication": "Authentication",
+        "created_at": "CreatedAt",
+        "id": "Id",
+        "name": "Name",
+        "origin": "Origin",
+        "secret_id": "SecretId",
+        "updated_at": "UpdatedAt",
+        "workspace_id": "WorkspaceId"
+      },
+      "operations": {
+        "DeleteApplicationConnectionsId": {
+          "method": "Delete",
+          "aliases": [
+            "Destroy"
+          ],
+          "route": "DELETE /application_connections/{id}"
+        },
+        "GetApplicationConnections": {
+          "method": "List",
+          "aliases": [
+            "All"
+          ],
+          "route": "GET /application_connections"
+        },
+        "GetApplicationConnectionsId": {
+          "method": "Find",
+          "aliases": [
+            "Get"
+          ],
+          "route": "GET /application_connections/{id}"
+        },
+        "PatchApplicationConnectionsId": {
+          "method": "Update",
+          "aliases": [
+
+          ],
+          "route": "PATCH /application_connections/{id}"
+        },
+        "PostApplicationConnections": {
+          "method": "Create",
+          "aliases": [
+
+          ],
+          "route": "POST /application_connections"
+        }
+      }
+    },
     "As2IncomingMessage": {
       "type": "As2IncomingMessage",
       "operations_property": "As2IncomingMessages",
@@ -723,6 +775,7 @@
       "properties": {
         "always_overwrite_size_matching_files": "AlwaysOverwriteSizeMatchingFiles",
         "always_serialize_jobs": "AlwaysSerializeJobs",
+        "application_actions": "ApplicationActions",
         "automation": "AutomationType",
         "converted_automation_id": "ConvertedAutomationId",
         "definition": "Definition",
@@ -774,6 +827,20 @@
         "workspace_id": "WorkspaceId"
       },
       "operations": {
+        "AutomationListApplicationActions": {
+          "method": "ListApplicationActions",
+          "aliases": [
+
+          ],
+          "route": "GET /automations/application_actions"
+        },
+        "AutomationListApplications": {
+          "method": "ListApplications",
+          "aliases": [
+
+          ],
+          "route": "GET /automations/applications"
+        },
         "AutomationManualRun": {
           "method": "ManualRun",
           "aliases": [
@@ -830,6 +897,33 @@
           ],
           "route": "POST /automations"
         }
+      }
+    },
+    "AutomationApplication": {
+      "type": "AutomationApplication",
+      "properties": {
+        "brand": "Brand",
+        "key": "Key",
+        "logo_url": "LogoUrl",
+        "name": "Name"
+      },
+      "operations": {
+      }
+    },
+    "AutomationApplicationAction": {
+      "type": "AutomationApplicationAction",
+      "properties": {
+        "application": "Application",
+        "authentication": "Authentication",
+        "description": "Description",
+        "fields": "Fields",
+        "fingerprint": "Fingerprint",
+        "key": "Key",
+        "name": "Name",
+        "origins": "Origins",
+        "output": "Output"
+      },
+      "operations": {
       }
     },
     "AutomationAuthoringSchema": {
@@ -901,6 +995,7 @@
       "type": "AutomationRun",
       "operations_property": "AutomationRuns",
       "properties": {
+        "application_actions": "ApplicationActions",
         "automation_id": "AutomationId",
         "automation_version_id": "AutomationVersionId",
         "cancel_requested_at": "CancelRequestedAt",
@@ -970,6 +1065,7 @@
       "operations_property": "AutomationVersions",
       "properties": {
         "api_key_id": "ApiKeyId",
+        "application_actions": "ApplicationActions",
         "automation_id": "AutomationId",
         "created_at": "CreatedAt",
         "definition": "Definition",

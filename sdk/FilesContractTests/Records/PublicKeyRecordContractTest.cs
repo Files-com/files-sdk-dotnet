@@ -83,7 +83,7 @@ namespace FilesContractTests.Records
             PublicKey created = await Simulator.Sdk(operation).PublicKeys.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["title"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "PublicKey.create", "user_id", "title");
+            Simulator.Kept(sent, record, "PublicKey.create", "user_id", "title");
             AssertModel(record, created, "PublicKey.create");
         }
 
@@ -124,7 +124,7 @@ namespace FilesContractTests.Records
             PublicKey updated = await Simulator.Sdk(operation).PublicKeys.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["title"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "PublicKey.update", "title");
+            Simulator.Kept(sent, now, "PublicKey.update", "title");
             AssertModel(now, updated, "PublicKey.update");
         }
 

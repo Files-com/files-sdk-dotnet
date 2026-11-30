@@ -72,7 +72,7 @@ namespace FilesContractTests.Records
             PartnerSiteRequest created = await Simulator.Sdk(operation).PartnerSiteRequests.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["host_partner_id"] = "number", ["guest_site_url"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "PartnerSiteRequest.create", "host_partner_id", "guest_site_url");
+            Simulator.Kept(sent, record, "PartnerSiteRequest.create", "host_partner_id", "guest_site_url");
             AssertModel(record, created, "PartnerSiteRequest.create");
         }
 

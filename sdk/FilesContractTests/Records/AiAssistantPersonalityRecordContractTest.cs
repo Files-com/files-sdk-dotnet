@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             AiAssistantPersonality created = await Simulator.Sdk(operation).AiAssistantPersonalities.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["system_prompt"] = "string", ["use_by_default"] = "boolean", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "AiAssistantPersonality.create", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id");
+            Simulator.Kept(sent, record, "AiAssistantPersonality.create", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id");
             AssertModel(record, created, "AiAssistantPersonality.create");
         }
 
@@ -123,7 +123,7 @@ namespace FilesContractTests.Records
             AiAssistantPersonality updated = await Simulator.Sdk(operation).AiAssistantPersonalities.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["system_prompt"] = "string", ["use_by_default"] = "boolean", ["workspace_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "AiAssistantPersonality.update", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id");
+            Simulator.Kept(sent, now, "AiAssistantPersonality.update", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id");
             AssertModel(now, updated, "AiAssistantPersonality.update");
         }
 

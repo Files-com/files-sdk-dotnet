@@ -77,7 +77,7 @@ namespace FilesContractTests.Records
             FormFieldSet created = await Simulator.Sdk(operation).FormFieldSets.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["title"] = "string", ["require_complete_metadata_capture"] = "boolean", ["skip_email"] = "boolean", ["skip_name"] = "boolean", ["skip_company"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "FormFieldSet.create", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company");
+            Simulator.Kept(sent, record, "FormFieldSet.create", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company");
             AssertModel(record, created, "FormFieldSet.create");
         }
 
@@ -123,7 +123,7 @@ namespace FilesContractTests.Records
             FormFieldSet updated = await Simulator.Sdk(operation).FormFieldSets.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["title"] = "string", ["require_complete_metadata_capture"] = "boolean", ["skip_email"] = "boolean", ["skip_name"] = "boolean", ["skip_company"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "FormFieldSet.update", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company");
+            Simulator.Kept(sent, now, "FormFieldSet.update", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company");
             AssertModel(now, updated, "FormFieldSet.update");
         }
 

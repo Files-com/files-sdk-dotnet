@@ -38,7 +38,6 @@ namespace FilesContractTests
         private static readonly Regex SdkUserAgent = new Regex(@"^Files\.com DOTNET SDK v[^\s()]+(?<metadata> \(files-sdk-meta/1; os=(?:windows|macos|linux|android|ios|freebsd|other|unknown); runtime=dotnet(?:/[0-9][A-Za-z0-9._+-]{0,47})?\))\z");
         private static readonly HttpClient http = new HttpClient(new HttpClientHandler { UseProxy = false, AllowAutoRedirect = false });
         private static readonly Lazy<Task<JsonObject>> inventory = new Lazy<Task<JsonObject>>(() => ControlAsync(HttpMethod.Get, "inventory"));
-        private static readonly Lazy<Task<JsonObject>> readiness = new Lazy<Task<JsonObject>>(() => ControlAsync(HttpMethod.Get, "ready"));
         // The SDK operation the running case called, or null while the case is in its setup. The cases run one at a time.
         private static string sdkOperation;
 
@@ -246,19 +245,12 @@ namespace FilesContractTests
             return json;
         }
 
-        // Each value a case sent for one of the record's fields, as the simulator keeps it (write-only values, which it
-        // never returns, aside).
-        public static async Task KeptAsync(Dictionary<string, object> values, JsonObject record, string what, params string[] fields)
+        // Each value a case sent for one of the record's fields, as the simulator keeps it.
+        public static void Kept(Dictionary<string, object> values, JsonObject record, string what, params string[] fields)
         {
-            Regex writeOnly = new Regex($"^(?:{(string)(await readiness.Value)["records"]["write_only"]})$");
             JsonObject sent = Json(values);
             foreach (KeyValuePair<string, JsonNode> pair in sent.Where(pair => fields.Contains(pair.Key)))
             {
-                if (writeOnly.IsMatch(pair.Key))
-                {
-                    Assert.IsFalse(record.ContainsKey(pair.Key), $"{what}: the write-only {pair.Key} is never returned");
-                    continue;
-                }
                 Assert.IsTrue(record.ContainsKey(pair.Key) && JsonNode.DeepEquals(pair.Value, record[pair.Key]), $"{what}: {pair.Key} kept as sent, {pair.Value?.ToJsonString()}: {record[pair.Key]?.ToJsonString() ?? "absent"}");
             }
         }

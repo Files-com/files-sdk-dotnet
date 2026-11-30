@@ -76,7 +76,7 @@ namespace FilesContractTests.Records
             BundleNotification created = await Simulator.Sdk(operation).BundleNotifications.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["bundle_id"] = "number", ["notify_user_id"] = "number", ["notify_on_registration"] = "boolean", ["notify_on_upload"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "BundleNotification.create", "bundle_id", "notify_user_id", "notify_on_registration", "notify_on_upload");
+            Simulator.Kept(sent, record, "BundleNotification.create", "bundle_id", "notify_user_id", "notify_on_registration", "notify_on_upload");
             AssertModel(record, created, "BundleNotification.create");
         }
 
@@ -119,7 +119,7 @@ namespace FilesContractTests.Records
             BundleNotification updated = await Simulator.Sdk(operation).BundleNotifications.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["notify_on_registration"] = "boolean", ["notify_on_upload"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "BundleNotification.update", "notify_on_registration", "notify_on_upload");
+            Simulator.Kept(sent, now, "BundleNotification.update", "notify_on_registration", "notify_on_upload");
             AssertModel(now, updated, "BundleNotification.update");
         }
 

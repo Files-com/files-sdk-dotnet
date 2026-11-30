@@ -73,7 +73,7 @@ namespace FilesContractTests.Records
             IntegrationCentricProfile created = await Simulator.Sdk(operation).IntegrationCentricProfiles.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["expected_remote_servers"] = "array", ["workspace_id"] = "number", ["use_for_all_users"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "IntegrationCentricProfile.create", "name", "expected_remote_servers", "workspace_id", "use_for_all_users");
+            Simulator.Kept(sent, record, "IntegrationCentricProfile.create", "name", "expected_remote_servers", "workspace_id", "use_for_all_users");
             AssertModel(record, created, "IntegrationCentricProfile.create");
         }
 
@@ -117,7 +117,7 @@ namespace FilesContractTests.Records
             IntegrationCentricProfile updated = await Simulator.Sdk(operation).IntegrationCentricProfiles.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["use_for_all_users"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "IntegrationCentricProfile.update", "name", "workspace_id", "use_for_all_users");
+            Simulator.Kept(sent, now, "IntegrationCentricProfile.update", "name", "workspace_id", "use_for_all_users");
             AssertModel(now, updated, "IntegrationCentricProfile.update");
         }
 

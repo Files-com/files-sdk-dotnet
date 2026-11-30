@@ -87,7 +87,7 @@ namespace FilesContractTests.Records
             PartnerChannel created = await Simulator.Sdk(operation).PartnerChannels.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["direction"] = "string", ["use_channel_root"] = "boolean", ["from_partner_folder_name"] = "string", ["from_partner_managed_folder_paths"] = "array", ["from_partner_route_path"] = "string", ["to_partner_folder_name"] = "string", ["to_partner_managed_folder_paths"] = "array", ["to_partner_route_path"] = "string", ["partner_id"] = "number", ["path"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "PartnerChannel.create", "direction", "use_channel_root", "from_partner_folder_name", "from_partner_managed_folder_paths", "from_partner_route_path", "to_partner_folder_name", "to_partner_managed_folder_paths", "to_partner_route_path", "partner_id", "path", "workspace_id");
+            Simulator.Kept(sent, record, "PartnerChannel.create", "direction", "use_channel_root", "from_partner_folder_name", "from_partner_managed_folder_paths", "from_partner_route_path", "to_partner_folder_name", "to_partner_managed_folder_paths", "to_partner_route_path", "partner_id", "path", "workspace_id");
             AssertModel(record, created, "PartnerChannel.create");
         }
 
@@ -137,7 +137,7 @@ namespace FilesContractTests.Records
             PartnerChannel updated = await Simulator.Sdk(operation).PartnerChannels.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["direction"] = "string", ["use_channel_root"] = "boolean", ["from_partner_folder_name"] = "string", ["from_partner_managed_folder_paths"] = "array", ["from_partner_route_path"] = "string", ["to_partner_folder_name"] = "string", ["to_partner_managed_folder_paths"] = "array", ["to_partner_route_path"] = "string", ["path"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "PartnerChannel.update", "direction", "use_channel_root", "from_partner_folder_name", "from_partner_managed_folder_paths", "from_partner_route_path", "to_partner_folder_name", "to_partner_managed_folder_paths", "to_partner_route_path", "path");
+            Simulator.Kept(sent, now, "PartnerChannel.update", "direction", "use_channel_root", "from_partner_folder_name", "from_partner_managed_folder_paths", "from_partner_route_path", "to_partner_folder_name", "to_partner_managed_folder_paths", "to_partner_route_path", "path");
             AssertModel(now, updated, "PartnerChannel.update");
         }
 

@@ -69,7 +69,7 @@ namespace FilesContractTests.Records
             GroupUser created = await Simulator.Sdk(operation).GroupUsers.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["group_id"] = "number", ["user_id"] = "number", ["admin"] = "boolean" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, record, "GroupUser.create", "group_id", "user_id", "admin");
+            Simulator.Kept(sent, record, "GroupUser.create", "group_id", "user_id", "admin");
             AssertModel(record, created, "GroupUser.create");
         }
 
@@ -100,7 +100,7 @@ namespace FilesContractTests.Records
             GroupUser updated = await Simulator.Sdk(operation).GroupUsers.UpdateAsync(1, sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["group_id"] = "number", ["user_id"] = "number", ["admin"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, null, Scope(), candidate => true);
-            await Simulator.KeptAsync(sent, now, "GroupUser.update", "group_id", "user_id", "admin");
+            Simulator.Kept(sent, now, "GroupUser.update", "group_id", "user_id", "admin");
             AssertModel(now, updated, "GroupUser.update");
         }
 

@@ -73,7 +73,7 @@ namespace FilesContractTests.Records
             HolidayCalendar created = await Simulator.Sdk(operation).HolidayCalendars.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["definition"] = "object", ["name"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "HolidayCalendar.create", "definition", "name");
+            Simulator.Kept(sent, record, "HolidayCalendar.create", "definition", "name");
             AssertModel(record, created, "HolidayCalendar.create");
         }
 
@@ -115,7 +115,7 @@ namespace FilesContractTests.Records
             HolidayCalendar updated = await Simulator.Sdk(operation).HolidayCalendars.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "HolidayCalendar.update", "name");
+            Simulator.Kept(sent, now, "HolidayCalendar.update", "name");
             AssertModel(now, updated, "HolidayCalendar.update");
         }
 

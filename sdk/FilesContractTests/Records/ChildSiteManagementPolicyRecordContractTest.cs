@@ -79,7 +79,7 @@ namespace FilesContractTests.Records
             ChildSiteManagementPolicy created = await Simulator.Sdk(operation).ChildSiteManagementPolicies.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["skip_child_site_ids"] = "array", ["child_site_ids"] = "array", ["default_policy"] = "boolean", ["policy_type"] = "string", ["name"] = "string", ["description"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ChildSiteManagementPolicy.create", "skip_child_site_ids", "child_site_ids", "default_policy", "policy_type", "name", "description");
+            Simulator.Kept(sent, record, "ChildSiteManagementPolicy.create", "skip_child_site_ids", "child_site_ids", "default_policy", "policy_type", "name", "description");
             AssertModel(record, created, "ChildSiteManagementPolicy.create");
         }
 
@@ -126,7 +126,7 @@ namespace FilesContractTests.Records
             ChildSiteManagementPolicy updated = await Simulator.Sdk(operation).ChildSiteManagementPolicies.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["skip_child_site_ids"] = "array", ["child_site_ids"] = "array", ["default_policy"] = "boolean", ["policy_type"] = "string", ["name"] = "string", ["description"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "ChildSiteManagementPolicy.update", "skip_child_site_ids", "child_site_ids", "default_policy", "policy_type", "name", "description");
+            Simulator.Kept(sent, now, "ChildSiteManagementPolicy.update", "skip_child_site_ids", "child_site_ids", "default_policy", "policy_type", "name", "description");
             AssertModel(now, updated, "ChildSiteManagementPolicy.update");
         }
 

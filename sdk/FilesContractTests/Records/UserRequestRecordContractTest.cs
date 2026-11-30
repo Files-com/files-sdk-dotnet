@@ -74,7 +74,7 @@ namespace FilesContractTests.Records
             UserRequest created = await Simulator.Sdk(operation).UserRequests.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["email"] = "string", ["details"] = "string", ["company"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "UserRequest.create", "name", "email", "details", "company");
+            Simulator.Kept(sent, record, "UserRequest.create", "name", "email", "details", "company");
             AssertModel(record, created, "UserRequest.create");
         }
 

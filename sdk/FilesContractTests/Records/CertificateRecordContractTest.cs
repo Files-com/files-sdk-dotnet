@@ -85,7 +85,7 @@ namespace FilesContractTests.Records
             Certificate created = await Simulator.Sdk(operation).Certificates.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["key_type"] = "string", ["certificate"] = "string", ["intermediates"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Certificate.create", "name", "key_type", "certificate", "intermediates");
+            Simulator.Kept(sent, record, "Certificate.create", "name", "key_type", "certificate", "intermediates");
             AssertModel(record, created, "Certificate.create");
         }
 
@@ -129,7 +129,7 @@ namespace FilesContractTests.Records
             Certificate updated = await Simulator.Sdk(operation).Certificates.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["intermediates"] = "string", ["certificate"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Certificate.update", "name", "intermediates", "certificate");
+            Simulator.Kept(sent, now, "Certificate.update", "name", "intermediates", "certificate");
             AssertModel(now, updated, "Certificate.update");
         }
 

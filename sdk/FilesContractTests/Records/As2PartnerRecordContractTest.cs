@@ -88,7 +88,7 @@ namespace FilesContractTests.Records
             As2Partner created = await Simulator.Sdk(operation).As2Partners.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["enable_dedicated_ips"] = "boolean", ["http_auth_username"] = "string", ["mdn_validation_level"] = "string", ["signature_validation_level"] = "string", ["server_certificate"] = "string", ["default_mime_type"] = "string", ["as2_station_id"] = "number", ["name"] = "string", ["uri"] = "string", ["public_certificate"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "As2Partner.create", "enable_dedicated_ips", "http_auth_username", "mdn_validation_level", "signature_validation_level", "server_certificate", "default_mime_type", "as2_station_id", "name", "uri", "public_certificate");
+            Simulator.Kept(sent, record, "As2Partner.create", "enable_dedicated_ips", "http_auth_username", "mdn_validation_level", "signature_validation_level", "server_certificate", "default_mime_type", "as2_station_id", "name", "uri", "public_certificate");
             AssertModel(record, created, "As2Partner.create");
         }
 
@@ -138,7 +138,7 @@ namespace FilesContractTests.Records
             As2Partner updated = await Simulator.Sdk(operation).As2Partners.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["enable_dedicated_ips"] = "boolean", ["http_auth_username"] = "string", ["mdn_validation_level"] = "string", ["signature_validation_level"] = "string", ["server_certificate"] = "string", ["default_mime_type"] = "string", ["name"] = "string", ["uri"] = "string", ["public_certificate"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "As2Partner.update", "enable_dedicated_ips", "http_auth_username", "mdn_validation_level", "signature_validation_level", "server_certificate", "default_mime_type", "name", "uri", "public_certificate");
+            Simulator.Kept(sent, now, "As2Partner.update", "enable_dedicated_ips", "http_auth_username", "mdn_validation_level", "signature_validation_level", "server_certificate", "default_mime_type", "name", "uri", "public_certificate");
             AssertModel(now, updated, "As2Partner.update");
         }
 

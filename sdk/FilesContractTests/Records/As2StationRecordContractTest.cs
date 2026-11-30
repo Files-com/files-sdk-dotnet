@@ -84,7 +84,7 @@ namespace FilesContractTests.Records
             As2Station created = await Simulator.Sdk(operation).As2Stations.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["workspace_id"] = "number", ["public_certificate"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "As2Station.create", "name", "workspace_id", "public_certificate");
+            Simulator.Kept(sent, record, "As2Station.create", "name", "workspace_id", "public_certificate");
             AssertModel(record, created, "As2Station.create");
         }
 
@@ -127,7 +127,7 @@ namespace FilesContractTests.Records
             As2Station updated = await Simulator.Sdk(operation).As2Stations.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["public_certificate"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "As2Station.update", "name", "public_certificate");
+            Simulator.Kept(sent, now, "As2Station.update", "name", "public_certificate");
             AssertModel(now, updated, "As2Station.update");
         }
 

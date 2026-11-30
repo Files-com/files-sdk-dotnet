@@ -120,6 +120,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("definition", null);
             }
+            if (!this.attributes.ContainsKey("application_actions"))
+            {
+                this.attributes.Add("application_actions", null);
+            }
             if (!this.attributes.ContainsKey("node_states"))
             {
                 this.attributes.Add("node_states", null);
@@ -413,6 +417,17 @@ namespace FilesCom.Models
         }
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        [JsonInclude]
+        [JsonPropertyName("application_actions")]
+        public object ApplicationActions
+        {
+            get { return (object)attributes["application_actions"]; }
+            private set { attributes["application_actions"] = value; }
+        }
+
+        /// <summary>
         /// Status and execution stage for each node in this run. For performance reasons, this is not provided when listing Automation runs.
         /// </summary>
         [JsonInclude]
@@ -511,7 +526,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_runs/{System.Uri.EscapeDataString(attributes["id"].ToString())}/rerun", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_runs/{System.Uri.EscapeDataString(parameters["id"].ToString())}/rerun", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             AutomationRun result = JsonUtil.DeserializeModelResponse<AutomationRun>(responseJson, context, requestOptions);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;
@@ -559,7 +574,7 @@ namespace FilesCom.Models
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
             Dictionary<string, object> requestOptions = DictionaryUtil.Copy(options);
-            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_runs/{System.Uri.EscapeDataString(attributes["id"].ToString())}/cancel", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
+            string responseJson = await FilesClient.SendStringRequest(context, $"/automation_runs/{System.Uri.EscapeDataString(parameters["id"].ToString())}/cancel", System.Net.Http.HttpMethod.Post, parameters, requestOptions, cancellationToken);
             AutomationRun result = JsonUtil.DeserializeModelResponse<AutomationRun>(responseJson, context, requestOptions);
             // This object's later operations go where this one went.
             origin = context.RelocatedOrigin;

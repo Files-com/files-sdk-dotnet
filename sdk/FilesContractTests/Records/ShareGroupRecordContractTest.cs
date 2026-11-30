@@ -73,7 +73,7 @@ namespace FilesContractTests.Records
             ShareGroup created = await Simulator.Sdk(operation).ShareGroups.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["notes"] = "string", ["name"] = "string", ["members"] = "array" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ShareGroup.create", "user_id", "notes", "name", "members");
+            Simulator.Kept(sent, record, "ShareGroup.create", "user_id", "notes", "name", "members");
             AssertModel(record, created, "ShareGroup.create");
         }
 
@@ -116,7 +116,7 @@ namespace FilesContractTests.Records
             ShareGroup updated = await Simulator.Sdk(operation).ShareGroups.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["notes"] = "string", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "ShareGroup.update", "notes", "name");
+            Simulator.Kept(sent, now, "ShareGroup.update", "notes", "name");
             AssertModel(now, updated, "ShareGroup.update");
         }
 

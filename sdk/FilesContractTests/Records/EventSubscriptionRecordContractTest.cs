@@ -82,7 +82,7 @@ namespace FilesContractTests.Records
             EventSubscription created = await Simulator.Sdk(operation).EventSubscriptions.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["event_channel_id"] = "number", ["workspace_id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["subject"] = "string", ["message"] = "string", ["message_only"] = "boolean", ["enabled"] = "boolean", ["event_types"] = "array", ["event_target_ids"] = "array" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "EventSubscription.create", "event_channel_id", "workspace_id", "apply_to_all_workspaces", "name", "subject", "message", "message_only", "enabled", "event_types", "event_target_ids");
+            Simulator.Kept(sent, record, "EventSubscription.create", "event_channel_id", "workspace_id", "apply_to_all_workspaces", "name", "subject", "message", "message_only", "enabled", "event_types", "event_target_ids");
             AssertModel(record, created, "EventSubscription.create");
         }
 
@@ -133,7 +133,7 @@ namespace FilesContractTests.Records
             EventSubscription updated = await Simulator.Sdk(operation).EventSubscriptions.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["event_channel_id"] = "number", ["workspace_id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["subject"] = "string", ["message"] = "string", ["message_only"] = "boolean", ["enabled"] = "boolean", ["event_types"] = "array", ["event_target_ids"] = "array" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "EventSubscription.update", "event_channel_id", "workspace_id", "apply_to_all_workspaces", "name", "subject", "message", "message_only", "enabled", "event_types", "event_target_ids");
+            Simulator.Kept(sent, now, "EventSubscription.update", "event_channel_id", "workspace_id", "apply_to_all_workspaces", "name", "subject", "message", "message_only", "enabled", "event_types", "event_target_ids");
             AssertModel(now, updated, "EventSubscription.update");
         }
 

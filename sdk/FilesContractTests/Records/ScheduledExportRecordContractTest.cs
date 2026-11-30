@@ -91,7 +91,7 @@ namespace FilesContractTests.Records
             ScheduledExport created = await Simulator.Sdk(operation).ScheduledExports.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["export_type"] = "string", ["user_id"] = "number", ["disabled"] = "boolean", ["trigger"] = "string", ["interval"] = "string", ["recurring_day"] = "number", ["recurring_days"] = "array", ["schedule_id"] = "number", ["schedule_days_of_week"] = "array", ["schedule_interval_minutes"] = "number", ["schedule_times_of_day"] = "array", ["schedule_time_zone"] = "string", ["holiday_region"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "ScheduledExport.create", "name", "export_type", "user_id", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
+            Simulator.Kept(sent, record, "ScheduledExport.create", "name", "export_type", "user_id", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
             AssertModel(record, created, "ScheduledExport.create");
         }
 
@@ -146,7 +146,7 @@ namespace FilesContractTests.Records
             ScheduledExport updated = await Simulator.Sdk(operation).ScheduledExports.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["export_type"] = "string", ["user_id"] = "number", ["disabled"] = "boolean", ["trigger"] = "string", ["interval"] = "string", ["recurring_day"] = "number", ["recurring_days"] = "array", ["schedule_id"] = "number", ["schedule_days_of_week"] = "array", ["schedule_interval_minutes"] = "number", ["schedule_times_of_day"] = "array", ["schedule_time_zone"] = "string", ["holiday_region"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "ScheduledExport.update", "name", "export_type", "user_id", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
+            Simulator.Kept(sent, now, "ScheduledExport.update", "name", "export_type", "user_id", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region");
             AssertModel(now, updated, "ScheduledExport.update");
         }
 

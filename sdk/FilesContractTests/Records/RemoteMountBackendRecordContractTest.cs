@@ -85,7 +85,7 @@ namespace FilesContractTests.Records
             RemoteMountBackend created = await Simulator.Sdk(operation).RemoteMountBackends.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["enabled"] = "boolean", ["fall"] = "number", ["health_check_enabled"] = "boolean", ["health_check_type"] = "string", ["interval"] = "number", ["priority"] = "number", ["remote_path"] = "string", ["rise"] = "number", ["canary_file_path"] = "string", ["remote_server_mount_id"] = "number", ["remote_server_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "RemoteMountBackend.create", "enabled", "fall", "health_check_enabled", "health_check_type", "interval", "priority", "remote_path", "rise", "canary_file_path", "remote_server_mount_id", "remote_server_id");
+            Simulator.Kept(sent, record, "RemoteMountBackend.create", "enabled", "fall", "health_check_enabled", "health_check_type", "interval", "priority", "remote_path", "rise", "canary_file_path", "remote_server_mount_id", "remote_server_id");
             AssertModel(record, created, "RemoteMountBackend.create");
         }
 
@@ -136,7 +136,7 @@ namespace FilesContractTests.Records
             RemoteMountBackend updated = await Simulator.Sdk(operation).RemoteMountBackends.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["enabled"] = "boolean", ["fall"] = "number", ["health_check_enabled"] = "boolean", ["health_check_type"] = "string", ["interval"] = "number", ["priority"] = "number", ["remote_path"] = "string", ["rise"] = "number", ["canary_file_path"] = "string", ["remote_server_id"] = "number" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "RemoteMountBackend.update", "enabled", "fall", "health_check_enabled", "health_check_type", "interval", "priority", "remote_path", "rise", "canary_file_path", "remote_server_id");
+            Simulator.Kept(sent, now, "RemoteMountBackend.update", "enabled", "fall", "health_check_enabled", "health_check_type", "interval", "priority", "remote_path", "rise", "canary_file_path", "remote_server_id");
             AssertModel(now, updated, "RemoteMountBackend.update");
         }
 

@@ -71,7 +71,7 @@ namespace FilesContractTests.Records
             Workspace created = await Simulator.Sdk(operation).Workspaces.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            await Simulator.KeptAsync(sent, record, "Workspace.create", "name");
+            Simulator.Kept(sent, record, "Workspace.create", "name");
             AssertModel(record, created, "Workspace.create");
         }
 
@@ -113,7 +113,7 @@ namespace FilesContractTests.Records
             Workspace updated = await Simulator.Sdk(operation).Workspaces.UpdateAsync((long)record["id"], sent);
             await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            await Simulator.KeptAsync(sent, now, "Workspace.update", "name");
+            Simulator.Kept(sent, now, "Workspace.update", "name");
             AssertModel(now, updated, "Workspace.update");
         }
 
