@@ -1,47 +1,16 @@
-﻿# Files.com .NET Client
+# Files.com .NET Client
 
-The Files.com .NET client library provides a direct, high performance integration to Files.com from applications using the .NET framework.
+The Files.com .NET SDK lets .NET applications manage files, folders, users, and other resources through the Files.com API.
 
-Files.com is the cloud-native, next-gen MFT, SFTP, and secure file-sharing platform that replaces brittle legacy servers with one always-on, secure fabric. Automate mission-critical file flows—across any cloud, protocol, or partner—while supporting human collaboration and eliminating manual work.
-
-With universal SFTP, AS2, HTTPS, and 50+ native connectors backed by military-grade encryption, Files.com unifies governance, visibility, and compliance in a single pane of glass.
-
-The content included here should be enough to get started, but please visit our
-[Developer Documentation Website](https://developers.files.com/net/) for the complete documentation.
+The [developer documentation](https://developers.files.com/net/) provides the complete API reference and additional guides for integrating the SDK into your application.
 
 Upgrading from FilesCom 1.x? See [Upgrading from FilesCom 1.x to 2.0](UPGRADING.md).
-
-## PowerShell
-
-FilesCom.PowerShell is a binary PowerShell module for Files.com, built on this SDK and distributed through NuGet.org
-rather than the PowerShell Gallery; if [its NuGet.org page](https://www.nuget.org/packages/FilesCom.PowerShell) lists
-no version, none has been published yet. It runs on PowerShell 7.4 or later (not Windows PowerShell 5.1) and bundles
-this SDK with every other .NET assembly it needs. Its version is its own, independent of this SDK's version.
-
-```powershell
-Register-PSResourceRepository -Name NuGetGallery -Uri https://api.nuget.org/v3/index.json
-Install-PSResource -Name FilesCom.PowerShell -Repository NuGetGallery -Version <version> -Scope CurrentUser
-Import-Module FilesCom.PowerShell -RequiredVersion <version>
-Get-Command -Module FilesCom.PowerShell
-```
-
-More:
-
-- [PowerShell guide](POWERSHELL.md): installing, updating, connecting, transfers and troubleshooting
-- [Installation](https://developers.files.com/powershell/overview/installation),
-  [introduction](https://developers.files.com/powershell/overview/introduction),
-  [authentication](https://developers.files.com/powershell/overview/authentication) and
-  [transfers](https://developers.files.com/powershell/overview/transfers) on developers.files.com
-- [Command reference](https://developers.files.com/powershell/commands)
-- [FilesCom.PowerShell on NuGet.org](https://www.nuget.org/packages/FilesCom.PowerShell)
 
 ## Introduction
 
 For integration choices and credential scope, start with [SDKs & APIs](https://www.files.com/docs/clients-and-protocols/sdks-and-apis). [Scripts, APIs & Application Workflows](https://www.files.com/docs/automated-workflows/scripts-apis-and-application-workflows) explains how to coordinate Files.com operations with the work your application owns.
 
-The Files.com .NET client library calls the Files.com API from .NET applications.
-
-Files.com customers use our .NET client library for directly working with files and folders as well as performing management tasks such as adding/removing users, onboarding counterparties, retrieving information about automations and more.
+The Files.com .NET SDK gives your application access to file and folder operations as well as administrative tasks, such as adding or removing users, onboarding partners and retrieving information about Automations.
 
 The .NET client library uses the Files.com REST API over HTTPS (port 443) for API requests and file transfers.
 
@@ -67,10 +36,7 @@ removed support for .NET Core, .NET 5, .NET 6 and .NET Framework 4.6.1 through 4
 
 #### Command Line Installation
 
-The Files.com client library can be installed on the command line using the ```dotnet``` command.  This method will retrieve a NuGet package
-from the https://www.nuget.org/ repository and install it into your project.
-
-To install the package:
+You can install the SDK from [NuGet](https://www.nuget.org/packages/FilesCom) by running the following `dotnet` command in your project:
 
 ```bash
 dotnet add package FilesCom
@@ -84,9 +50,7 @@ dotnet restore
 
 #### Visual Studio Installation
 
-The Files.com client library can also be installed using Visual Studio and the NuGet package manager.  In Visual Studio, click on "Manage Nuget Packages"
-under the "Project" menu.  On the "Browse" tab search for "FilesCom", and click on the FilesCom NuGet package.  In the right panel, click the "Install"
-button next to the version dropdown.
+In Visual Studio, choose Project > Manage NuGet Packages. On the Browse tab, search for `FilesCom`, select the FilesCom package and click Install next to the version dropdown.
 
 ##### Visual Studio Requirements
 
@@ -173,17 +137,11 @@ Don't forget to replace the placeholder, `YOUR_API_KEY`, with your actual API ke
 
 Create a session with the username and password of an active user. The session uses that user's permissions, including any delegated administrative access. [Workspaces](https://developers.files.com/net/overview/workspaces) describes account scope and administrative access.
 
-Sessions use the exact same session timeout settings as web interface sessions. When a
-session times out, simply create a new session and resume where you left off. This process is not
-automatically handled by our SDKs because we do not want to store password information in memory without
-your explicit consent.
+Sessions use the same timeout settings as sessions in the web interface. When a session expires, create a new one and use it to authenticate subsequent SDK calls. The SDK does not renew sessions automatically because doing so would require keeping your password in memory without your explicit consent.
 
 #### Logging In
 
-To create a session, the `create` method is called on the `Session` object with the user's username and
-password.
-
-This returns a session object that can be used to authenticate SDK method calls.
+To create a session, call `Session.Create()` with the user's username and password. The returned session object can be used to authenticate subsequent SDK calls.
 
 ```csharp title="Example Request"
 using FilesCom;
@@ -210,7 +168,7 @@ catch (FilesCom.SdkException e)
 
 #### Using a Session
 
-Once a session has been created, you can store the session globally, use the session per object, or use the session per request to authenticate SDK operations.
+Once you have created a session, you can configure it globally or use it to authenticate a particular object or request.
 
 ```csharp title="Example Request"
 using FilesCom;
@@ -246,7 +204,7 @@ catch (FilesCom.SdkException e)
 
 #### Logging Out
 
-User sessions can be ended calling the `destroy` method on the `session` object.
+To end the session used to authenticate a request, call `Session.Destroy()`.
 
 ```csharp title="Example Request"
 using FilesCom.Models;
@@ -366,10 +324,9 @@ await using FilesClient client = FilesClient.Create(config, transport);
 
 #### Base URL
 
-Set this to the full https:// URL of your Files.com subdomain (e.g. `https://MY-SUBDOMAIN.files.com`).
-This is not required in most cases, but one benefit of setting it is that it ensures that authentication failures will be logged to your site's API logs.  Without setting this, we won't know which site to associate the authentication failure with, and it won't be logged to your site's API logs.
-This is always required if your site is configured to disable global acceleration.
-This can also be set to use a mock server in development or CI.
+Setting a base URL is optional for most sites. Use your site's full HTTPS address, such as `https://MY-SUBDOMAIN.files.com`, to identify the site even when authentication fails. This allows those failures to appear in your site's API logs. Without a site-specific URL, Files.com cannot associate an authentication failure with your site or record it in those logs.
+
+You must set a site-specific base URL if your site has global acceleration disabled. You can also point the SDK at a mock server for development or CI.
 
 ```csharp title="Example setting"
 using FilesCom;
@@ -596,16 +553,11 @@ To sort the returned data, pass in the ```sort_by``` method argument.
 Each resource supports a unique set of valid sort fields and can only be sorted by one field at a
 time.
 
-The argument value is a C# ```Dictionary<string, string>``` object that has a property of the
-resource field name sort on and a value of either ```"asc"``` or ```"desc"``` to specify the sort
-order.
+Use a C# `Dictionary<string, string>` with the field name as its key and `"asc"` or `"desc"` as its value.
 
-#### Special note about the List Folder Endpoint
+#### Folder Listing Order
 
-For historical reasons, and to maintain compatibility
-with a variety of other cloud-based MFT and EFSS services, Folders will always be listed before Files
-when listing a Folder.  This applies regardless of the sorting parameters you provide.  These *will* be
-used, after the initial sort application of Folders before Files.
+Folder listings always place folders before files, regardless of the requested sort order. The sort parameters apply within each group. This preserves compatibility with the folder-first order used by other file-transfer and file-sharing services.
 
 ```csharp title="Sort Example"
 using FilesCom;
@@ -643,8 +595,7 @@ single field.
 Each resource supports a unique set of valid filter fields, filter combinations, and combinations of
 filters and sort fields.
 
-The passed in argument value is a C# ```Dictionary<string, string>``` object that has a property of
-the resource field name to filter on and a passed in value to use in the filter comparison.
+Use a C# `Dictionary<string, string>` with the field name as its key and the comparison value as its value.
 
 #### Filter Types
 
@@ -946,17 +897,9 @@ config.Language = "es";
 
 ## Errors
 
-The Files.com .NET SDK reports errors by throwing exceptions. There are many exception classes defined in the Files SDK that correspond
-to specific errors.
+The .NET SDK throws exceptions when an operation fails. SDK exceptions originate within the SDK, such as parameter validation or connection failures. API exceptions represent errors returned by the Files.com API and are grouped by error type. The exception class identifies the kind of failure, and its `Message` property provides further details.
 
-The raised exceptions come from two categories:
-
-1.  SDK Exceptions - errors that originate within the SDK
-2.  API Exceptions - errors that occur due to the response from the Files.com API.  These errors are grouped into common error types.
-
-Exception class names identify the error type. The exception's `Message` property provides error details.
-
-Use .NET exception handling to handle errors. Catch specific exception types before `SdkException`.
+Use standard .NET exception handling to respond to these errors. Handle the specific exception classes that need their own response first. You can then catch `SdkException` to handle any remaining SDK or API exceptions.
 
 ```csharp title="Example Error Handling"
 using FilesCom.Models;
@@ -1007,8 +950,7 @@ Exception
 
 #### API Errors
 
-API errors are errors returned by the Files.com API.  Each exception class inherits from an error group base class.
-The error group base class indicates a particular type of error.
+Each API exception class inherits from a base class for its error group. This lets you catch a specific error or handle the broader category through the group's base class.
 
 The class comes from the error type in the response, never from its HTTP status. If the SDK has no class for the returned error type, it throws the error group's exception class, including `NotFoundException`, or `ApiException` if the group is unknown. Every API exception
 has the response's `httpStatus`, `httpHeaders` and error details, such as `error` and `type`. Its `Message` removes URL user information, query strings and fragments from the error text because these can contain signed URL credentials. The `error` property retains the original text.
@@ -1294,10 +1236,7 @@ moving, however long it takes. To limit a whole operation, use a token that canc
 
 ## Pagination
 
-Certain API operations return lists of objects. When the number of objects in the list is large,
-the API will paginate the results.
-
-The Files.com .NET SDK provides several ways to load paginated lists.
+Some API operations divide large lists of results into pages. The .NET SDK provides several ways to work with those results: you can iterate lazily, load individual pages or collect the complete list in memory.
 
 Creating a list with `client.Folders.ListFor("/")` sends no request. Pages are requested when you load them. Every page comes from the client the list was made with. Lists made with static methods,
 such as `Folder.ListFor("/")`, use the default client.
@@ -2223,14 +2162,11 @@ Use `client.Transfers` for automatic tuning, progress, staged local downloads, s
 
 ## Logs
 
-A client logs through the `ILoggerFactory` its configuration names (`FilesConfiguration.LoggerFactory`, as
-Configuration describes), under categories named after the SDK's classes, all in the `FilesCom` namespace, such as
-`FilesCom.FilesApiService` and `FilesCom.Http.RetryPolicy`: the usual way for an application built on
-Microsoft.Extensions.Logging, or a host, and one that configures nothing global. Each client has its own, and
-`MinimumLogLevel` sets a level for one client alone. Messages are logged through the client of the operation that logs
-them; your own code, before and after an operation, including after opening a remote file to write, keeps its own
-logging. Logging never changes what an operation does: if the factory, `IsEnabled` or `Log` throws, that message is
-lost, and the operation goes on as it would have, with its own result or failure.
+To use your application's Microsoft.Extensions.Logging configuration, set `FilesConfiguration.LoggerFactory` to its `ILoggerFactory`. The SDK logs under categories named after its classes in the `FilesCom` namespace, such as `FilesCom.FilesApiService` and `FilesCom.Http.RetryPolicy`. Each client can have its own factory, and `MinimumLogLevel` filters that client's messages without changing other clients or global logging settings.
+
+SDK operations use the logger belonging to the client running them. This does not change your application's own logging before or after a call, including after you have opened a remote file for writing.
+
+Logging failures do not change the result of an SDK operation. If the logger factory, `IsEnabled` or `Log` throws an exception, the SDK discards that log message and continues the operation, which still returns its own result or failure.
 
 A client without a logger factory logs with [log4net](https://logging.apache.org/log4net/), under loggers of the same
 names, as the SDK always has. It logs nothing until your application configures log4net, and then goes wherever your
@@ -2329,3 +2265,27 @@ The source code is on [GitHub](https://github.com/Files-com/files-mock-server). 
 with Ruby and Bundler instead of Docker, follow the README's
 [Requirements](https://github.com/Files-com/files-mock-server#requirements) and
 [Local Ruby Usage](https://github.com/Files-com/files-mock-server#local-ruby-usage).
+
+## PowerShell
+
+FilesCom.PowerShell is a binary PowerShell module for Files.com, built on this SDK and distributed through NuGet.org
+rather than the PowerShell Gallery; if [its NuGet.org page](https://www.nuget.org/packages/FilesCom.PowerShell) lists
+no version, none has been published yet. It runs on PowerShell 7.4 or later (not Windows PowerShell 5.1) and bundles
+this SDK with every other .NET assembly it needs. Its version is its own, independent of this SDK's version.
+
+```powershell
+Register-PSResourceRepository -Name NuGetGallery -Uri https://api.nuget.org/v3/index.json
+Install-PSResource -Name FilesCom.PowerShell -Repository NuGetGallery -Version <version> -Scope CurrentUser
+Import-Module FilesCom.PowerShell -RequiredVersion <version>
+Get-Command -Module FilesCom.PowerShell
+```
+
+See the following guides and references:
+
+- [PowerShell guide](POWERSHELL.md): installing, updating, connecting, transfers and troubleshooting
+- [Installation](https://developers.files.com/powershell/overview/installation),
+  [introduction](https://developers.files.com/powershell/overview/introduction),
+  [authentication](https://developers.files.com/powershell/overview/authentication) and
+  [transfers](https://developers.files.com/powershell/overview/transfers) on developers.files.com
+- [Command reference](https://developers.files.com/powershell/commands)
+- [FilesCom.PowerShell on NuGet.org](https://www.nuget.org/packages/FilesCom.PowerShell)
