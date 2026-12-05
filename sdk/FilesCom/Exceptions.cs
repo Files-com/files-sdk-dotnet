@@ -1781,6 +1781,22 @@ namespace FilesCom
         { }
     }
     /// <summary>
+    /// An error response from Files.com whose error type is <c>not-authorized/forbidden</c> (Forbidden, HTTP 403).
+    /// </summary>
+    public partial class ForbiddenException : NotAuthorizedException
+    {
+        /// <summary>
+        /// Creates the exception for an error response of this type.
+        /// </summary>
+        /// <param name="message">The response's error text, or null.</param>
+        /// <param name="httpStatus">The response's HTTP status.</param>
+        /// <param name="responseError">The response's error, as it came.</param>
+        /// <param name="httpHeaders">The response's headers.</param>
+        public ForbiddenException(string message = null, int httpStatus = 0, ResponseError responseError = null, HttpHeaders httpHeaders = null)
+            : base(message, httpStatus, responseError, httpHeaders)
+        { }
+    }
+    /// <summary>
     /// An error response from Files.com whose error type is <c>not-authorized/full-permission-required</c> (Full Permission Required, HTTP 403).
     /// </summary>
     public partial class FullPermissionRequiredException : NotAuthorizedException
@@ -4028,6 +4044,7 @@ namespace FilesCom
             { "not-authorized/files-agent-failed-authorization", (message, httpStatus, responseError, httpHeaders) => new FilesAgentFailedAuthorizationException(message, httpStatus, responseError, httpHeaders) },
             { "not-authorized/folder-admin-or-billing-permission-required", (message, httpStatus, responseError, httpHeaders) => new FolderAdminOrBillingPermissionRequiredException(message, httpStatus, responseError, httpHeaders) },
             { "not-authorized/folder-admin-permission-required", (message, httpStatus, responseError, httpHeaders) => new FolderAdminPermissionRequiredException(message, httpStatus, responseError, httpHeaders) },
+            { "not-authorized/forbidden", (message, httpStatus, responseError, httpHeaders) => new ForbiddenException(message, httpStatus, responseError, httpHeaders) },
             { "not-authorized/full-permission-required", (message, httpStatus, responseError, httpHeaders) => new FullPermissionRequiredException(message, httpStatus, responseError, httpHeaders) },
             { "not-authorized/history-permission-required", (message, httpStatus, responseError, httpHeaders) => new HistoryPermissionRequiredException(message, httpStatus, responseError, httpHeaders) },
             { "not-authorized/in-app-ai-assistant-unavailable", (message, httpStatus, responseError, httpHeaders) => new InAppAiAssistantUnavailableException(message, httpStatus, responseError, httpHeaders) },
