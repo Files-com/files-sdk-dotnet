@@ -41,6 +41,18 @@ namespace FilesCom
                     return response;
                 }
 
+                int statusCode = (int)response.StatusCode;
+                bool redirectToGet = (statusCode == 301 || statusCode == 302) && redirectRequest.Method == HttpMethod.Post;
+                redirectToGet = redirectToGet || (statusCode == 303 && redirectRequest.Method != HttpMethod.Get && redirectRequest.Method != HttpMethod.Head);
+
+                // A redirect that keeps the method, such as a 307 or 308, sends the request body again. The body, which
+                // can hold a password, is never sent to another origin than the first request's: such a redirect is not
+                // followed, and its response is returned.
+                if (!redirectToGet && HasBody(redirectRequest) && !IsSameOrigin(request.RequestUri, redirectUri))
+                {
+                    return response;
+                }
+
                 redirectRequest.Headers.Remove("Authorization");
                 if (!IsSameOrigin(requestUri, redirectUri))
                 {
@@ -53,9 +65,6 @@ namespace FilesCom
                     RequestMarks.Set(redirectRequest, RequestMarks.CrossedOrigins);
                 }
 
-                int statusCode = (int)response.StatusCode;
-                bool redirectToGet = (statusCode == 301 || statusCode == 302) && redirectRequest.Method == HttpMethod.Post;
-                redirectToGet = redirectToGet || (statusCode == 303 && redirectRequest.Method != HttpMethod.Get && redirectRequest.Method != HttpMethod.Head);
                 if (redirectToGet)
                 {
                     redirectRequest.Method = HttpMethod.Get;
@@ -98,6 +107,13 @@ namespace FilesCom
             }
 #endif
             return clone;
+        }
+
+        // Whether request sends a body with content. A DELETE goes with an empty one (see FilesApiService.SendRequest),
+        // which carries nothing.
+        private static bool HasBody(HttpRequestMessage request)
+        {
+            return request.Content != null && request.Content.Headers.ContentLength != 0;
         }
 
         private static bool IsRedirect(HttpStatusCode statusCode)

@@ -309,6 +309,27 @@ namespace FilesTests
             Assert.AreEqual("https", handler.Requests[0].RequestUri.Scheme);
         }
 
+        // A 307 would send the request again, its body and the password in it included, to whatever origin it names.
+        [TestMethod]
+        public async Task TestDoesNotSendRequestBodyToAnotherOriginOnRedirect()
+        {
+            var handler = new RedirectingHttpMessageHandler(HttpStatusCode.TemporaryRedirect, "http://storage.example.test/sessions");
+            var service = new FilesApiService(new CapturingHttpClientFactory(handler, "http://api.example.test"));
+            var config = new FilesConfiguration
+            {
+                ApiKey = "my-key",
+                BaseUrl = "http://api.example.test"
+            };
+            new FilesClient(config);
+
+            await Assert.ThrowsExactlyAsync<ApiException>(() =>
+                service.SendRequest("/sessions", HttpMethod.Post, new Dictionary<string, object> { { "username", "bob" }, { "password", "secret" } }, new Dictionary<string, object>())
+            );
+
+            Assert.AreEqual(1, handler.Requests.Count, "The request was sent once, to the API's origin only.");
+            Assert.AreEqual("api.example.test", handler.Requests[0].RequestUri.Host);
+        }
+
         // Error bodies are decoded as HttpContent decodes text: by the declared charset, else by a byte order mark,
         // else as UTF-8. API, upload and download errors all read them the same way, and a transfer's answer that its
         // URL has expired, by its JSON type, too.
