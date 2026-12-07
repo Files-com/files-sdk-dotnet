@@ -158,7 +158,7 @@
 * `password` / `Password`  (string): Password for this bundle.
 * `form_field_set_id` / `FormFieldSetId`  (Nullable<Int64>): Id of Form Field Set to use with this bundle
 * `create_snapshot` / `CreateSnapshot`  (bool): If true, create a snapshot of this bundle's contents.
-* `finalize_snapshot` / `FinalizeSnapshot`  (bool): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+* `finalize_snapshot` / `FinalizeSnapshot`  (bool): Has no effect. A Share Link's snapshot is always finalized when the link is created.
 * `watermark_attachment_file` / `WatermarkAttachmentFile`  (FileAttachment): Preview watermark image applied to all bundle items.
 * `watermark_attachment_delete` / `WatermarkAttachmentDelete`  (bool): If true, will delete the file stored in watermark_attachment
 
@@ -262,7 +262,7 @@ Task<Bundle> client.Bundles.CreateAsync(
 * `create_snapshot` (bool): If true, create a snapshot of this bundle's contents.
 * `dont_separate_submissions_by_folder` (bool): Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 * `expires_at` (string): Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-* `finalize_snapshot` (bool): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+* `finalize_snapshot` (bool): Has no effect. A Share Link's snapshot is always finalized when the link is created.
 * `max_uses` (Nullable<Int64>): Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 * `group_id` (Nullable<Int64>): Owning group ID. If set, members of this group can view, edit, and share this Share Link.
 * `internal_name` (string): Internal name for identifying this Share Link.
@@ -355,7 +355,7 @@ Task<Bundle> client.Bundles.UpdateAsync(
 * `description` (string): Public description
 * `dont_separate_submissions_by_folder` (bool): Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 * `expires_at` (string): Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-* `finalize_snapshot` (bool): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+* `finalize_snapshot` (bool): Has no effect. A Share Link's snapshot is always finalized when the link is created.
 * `inbox_id` (Nullable<Int64>): ID of the associated inbox, if available.
 * `max_uses` (Nullable<Int64>): Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 * `group_id` (Nullable<Int64>): Owning group ID. If set, members of this group can view, edit, and share this Share Link.
@@ -523,7 +523,7 @@ When it succeeds, the object takes the attributes Files.com returns. The `Bundle
 * `description` (string): Public description
 * `dont_separate_submissions_by_folder` (bool): Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 * `expires_at` (string): Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-* `finalize_snapshot` (bool): If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+* `finalize_snapshot` (bool): Has no effect. A Share Link's snapshot is always finalized when the link is created.
 * `inbox_id` (Nullable<Int64>): ID of the associated inbox, if available.
 * `max_uses` (Nullable<Int64>): Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 * `group_id` (Nullable<Int64>): Owning group ID. If set, members of this group can view, edit, and share this Share Link.

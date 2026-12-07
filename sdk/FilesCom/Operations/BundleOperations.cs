@@ -140,7 +140,7 @@ namespace FilesCom.Operations
         ///   create_snapshot - boolean - If true, create a snapshot of this bundle's contents.
         ///   dont_separate_submissions_by_folder - boolean - Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         ///   expires_at - string - Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-        ///   finalize_snapshot - boolean - If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+        ///   finalize_snapshot - boolean - Has no effect. A Share Link's snapshot is always finalized when the link is created.
         ///   max_uses - int64 - Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         ///   group_id - int64 - Owning group ID. If set, members of this group can view, edit, and share this Share Link.
         ///   internal_name - string - Internal name for identifying this Share Link.
@@ -212,7 +212,7 @@ namespace FilesCom.Operations
         ///   description - string - Public description
         ///   dont_separate_submissions_by_folder - boolean - Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         ///   expires_at - string - Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-        ///   finalize_snapshot - boolean - If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+        ///   finalize_snapshot - boolean - Has no effect. A Share Link's snapshot is always finalized when the link is created.
         ///   inbox_id - int64 - ID of the associated inbox, if available.
         ///   max_uses - int64 - Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         ///   group_id - int64 - Owning group ID. If set, members of this group can view, edit, and share this Share Link.
