@@ -34,7 +34,7 @@ namespace FilesContractTests.Records
             List<JsonObject> made = new List<JsonObject>();
             for (int i = 0; i < count; i++)
             {
-                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["user_id"] = (Int64)7, ["description"] = "contract-description", ["expires_at"] = "2030-01-02T03:04:05Z", ["name"] = "contract-name", ["aws_style_credentials"] = true, ["permission_set"] = "none", ["workspace_id"] = (Int64)7 })));
+                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["user_id"] = (Int64)7, ["description"] = "contract-description", ["expires_at"] = "2030-01-02T03:04:05Z", ["name"] = "contract-name", ["aws_style_credentials"] = true, ["permission_set"] = "full", ["workspace_id"] = (Int64)7 })));
             }
             return Conform(made.ToArray());
         }
@@ -83,7 +83,7 @@ namespace FilesContractTests.Records
         {
             string operation = await Simulator.RecordOperationAsync("ApiKey", "create");
             await Simulator.ResetAsync();
-            Dictionary<string, object> sent = new Dictionary<string, object> { ["user_id"] = (Int64)7, ["description"] = "contract-description", ["expires_at"] = "2030-01-02T03:04:05Z", ["name"] = "contract-name", ["aws_style_credentials"] = true, ["permission_set"] = "none", ["workspace_id"] = (Int64)7 };
+            Dictionary<string, object> sent = new Dictionary<string, object> { ["user_id"] = (Int64)7, ["description"] = "contract-description", ["expires_at"] = "2030-01-02T03:04:05Z", ["name"] = "contract-name", ["aws_style_credentials"] = true, ["permission_set"] = "full", ["workspace_id"] = (Int64)7 };
             ApiKey created = await Simulator.Sdk(operation).ApiKeys.CreateAsync(sent);
             await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["user_id"] = "number", ["description"] = "string", ["expires_at"] = "string", ["name"] = "string", ["aws_style_credentials"] = "boolean", ["permission_set"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
