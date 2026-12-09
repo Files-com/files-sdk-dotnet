@@ -62,7 +62,7 @@ namespace FilesCom
                     why = "The request was not sent again: the answer named the address the request was sent to.";
                     break;
                 case RegionRelocationRefusal.NotAllowed:
-                    why = $"The request was not sent {target}: FilesConfiguration.RegionRelocation does not allow it. Automatic moves go only to HTTPS on port 443 with a public DNS name; RegionRelocationPolicy.OnlyBetween allows exact pairs of origins.";
+                    why = $"The request was not sent {target}: FilesConfiguration.RegionRelocation does not allow it. Automatic moves go only to files.com and its subdomains, over HTTPS on port 443. RegionRelocationPolicy.OnlyBetween allows exact pairs of origins, such as for a custom domain.";
                     break;
                 default:
                     why = $"The request was not sent {target}: moving takes one of the operation's retries, and it had none left.";

@@ -27,8 +27,9 @@ namespace FilesCom
     /// the servers it connected to before, or for other code;
     /// </description></item>
     /// <item><description>
-    /// the address it names is a DNS name or an HTTPS origin, with no path, on port 443, with a public DNS name, such
-    /// as the site's own domain, and is not the address already used;
+    /// the address it names is files.com or one of its subdomains, as a DNS name or an HTTPS origin with no path on
+    /// port 443, and is not the address already used. This keeps the request's credentials and body within Files.com.
+    /// Any other address, such as a custom domain, needs a pair listed with <see cref="OnlyBetween"/>.
     /// </description></item>
     /// <item><description>
     /// the operation has not moved already, and has a retry left: moving is one of the operation's
@@ -78,13 +79,13 @@ namespace FilesCom
         /// <param name="toOrigin">The origin Files.com must name, such as <c>https://files.example.eu:8443</c>.</param>
         /// <returns>A policy that allows this move only.</returns>
         /// <remarks>
-        /// A listed pair allows what <see cref="Automatic"/> never does: a port other than 443, a name that is not
-        /// public, an IP address or plain HTTP, as a development site may need, and an answer over a handler whose
-        /// certificate checks the client cannot see or that relaxes them, such as a shared handler, one of a type of
-        /// your own, one with a validation callback, or one whose chain policy waives a check or did since its first
-        /// request. Listing a pair states that both origins serve Files.com for the client's credentials: the answer
-        /// must still come from <paramref name="fromOrigin"/>, and not after a redirect to another origin, and the
-        /// move still takes a retry.
+        /// A listed pair allows what <see cref="Automatic"/> never does: an origin outside files.com and its subdomains,
+        /// such as a custom domain, a local name or an IP address, a port other than 443 or plain HTTP, as a development
+        /// site may need, and an answer over a handler whose certificate checks the client cannot see or that relaxes
+        /// them, such as a shared handler, one of a type of your own, one with a validation callback, or one whose chain
+        /// policy waives a check or did since its first request. Listing a pair states that both origins serve Files.com
+        /// for the client's credentials: the answer must still come from <paramref name="fromOrigin"/>, and not after a
+        /// redirect to another origin, and the move still takes a retry.
         /// </remarks>
         /// <exception cref="MissingParameterException">An origin is null.</exception>
         /// <exception cref="InvalidParameterException">
@@ -175,9 +176,9 @@ namespace FilesCom
         SameOrigin,
 
         /// <summary>
-        /// The policy does not move there: <see cref="RegionRelocationPolicy.Automatic"/> moves only to HTTPS on port
-        /// 443 with a public DNS name, and <see cref="RegionRelocationPolicy.OnlyBetween"/> only between the origins
-        /// it lists.
+        /// The policy does not move there: <see cref="RegionRelocationPolicy.Automatic"/> moves only to files.com and its
+        /// subdomains over HTTPS on port 443, and <see cref="RegionRelocationPolicy.OnlyBetween"/> only between the
+        /// origins it lists.
         /// </summary>
         NotAllowed,
 

@@ -22,10 +22,10 @@ namespace FilesTests
     [TestClass]
     public class RegionRelocationTest
     {
-        private const string App = "app.relocation-test.net";
-        private const string Eu = "eu.relocation-test.net";
-        private const string Other = "other.relocation-test.net";
-        private const string Impostor = "impostor.relocation-test.net";
+        private const string App = "app.relocation-test.files.com";
+        private const string Eu = "eu.relocation-test.files.com";
+        private const string Other = "other.relocation-test.files.com";
+        private const string Impostor = "impostor.relocation-test.files.com";
 
         // Files.com's former answer that the site is served from another region: plain text, which starts as it did.
         private const string FormerAnswer = "You have connected to a URL that does not serve this site.";
@@ -41,7 +41,7 @@ namespace FilesTests
         {
             authority = new TestCertificateAuthority("Relocation Test Authority");
             stranger = new TestCertificateAuthority("Stranger Authority");
-            trusted = authority.Issue(App, Eu, Other, "localhost");
+            trusted = authority.Issue(App, Eu, Other, "region.example.com", "localhost");
             untrusted = stranger.Issue(Impostor);
         }
 
@@ -69,8 +69,8 @@ namespace FilesTests
         [TestMethod]
         [Timeout(60000)]
         [DataRow(Eu)]
-        [DataRow("https://eu.relocation-test.net")]
-        [DataRow("https://EU.relocation-test.net:443/")]
+        [DataRow("https://eu.relocation-test.files.com")]
+        [DataRow("https://EU.relocation-test.files.com:443/")]
         public async Task TheOperationMovesAndWhatItReturnsStaysThere(string host)
         {
             sites.On(App, "PATCH /users/1", request => Mismatch(host));
@@ -84,7 +84,7 @@ namespace FilesTests
             {
                 user = await client.Users.UpdateAsync(1, new Dictionary<string, object> { { "name", "Moved" } });
 
-                CollectionAssert.Contains(logs.Lines("Retrying"), "Retrying PATCH /users after Files.com answered that the site is served from https://eu.relocation-test.net, at that address: retry 1 of 3, in 0 seconds");
+                CollectionAssert.Contains(logs.Lines("Retrying"), "Retrying PATCH /users after Files.com answered that the site is served from https://eu.relocation-test.files.com, at that address: retry 1 of 3, in 0 seconds");
             }
             await user.UnlockAsync();
             await client.Users.FindAsync(2);
@@ -175,8 +175,8 @@ namespace FilesTests
             {
                 LockoutRegionMismatchException error = await Assert.ThrowsExactlyAsync<LockoutRegionMismatchException>(() => client.Users.FindAsync(1));
                 Assert.AreEqual(RegionRelocationRefusal.RetriesExhausted, error.Refusal);
-                Assert.AreEqual("https://eu.relocation-test.net", error.RequestedOrigin);
-                StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.net: moving takes one of the operation's retries, and it had none left.");
+                Assert.AreEqual("https://eu.relocation-test.files.com", error.RequestedOrigin);
+                StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.files.com: moving takes one of the operation's retries, and it had none left.");
             }
             Assert.AreEqual(requests, sites.Received.Count);
         }
@@ -192,33 +192,36 @@ namespace FilesTests
             LockoutRegionMismatchException error = await Assert.ThrowsExactlyAsync<LockoutRegionMismatchException>(() => client.Users.FindAsync(1));
 
             Assert.AreEqual(RegionRelocationRefusal.AlreadyRelocated, error.Refusal);
-            Assert.AreEqual("https://other.relocation-test.net", error.RequestedOrigin);
+            Assert.AreEqual("https://other.relocation-test.files.com", error.RequestedOrigin);
             Assert.AreEqual(2, sites.Received.Count);
         }
 
         [TestMethod]
         [Timeout(60000)]
         [DataRow("", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("eu.relocation-test.net/api", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("https://eu.relocation-test.net/api", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("https://user@eu.relocation-test.net", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("https://eu.relocation-test.net?next=1", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("https://eu.relocation-test.net#top", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("//eu.relocation-test.net", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("eu.relocation-test.net:8443", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("ftp://eu.relocation-test.net", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("eu.relocation-test.net\\evil", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("eu.relocation-test.net.", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("eu%2erelocation-test.net", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow(" eu.relocation-test.net", null, RegionRelocationRefusal.InvalidHost)]
-        [DataRow("https://eu.relocation-test.net:8443", "https://eu.relocation-test.net:8443", RegionRelocationRefusal.NotAllowed)]
-        [DataRow("http://eu.relocation-test.net", "http://eu.relocation-test.net", RegionRelocationRefusal.NotAllowed)]
+        [DataRow("eu.relocation-test.files.com/api", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("https://eu.relocation-test.files.com/api", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("https://user@eu.relocation-test.files.com", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("https://eu.relocation-test.files.com?next=1", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("https://eu.relocation-test.files.com#top", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("//eu.relocation-test.files.com", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("eu.relocation-test.files.com:8443", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("ftp://eu.relocation-test.files.com", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("eu.relocation-test.files.com\\evil", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("eu.relocation-test.files.com.", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("eu%2erelocation-test.files.com", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow(" eu.relocation-test.files.com", null, RegionRelocationRefusal.InvalidHost)]
+        [DataRow("https://region.files.com:8443", "https://region.files.com:8443", RegionRelocationRefusal.NotAllowed)]
+        [DataRow("http://region.files.com", "http://region.files.com", RegionRelocationRefusal.NotAllowed)]
+        [DataRow("region.example.com", "https://region.example.com", RegionRelocationRefusal.NotAllowed)]
+        [DataRow("evilfiles.com", "https://evilfiles.com", RegionRelocationRefusal.NotAllowed)]
+        [DataRow("files.com.example.com", "https://files.com.example.com", RegionRelocationRefusal.NotAllowed)]
         [DataRow("localhost", "https://localhost", RegionRelocationRefusal.NotAllowed)]
         [DataRow("127.0.0.1", "https://127.0.0.1", RegionRelocationRefusal.NotAllowed)]
         [DataRow("files.test", "https://files.test", RegionRelocationRefusal.NotAllowed)]
         [DataRow("intranet", "https://intranet", RegionRelocationRefusal.NotAllowed)]
-        [DataRow("app.relocation-test.net", "https://app.relocation-test.net", RegionRelocationRefusal.SameOrigin)]
-        [DataRow("https://APP.relocation-test.net:443/", "https://app.relocation-test.net", RegionRelocationRefusal.SameOrigin)]
+        [DataRow("app.relocation-test.files.com", "https://app.relocation-test.files.com", RegionRelocationRefusal.SameOrigin)]
+        [DataRow("https://APP.relocation-test.files.com:443/", "https://app.relocation-test.files.com", RegionRelocationRefusal.SameOrigin)]
         public async Task AddressesThatAreNotAllowedAreRefused(string host, string origin, RegionRelocationRefusal refusal)
         {
             sites.On(App, "GET /users/1", request => Mismatch(host));
@@ -277,10 +280,10 @@ namespace FilesTests
             CollectionAssert.AreEqual(sites.Received[0].Body, sites.Received[1].Body, "The same body goes to the new address.");
             Assert.AreEqual("key-a", sites.Received[1].Headers["X-FilesAPI-Key"]);
             Assert.AreEqual(RegionRelocationRefusal.Disabled, error.Refusal);
-            Assert.AreEqual("https://eu.relocation-test.net", error.RequestedOrigin);
+            Assert.AreEqual("https://eu.relocation-test.files.com", error.RequestedOrigin);
             if (answer == "the former answer")
             {
-                Assert.AreEqual("HTTP request failed with code 403: Files.com answered that the site is served from another region. The request was not sent to https://eu.relocation-test.net: FilesConfiguration.RegionRelocation is Disabled.",
+                Assert.AreEqual("HTTP request failed with code 403: Files.com answered that the site is served from another region. The request was not sent to https://eu.relocation-test.files.com: FilesConfiguration.RegionRelocation is Disabled.",
                     error.Message, "The message does not quote the answer.");
             }
         }
@@ -325,11 +328,11 @@ namespace FilesTests
             LockoutRegionMismatchException error = await Assert.ThrowsExactlyAsync<LockoutRegionMismatchException>(() => client.Users.FindAsync(1));
 
             Assert.AreEqual(RegionRelocationRefusal.UntrustedIssuer, error.Refusal);
-            Assert.AreEqual("https://eu.relocation-test.net", error.RequestedOrigin);
+            Assert.AreEqual("https://eu.relocation-test.files.com", error.RequestedOrigin);
             string why = answer == "after a redirect" ? "the answer came after a redirect to another origin, not straight from the address the request was sent to."
-                : answer == "from another address" ? "the answer came from https://other.relocation-test.net, not from the address the request was sent to."
+                : answer == "from another address" ? "the answer came from https://other.relocation-test.files.com, not from the address the request was sent to."
                 : "the response did not say which request it answered, so the client cannot tell which address sent it.";
-            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.net: " + why);
+            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.files.com: " + why);
             Assert.IsFalse(sites.Received.Any(request => request.Host == Eu), "Nothing went to the address the answer named.");
             if (answer == "after a redirect")
             {
@@ -353,7 +356,7 @@ namespace FilesTests
             Assert.AreEqual(RegionRelocationRefusal.UntrustedIssuer, error.Refusal);
             Assert.AreEqual(401, error.httpStatus);
             Assert.AreEqual(Eu, error.data["host"].ToString());
-            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.net: the answer was HTTP 401, and Files.com names a site's address only in a 403.");
+            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.files.com: the answer was HTTP 401, and Files.com names a site's address only in a 403.");
             Assert.AreEqual(1, sites.Received.Count);
         }
 
@@ -373,9 +376,9 @@ namespace FilesTests
             Assert.AreEqual(RegionRelocationRefusal.UntrustedIssuer, error.Refusal);
             Assert.AreEqual(403, error.httpStatus);
             Assert.AreEqual(Eu, error.httpHeaders.GetValues("X-Files-Host").Single(), "The error keeps the answer's headers.");
-            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.net: the answer came over HTTPS through a handler the client does not see check certificates as .NET does: "
+            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.files.com: the answer came over HTTPS through a handler the client does not see check certificates as .NET does: "
                 + "a shared handler, one with a validation callback or a chain policy that waives a check, one of a type the client cannot inspect, or one that has sent a request with such settings. "
-                + "If both addresses serve Files.com for the client's credentials, RegionRelocationPolicy.OnlyBetween(\"https://app.relocation-test.net\", \"https://eu.relocation-test.net\") allows this move.");
+                + "If both addresses serve Files.com for the client's credentials, RegionRelocationPolicy.OnlyBetween(\"https://app.relocation-test.files.com\", \"https://eu.relocation-test.files.com\") allows this move.");
             Assert.AreEqual(1, user.Id);
             CollectionAssert.AreEqual(new[] { $"{App} GET /users/1?id=1", $"{App} GET /users/1?id=1", $"{Eu} GET /users/1?id=1" }, sites.Received.Select(request => request.ToString()).ToArray(),
                 string.Join(" | ", sites.Received));
@@ -391,30 +394,40 @@ namespace FilesTests
             LockoutRegionMismatchException error = await Assert.ThrowsExactlyAsync<LockoutRegionMismatchException>(() => client.Users.FindAsync(1));
 
             Assert.AreEqual(RegionRelocationRefusal.Disabled, error.Refusal);
-            Assert.AreEqual("https://eu.relocation-test.net", error.RequestedOrigin);
+            Assert.AreEqual("https://eu.relocation-test.files.com", error.RequestedOrigin);
             Assert.AreEqual(Eu, error.data["host"].ToString(), "The error keeps what Files.com sent.");
-            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.net: FilesConfiguration.RegionRelocation is Disabled.");
+            StringAssert.EndsWith(error.Message, "The request was not sent to https://eu.relocation-test.files.com: FilesConfiguration.RegionRelocation is Disabled.");
             Assert.AreEqual(1, sites.Received.Count);
         }
 
+        // A listed pair moves an operation where Automatic does not, such as to another port or a custom domain, and
+        // only between its origins: an address at files.com that no pair lists is refused.
         [TestMethod]
         [Timeout(60000)]
         public async Task OnlyBetweenMovesBetweenItsPairsAlone()
         {
-            sites.On(App, "GET /users/1", request => Mismatch("https://eu.relocation-test.net:8443"));
+            sites.On(App, "GET /users/1", request => Mismatch("https://eu.relocation-test.files.com:8443"));
             sites.On(App, "GET /users/2", request => Mismatch(Other));
-            sites.On("eu.relocation-test.net:8443", "GET /users/1", request => Answer.Json("{\"id\":1}"));
-            RegionRelocationPolicy policy = RegionRelocationPolicy.OnlyBetween($"https://{App}", "https://eu.relocation-test.net:8443")
-                .OrBetween($"https://{Other}", $"https://{App}");
+            sites.On(App, "GET /users/3", request => Mismatch("region.example.com"));
+            sites.On("eu.relocation-test.files.com:8443", "GET /users/1", request => Answer.Json("{\"id\":1}"));
+            sites.On("region.example.com", "GET /users/3", request => Answer.Json("{\"id\":3}"));
+            RegionRelocationPolicy policy = RegionRelocationPolicy.OnlyBetween($"https://{App}", "https://eu.relocation-test.files.com:8443")
+                .OrBetween($"https://{Other}", $"https://{App}")
+                .OrBetween($"https://{App}", "https://region.example.com");
             FilesClient client = Client(policy: policy);
 
             User user = await client.Users.FindAsync(1);
             LockoutRegionMismatchException error = await Assert.ThrowsExactlyAsync<LockoutRegionMismatchException>(() => client.Users.FindAsync(2));
+            User custom = await client.Users.FindAsync(3);
 
             Assert.AreEqual(1, user.Id);
             Assert.AreEqual(RegionRelocationRefusal.NotAllowed, error.Refusal);
-            Assert.AreEqual("OnlyBetween(https://app.relocation-test.net -> https://eu.relocation-test.net:8443, https://other.relocation-test.net -> https://app.relocation-test.net)", policy.ToString());
-            Assert.AreEqual("fromOrigin", Assert.ThrowsExactly<InvalidParameterException>(() => RegionRelocationPolicy.OnlyBetween("https://app.relocation-test.net/api", "https://eu.relocation-test.net")).ParamName);
+            Assert.AreEqual(3, custom.Id);
+            Assert.AreEqual(
+                "OnlyBetween(https://app.relocation-test.files.com -> https://eu.relocation-test.files.com:8443, https://other.relocation-test.files.com -> https://app.relocation-test.files.com, "
+                + "https://app.relocation-test.files.com -> https://region.example.com)",
+                policy.ToString());
+            Assert.AreEqual("fromOrigin", Assert.ThrowsExactly<InvalidParameterException>(() => RegionRelocationPolicy.OnlyBetween("https://app.relocation-test.files.com/api", "https://eu.relocation-test.files.com")).ParamName);
             Assert.ThrowsExactly<InvalidOperationException>(() => RegionRelocationPolicy.Automatic.OrBetween($"https://{App}", $"https://{Eu}"));
         }
 

@@ -62,7 +62,7 @@ namespace FilesCom.Http
             {
                 refusal = RegionRelocationRefusal.SameOrigin;
             }
-            else if (!(policy.IsAutomatic ? Origins.IsPublicHttps(origin) : policy.Lists(current, origin)))
+            else if (!(policy.IsAutomatic ? Origins.IsFilesComHttps(origin) : policy.Lists(current, origin)))
             {
                 refusal = RegionRelocationRefusal.NotAllowed;
             }
@@ -173,9 +173,6 @@ namespace FilesCom.Http
     // (punycode), and the port only when it is not the scheme's default.
     internal static class Origins
     {
-        // Names that are never a public site's: RFC 6761 and 6762 special-use names and private-use top-level names.
-        private static readonly string[] NonPublicSuffixes = { "localhost", "local", "test", "invalid", "example", "internal", "home.arpa", "onion" };
-
         internal static string Of(Uri uri)
         {
             string scheme = uri.Scheme.ToLowerInvariant();
@@ -247,9 +244,9 @@ namespace FilesCom.Http
             return Of(uri);
         }
 
-        // An origin an automatic move may go to: HTTPS on port 443, with a DNS name of more than one label that is not
-        // special-use or private.
-        internal static bool IsPublicHttps(string origin)
+        // An origin an automatic move may go to: HTTPS on port 443 at files.com or one of its subdomains, which keeps the
+        // request's credentials and body within Files.com.
+        internal static bool IsFilesComHttps(string origin)
         {
             var uri = new Uri(origin);
             if (uri.Scheme != Uri.UriSchemeHttps || uri.Port != 443 || uri.HostNameType != UriHostNameType.Dns)
@@ -257,18 +254,7 @@ namespace FilesCom.Http
                 return false;
             }
             string host = uri.IdnHost.ToLowerInvariant();
-            if (host.IndexOf('.') < 0)
-            {
-                return false;
-            }
-            foreach (string suffix in NonPublicSuffixes)
-            {
-                if (host == suffix || host.EndsWith("." + suffix, StringComparison.Ordinal))
-                {
-                    return false;
-                }
-            }
-            return true;
+            return host == "files.com" || host.EndsWith(".files.com", StringComparison.Ordinal);
         }
     }
 

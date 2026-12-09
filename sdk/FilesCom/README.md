@@ -479,8 +479,8 @@ credentials and body, when:
   arrived), and not after a redirect to another origin. The handler is the client's own or
   one from `HttpTransport.FromHandlerFactory`: a client cannot see how a shared handler checked the servers it
   connected to before, or for other code;
-- the address is an HTTPS origin on port 443 with a public DNS name, such as the site's own domain, and not the one
-  already used;
+- the address is files.com or one of its subdomains, over HTTPS on port 443, and not the one already used. This keeps
+  the request's credentials and body within Files.com.
 - the operation has not moved already and has a retry left: moving is one of its Maximum Network Retries, so with 0
   the error is thrown instead.
 
@@ -489,9 +489,10 @@ operations and next pages. The client's configuration is unchanged, and other op
 
 `RegionRelocationPolicy.Disabled` never moves: the error is thrown for your application to act on, such as by changing
 its Base URL. `RegionRelocationPolicy.OnlyBetween(from, to)`, with more pairs added by `OrBetween`, moves only from the
-first origin of a pair you list to its second; a pair moves one way, so list the way back as another pair. The origins
-may use another port, a local name or plain HTTP, as a development site may need, or answer through a handler whose
-certificate checks the client cannot see or that relaxes them, such as a shared handler, a
+first origin of a pair you list to its second. A pair moves one way, so list the way back as another pair. A pair is
+how to allow a custom domain or any other origin outside Files.com. Its origins may also use another port, a local
+name or plain HTTP, as a development site may need, or answer through a handler whose certificate checks the client
+cannot see or that relaxes them, such as a shared handler, a
 `RemoteCertificateValidationCallback` of your own, or a `CertificateChainPolicy` with
 `AllowUnknownCertificateAuthority`, even one tightened after the handler's first request.
 
