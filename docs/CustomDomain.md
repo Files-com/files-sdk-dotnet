@@ -13,6 +13,9 @@
   ],
   "domain": "files.example.com",
   "destination": "site_alias",
+  "s3_cors_allowed_origins": [
+    "https://portal.example.com"
+  ],
   "dns_status": "correct",
   "ssl_certificate_id": 1,
   "brick_managed": true,
@@ -32,6 +35,7 @@
 * `outbound_ip_addresses` / `OutboundIpAddresses`  (string[]): Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
 * `domain` / `Domain`  (string): Customer-owned domain name.
 * `destination` / `Destination`  (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `s3_cors_allowed_origins` / `S3CorsAllowedOrigins`  (string[]): Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
 * `dns_status` / `DnsStatus`  (string): Current DNS verification status.
 * `ssl_certificate_id` / `SslCertificateId`  (Nullable<Int64>): Current SSL certificate ID.
 * `brick_managed` / `BrickManaged`  (bool): Is this domain's SSL certificate automatically managed and renewed by Files.com?
@@ -127,6 +131,7 @@ Task<CustomDomain> client.CustomDomains.CreateAsync(
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
 * `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `s3_cors_allowed_origins` (string[]): Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Required - Customer-owned domain name.
@@ -190,6 +195,7 @@ Task<CustomDomain> client.CustomDomains.UpdateAsync(
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
 * `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `s3_cors_allowed_origins` (string[]): Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Customer-owned domain name.
@@ -235,6 +241,7 @@ var parameters = new Dictionary<string, object>();
 parameters.Add("available_to_all_workspaces", false);
 parameters.Add("workspace_id", 0L);
 parameters.Add("destination", "site_alias");
+parameters.Add("s3_cors_allowed_origins", new string[] { "https://portal.example.com" });
 parameters.Add("folder_behavior_id", 1L);
 parameters.Add("ssl_certificate_id", 1L);
 parameters.Add("domain", "files.example.com");
@@ -251,6 +258,7 @@ When it succeeds, the object takes the attributes Files.com returns. The `Custom
 * `available_to_all_workspaces` (bool): Allow all workspaces to use this default-workspace Custom Domain.
 * `workspace_id` (Nullable<Int64>): Workspace ID (0 for the default workspace).
 * `destination` (string): Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+* `s3_cors_allowed_origins` (string[]): Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
 * `folder_behavior_id` (Nullable<Int64>): Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 * `ssl_certificate_id` (Nullable<Int64>): Current SSL certificate ID.
 * `domain` (string): Customer-owned domain name.

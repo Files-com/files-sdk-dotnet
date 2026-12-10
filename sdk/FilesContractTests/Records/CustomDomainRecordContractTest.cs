@@ -34,7 +34,7 @@ namespace FilesContractTests.Records
             List<JsonObject> made = new List<JsonObject>();
             for (int i = 0; i < count; i++)
             {
-                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["available_to_all_workspaces"] = true, ["workspace_id"] = (Int64)7, ["destination"] = "site_alias", ["folder_behavior_id"] = (Int64)7, ["ssl_certificate_id"] = (Int64)7, ["domain"] = "contract-domain" })));
+                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["available_to_all_workspaces"] = true, ["workspace_id"] = (Int64)7, ["destination"] = "site_alias", ["s3_cors_allowed_origins"] = new string[] { "a" }, ["folder_behavior_id"] = (Int64)7, ["ssl_certificate_id"] = (Int64)7, ["domain"] = "contract-domain" })));
             }
             return Conform(made.ToArray());
         }
@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "CustomDomain", ("id", "int64"), ("workspace_id", "int64"), ("available_to_all_workspaces", "boolean"), ("outbound_ip_addresses", "array(string)"), ("domain", "string"), ("destination", "string"), ("dns_status", "string"), ("ssl_certificate_id", "int64"), ("brick_managed", "boolean"), ("folder_behavior_id", "int64"), ("ip_addresses", "array(string)"), ("created_at", "date-time"), ("updated_at", "date-time"));
+                Simulator.Conforms(record, "CustomDomain", ("id", "int64"), ("workspace_id", "int64"), ("available_to_all_workspaces", "boolean"), ("outbound_ip_addresses", "array(string)"), ("domain", "string"), ("destination", "string"), ("s3_cors_allowed_origins", "array(string)"), ("dns_status", "string"), ("ssl_certificate_id", "int64"), ("brick_managed", "boolean"), ("folder_behavior_id", "int64"), ("ip_addresses", "array(string)"), ("created_at", "date-time"), ("updated_at", "date-time"));
             }
             return records;
         }
@@ -64,6 +64,7 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "outbound_ip_addresses", model.OutboundIpAddresses, what);
             Simulator.Same(record, "domain", model.Domain, what);
             Simulator.Same(record, "destination", model.Destination, what);
+            Simulator.Same(record, "s3_cors_allowed_origins", model.S3CorsAllowedOrigins, what);
             Simulator.Same(record, "dns_status", model.DnsStatus, what);
             Simulator.Same(record, "ssl_certificate_id", model.SslCertificateId, what);
             Simulator.Same(record, "brick_managed", model.BrickManaged, what);
@@ -78,11 +79,11 @@ namespace FilesContractTests.Records
         {
             string operation = await Simulator.RecordOperationAsync("CustomDomain", "create");
             await Simulator.ResetAsync();
-            Dictionary<string, object> sent = new Dictionary<string, object> { ["available_to_all_workspaces"] = true, ["workspace_id"] = (Int64)7, ["destination"] = "site_alias", ["folder_behavior_id"] = (Int64)7, ["ssl_certificate_id"] = (Int64)7, ["domain"] = "contract-domain" };
+            Dictionary<string, object> sent = new Dictionary<string, object> { ["available_to_all_workspaces"] = true, ["workspace_id"] = (Int64)7, ["destination"] = "site_alias", ["s3_cors_allowed_origins"] = new string[] { "a" }, ["folder_behavior_id"] = (Int64)7, ["ssl_certificate_id"] = (Int64)7, ["domain"] = "contract-domain" };
             CustomDomain created = await Simulator.Sdk(operation).CustomDomains.CreateAsync(sent);
-            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
+            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["s3_cors_allowed_origins"] = "array", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            Simulator.Kept(sent, record, "CustomDomain.create", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
+            Simulator.Kept(sent, record, "CustomDomain.create", "available_to_all_workspaces", "workspace_id", "destination", "s3_cors_allowed_origins", "folder_behavior_id", "ssl_certificate_id", "domain");
             AssertModel(record, created, "CustomDomain.create");
         }
 
@@ -123,13 +124,14 @@ namespace FilesContractTests.Records
             sent["available_to_all_workspaces"] = false;
             sent["workspace_id"] = (Int64)8;
             sent["destination"] = "public_hosting";
+            sent["s3_cors_allowed_origins"] = new string[] { "b" };
             sent["folder_behavior_id"] = (Int64)8;
             sent["ssl_certificate_id"] = (Int64)8;
             sent["domain"] = "contract-domain-2";
             CustomDomain updated = await Simulator.Sdk(operation).CustomDomains.UpdateAsync((long)record["id"], sent);
-            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
+            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["available_to_all_workspaces"] = "boolean", ["workspace_id"] = "number", ["destination"] = "string", ["s3_cors_allowed_origins"] = "array", ["folder_behavior_id"] = "number", ["ssl_certificate_id"] = "number", ["domain"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            Simulator.Kept(sent, now, "CustomDomain.update", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain");
+            Simulator.Kept(sent, now, "CustomDomain.update", "available_to_all_workspaces", "workspace_id", "destination", "s3_cors_allowed_origins", "folder_behavior_id", "ssl_certificate_id", "domain");
             AssertModel(now, updated, "CustomDomain.update");
         }
 

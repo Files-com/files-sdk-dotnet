@@ -119,6 +119,7 @@ namespace FilesCom.Operations
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain (required) - string - Customer-owned domain name.
@@ -160,6 +161,7 @@ namespace FilesCom.Operations
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.

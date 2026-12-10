@@ -23,6 +23,10 @@ namespace FilesCom.Models
         // The names of the attributes set on this object, by its constructor or its properties, since it was made
         // or last came from Files.com. SaveAsync sends these, never the defaults of attributes nobody set.
         private readonly HashSet<string> unsaved = new HashSet<string>();
+        // The JSON, when handed out since then, of the arrays among them that callers can change in place, directly or
+        // through a model in them. SaveAsync compares each with the array's JSON now, and sends the ones that differ.
+        private readonly Dictionary<string, string> handedOut = new Dictionary<string, string>();
+        private static readonly string[] ArrayAttributeNames = { "s3_cors_allowed_origins" };
         /// <summary>
         /// Makes a CustomDomain with no attributes set and no options.
         /// </summary>
@@ -64,6 +68,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("destination", null);
             }
+            if (!this.attributes.ContainsKey("s3_cors_allowed_origins"))
+            {
+                this.attributes.Add("s3_cors_allowed_origins", new string[0]);
+            }
             if (!this.attributes.ContainsKey("dns_status"))
             {
                 this.attributes.Add("dns_status", null);
@@ -100,6 +108,11 @@ namespace FilesCom.Models
         /// </summary>
         public Dictionary<string, object> getAttributes()
         {
+            // The copy holds this object's own arrays, which the caller can change in place as through its properties.
+            foreach (string name in ArrayAttributeNames)
+            {
+                HandedOut(name);
+            }
             return new Dictionary<string, object>(this.attributes);
         }
 
@@ -140,6 +153,7 @@ namespace FilesCom.Models
         void IJsonOnDeserialized.OnDeserialized()
         {
             unsaved.Clear();
+            handedOut.Clear();
         }
 
 
@@ -202,6 +216,16 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["destination"]; }
             set { attributes["destination"] = value; unsaved.Add("destination"); }
+        }
+
+        /// <summary>
+        /// Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        /// </summary>
+        [JsonPropertyName("s3_cors_allowed_origins")]
+        public string[] S3CorsAllowedOrigins
+        {
+            get { return (string[])HandedOut("s3_cors_allowed_origins"); }
+            set { attributes["s3_cors_allowed_origins"] = value; unsaved.Add("s3_cors_allowed_origins"); }
         }
 
         /// <summary>
@@ -282,6 +306,7 @@ namespace FilesCom.Models
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.
@@ -301,6 +326,7 @@ namespace FilesCom.Models
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.
@@ -345,6 +371,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("destination", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: destination is null, which cannot be sent" : "Bad parameter: destination must be of type string", "destination");
+            }
+            if (parameters.TryGetValue("s3_cors_allowed_origins", out parameterValue) && !(parameterValue is string[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: s3_cors_allowed_origins is null, which cannot be sent" : "Bad parameter: s3_cors_allowed_origins must be of type string[]", "s3_cors_allowed_origins");
             }
             if (parameters.TryGetValue("folder_behavior_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
@@ -438,8 +468,8 @@ namespace FilesCom.Models
         }
 
 
-        private static readonly string[] CreateParameterNames = { "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain" };
-        private static readonly string[] UpdateParameterNames = { "id", "available_to_all_workspaces", "workspace_id", "destination", "folder_behavior_id", "ssl_certificate_id", "domain" };
+        private static readonly string[] CreateParameterNames = { "available_to_all_workspaces", "workspace_id", "destination", "s3_cors_allowed_origins", "folder_behavior_id", "ssl_certificate_id", "domain" };
+        private static readonly string[] UpdateParameterNames = { "id", "available_to_all_workspaces", "workspace_id", "destination", "s3_cors_allowed_origins", "folder_behavior_id", "ssl_certificate_id", "domain" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -476,12 +506,30 @@ namespace FilesCom.Models
             Dictionary<string, object> toSave = new Dictionary<string, object>();
             foreach (string name in parameterNames)
             {
-                if (unsaved.Contains(name))
+                if (unsaved.Contains(name) || ChangedInPlace(name))
                 {
                     toSave[name] = attributes[name];
                 }
             }
             return toSave;
+        }
+
+        // An array attribute, for a property or getAttributes to hand out. Its JSON is kept the first time, as the caller
+        // can change the array, or an array in a model in it, without setting anything.
+        private object HandedOut(string name)
+        {
+            object value = attributes[name];
+            if (value != null && !handedOut.ContainsKey(name))
+            {
+                handedOut[name] = JsonSerializer.Serialize(value, JsonUtil.Options);
+            }
+            return value;
+        }
+
+        // Whether an array handed out has been changed in place since, at any depth.
+        private bool ChangedInPlace(string name)
+        {
+            return handedOut.TryGetValue(name, out string handedOutJson) && JsonSerializer.Serialize(attributes[name], JsonUtil.Options) != handedOutJson;
         }
 
         // Takes the attributes Files.com returned for this object after saving or updating it, which the response's
@@ -490,6 +538,7 @@ namespace FilesCom.Models
         {
             attributes = saved;
             unsaved.Clear();
+            handedOut.Clear();
         }
 
         /// <summary>
@@ -630,6 +679,7 @@ namespace FilesCom.Models
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain (required) - string - Customer-owned domain name.
@@ -672,6 +722,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("destination", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: destination is null, which cannot be sent" : "Bad parameter: destination must be of type string", "destination");
+            }
+            if (parameters.TryGetValue("s3_cors_allowed_origins", out parameterValue) && !(parameterValue is string[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: s3_cors_allowed_origins is null, which cannot be sent" : "Bad parameter: s3_cors_allowed_origins must be of type string[]", "s3_cors_allowed_origins");
             }
             if (parameters.TryGetValue("folder_behavior_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
@@ -755,6 +809,7 @@ namespace FilesCom.Models
         ///   available_to_all_workspaces - boolean - Allow all workspaces to use this default-workspace Custom Domain.
         ///   workspace_id - int64 - Workspace ID (0 for the default workspace).
         ///   destination - string - Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+        ///   s3_cors_allowed_origins - array(string) - Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         ///   folder_behavior_id - int64 - Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
         ///   ssl_certificate_id - int64 - Current SSL certificate ID.
         ///   domain - string - Customer-owned domain name.
@@ -810,6 +865,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("destination", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: destination is null, which cannot be sent" : "Bad parameter: destination must be of type string", "destination");
+            }
+            if (parameters.TryGetValue("s3_cors_allowed_origins", out parameterValue) && !(parameterValue is string[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: s3_cors_allowed_origins is null, which cannot be sent" : "Bad parameter: s3_cors_allowed_origins must be of type string[]", "s3_cors_allowed_origins");
             }
             if (parameters.TryGetValue("folder_behavior_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {

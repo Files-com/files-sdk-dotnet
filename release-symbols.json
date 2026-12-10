@@ -1726,6 +1726,7 @@
         "id": "Id",
         "ip_addresses": "IpAddresses",
         "outbound_ip_addresses": "OutboundIpAddresses",
+        "s3_cors_allowed_origins": "S3CorsAllowedOrigins",
         "ssl_certificate_id": "SslCertificateId",
         "updated_at": "UpdatedAt",
         "workspace_id": "WorkspaceId"

@@ -3,7 +3,7 @@
     <!-- netstandard2.0 is the asset .NET Framework 4.8 and 4.8.1 applications use. -->
     <TargetFrameworks>net10.0;net8.0;netstandard2.0</TargetFrameworks>
     <PackageId>FilesCom</PackageId>
-    <Version>2.0.84</Version>
+    <Version>2.0.85</Version>
     <Authors>Files.com - support@files.com - https://www.files.com/</Authors>
     <Title>Files.com Client</Title>
     <Description>The Files.com .NET Client library provides convenient access to the Files.com API from applications using the .NET framework.</Description>
@@ -31,16 +31,16 @@
 
   <ItemGroup>
     <PackageReference Include="log4net" Version="3.5.0" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.12" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.16" />
     <!-- The retry strategy the SDK configures itself for every request it retries (Http/RetryPolicy.cs). -->
     <PackageReference Include="Polly.Core" Version="8.8.0" />
     <!-- Each client's own IHttpClientFactory and the service provider it lives in (Http/ClientTransport.cs). -->
-    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
   </ItemGroup>
   <!-- .NET 10 includes this System.Text.Json version in its shared framework. -->
   <ItemGroup Condition="'$(TargetFramework)' != 'net10.0'">
-    <PackageReference Include="System.Text.Json" Version="10.0.12" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
   <!--
     FilesList.ListAutoPagingAsync returns IAsyncEnumerable, and FilesClient implements IAsyncDisposable, which .NET
@@ -51,7 +51,7 @@
     <LangVersion>8.0</LangVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Util/path_comparison.json" LogicalName="FilesCom.Util.path_comparison.json" />

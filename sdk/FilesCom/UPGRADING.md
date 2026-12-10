@@ -30,11 +30,11 @@ Earlier versions of FilesCom remain available on NuGet for applications that can
 FilesCom 2.0 requires these versions, or later, of the packages it uses:
 
 - log4net 3.5.0
-- Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Http 10.0.12
+- Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Http 10.0.16
 - Polly.Core 8.8.0
-- System.Configuration.ConfigurationManager 10.0.12
-- System.Text.Json 10.0.12, except on .NET 10, which includes it
-- Microsoft.Bcl.AsyncInterfaces 10.0.12, on .NET Framework and .NET Standard only, which .NET 8 and .NET 10 include
+- System.Configuration.ConfigurationManager 10.0.16
+- System.Text.Json 10.0.16, except on .NET 10, which includes it
+- Microsoft.Bcl.AsyncInterfaces 10.0.16, on .NET Framework and .NET Standard only, which .NET 8 and .NET 10 include
 
 It no longer depends on System.Drawing.Common, Microsoft.Extensions.Hosting, Microsoft.Extensions.Http.Polly or
 the Polly package: an application that uses them itself now needs its own references. If your project references an older version of one of these
