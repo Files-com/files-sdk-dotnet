@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "PublicKey", ("id", "int64"), ("workspace_id", "int64"), ("title", "string"), ("created_at", "date-time"), ("expires_at", "date-time"), ("expired", "boolean"), ("fingerprint", "string"), ("fingerprint_sha256", "string"), ("status", "string"), ("last_login_at", "date-time"), ("generated_private_key", "string"), ("generated_public_key", "string"), ("username", "string"), ("user_id", "int64"));
+                Simulator.Conforms(record, "PublicKey", ("id", "int64"), ("workspace_id", "int64"), ("title", "string"), ("created_at", "date-time"), ("expires_at", "date-time"), ("expired", "boolean"), ("fingerprint", "string"), ("fingerprint_sha256", "string"), ("key_type", "string"), ("key_size", "int64"), ("status", "string"), ("last_login_at", "date-time"), ("generated_private_key", "string"), ("generated_public_key", "string"), ("username", "string"), ("user_id", "int64"));
             }
             return records;
         }
@@ -66,6 +66,8 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "expired", model.Expired, what);
             Simulator.Same(record, "fingerprint", model.Fingerprint, what);
             Simulator.Same(record, "fingerprint_sha256", model.FingerprintSha256, what);
+            Simulator.Same(record, "key_type", model.KeyType, what);
+            Simulator.Same(record, "key_size", model.KeySize, what);
             Simulator.Same(record, "status", model.Status, what);
             Simulator.Same(record, "last_login_at", model.LastLoginAt, what);
             Simulator.Same(record, "generated_private_key", model.GeneratedPrivateKey, what);

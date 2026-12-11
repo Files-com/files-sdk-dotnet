@@ -72,6 +72,14 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("fingerprint_sha256", null);
             }
+            if (!this.attributes.ContainsKey("key_type"))
+            {
+                this.attributes.Add("key_type", null);
+            }
+            if (!this.attributes.ContainsKey("key_size"))
+            {
+                this.attributes.Add("key_size", null);
+            }
             if (!this.attributes.ContainsKey("status"))
             {
                 this.attributes.Add("status", null);
@@ -247,6 +255,26 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["fingerprint_sha256"]; }
             set { attributes["fingerprint_sha256"] = value; unsaved.Add("fingerprint_sha256"); }
+        }
+
+        /// <summary>
+        /// SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+        /// </summary>
+        [JsonPropertyName("key_type")]
+        public string KeyType
+        {
+            get { return (string)attributes["key_type"]; }
+            set { attributes["key_type"] = value; unsaved.Add("key_type"); }
+        }
+
+        /// <summary>
+        /// SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        /// </summary>
+        [JsonPropertyName("key_size")]
+        public Nullable<Int64> KeySize
+        {
+            get { return (Nullable<Int64>)attributes["key_size"]; }
+            set { attributes["key_size"] = value; unsaved.Add("key_size"); }
         }
 
         /// <summary>

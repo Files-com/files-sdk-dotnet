@@ -4254,6 +4254,8 @@
         "generated_private_key": "GeneratedPrivateKey",
         "generated_public_key": "GeneratedPublicKey",
         "id": "Id",
+        "key_size": "KeySize",
+        "key_type": "KeyType",
         "last_login_at": "LastLoginAt",
         "public_key": "PublicKeyType",
         "status": "Status",
