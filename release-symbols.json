@@ -960,6 +960,41 @@
       "operations": {
       }
     },
+    "AutomationFormFillerPreview": {
+      "type": "AutomationFormFillerPreview",
+      "operations_property": "AutomationFormFillerPreviews",
+      "properties": {
+        "created_at": "CreatedAt",
+        "error": "Error",
+        "fields": "Fields",
+        "flatten_pdf": "FlattenPdf",
+        "format": "Format",
+        "id": "Id",
+        "mapping_script": "MappingScript",
+        "mode": "Mode",
+        "preview_url": "PreviewUrl",
+        "shrink_pdf_text": "ShrinkPdfText",
+        "status": "Status",
+        "template_file": "TemplateFile",
+        "workspace_id": "WorkspaceId"
+      },
+      "operations": {
+        "GetAutomationFormFillerPreviewsId": {
+          "method": "Find",
+          "aliases": [
+            "Get"
+          ],
+          "route": "GET /automation_form_filler_previews/{id}"
+        },
+        "PostAutomationFormFillerPreviews": {
+          "method": "Create",
+          "aliases": [
+
+          ],
+          "route": "POST /automation_form_filler_previews"
+        }
+      }
+    },
     "AutomationLog": {
       "type": "AutomationLog",
       "operations_property": "AutomationLogs",

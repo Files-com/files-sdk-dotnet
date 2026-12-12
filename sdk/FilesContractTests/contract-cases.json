@@ -1,7 +1,7 @@
 {
   "schema": {
     "name": "swagger_doc-production.json",
-    "sha256": "a82e8a89e9011ba12e9f037560e4d0474d9cb8d8c517e9e37874acfa81a50fe7"
+    "sha256": "0985ccf6c3c10b67796cd7b0fc33e11f7b3b55f462b035a6f97ba97091e02895"
   },
   "cases": [
     {
@@ -223,6 +223,16 @@
       "test": "FilesContractTests.Records.AutomationRecordContractTest.Delete",
       "model": "Automation",
       "method": "delete"
+    },
+    {
+      "test": "FilesContractTests.Records.AutomationFormFillerPreviewRecordContractTest.Find",
+      "model": "AutomationFormFillerPreview",
+      "method": "find"
+    },
+    {
+      "test": "FilesContractTests.Records.AutomationFormFillerPreviewRecordContractTest.Create",
+      "model": "AutomationFormFillerPreview",
+      "method": "create"
     },
     {
       "test": "FilesContractTests.Records.AutomationLogRecordContractTest.List",

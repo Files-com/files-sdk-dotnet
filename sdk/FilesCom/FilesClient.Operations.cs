@@ -75,6 +75,11 @@ namespace FilesCom
         public AutomationOperations Automations => new AutomationOperations(this);
 
         /// <summary>
+        /// AutomationFormFillerPreview operations that run with this client.
+        /// </summary>
+        public AutomationFormFillerPreviewOperations AutomationFormFillerPreviews => new AutomationFormFillerPreviewOperations(this);
+
+        /// <summary>
         /// AutomationLog operations that run with this client.
         /// </summary>
         public AutomationLogOperations AutomationLogs => new AutomationLogOperations(this);
