@@ -534,7 +534,7 @@
 * `smtp_port` / `SmtpPort`  (Nullable<Int64>): SMTP server port
 * `smtp_ssl` / `SmtpSsl`  (string): Custom SMTP encryption mode: if_available (default) uses STARTTLS when offered and otherwise sends credentials and messages unencrypted. A certificate-verified STARTTLS connection automatically changes if_available to require unless smtp_ssl is managed by a parent policy. require requires STARTTLS before authentication; require_implicit uses TLS from connection start; never disables TLS. TLS verifies the server certificate against smtp_address. Encryption is never automatically downgraded.
 * `smtp_username` / `SmtpUsername`  (string): SMTP server username
-* `session_expiry_minutes` / `SessionExpiryMinutes`  (Nullable<Int64>): Session expiry in minutes
+* `session_expiry_minutes` / `SessionExpiryMinutes`  (Nullable<Int64>): Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 * `snapshot_sharing_enabled` / `SnapshotSharingEnabled`  (bool): Allow snapshot share links creation
 * `ftp_tls_session_reuse_required` / `FtpTlsSessionReuseRequired`  (bool): Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
 * `ssl_required` / `SslRequired`  (bool): Is SSL required?  Disabling this is insecure.
@@ -717,7 +717,7 @@ Task<Site> client.Sites.UpdateAsync(
 * `file_activity_events_enabled` (bool): If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
 * `username_display` (string): How usernames are displayed in the web UI. Can be `username_only`, `full_name_only`, `full_name_username`, `full_name_company`, or `full_name_username_company`.
 * `integration_centric_remote_server_admin_access` (string): Administrator access to user-owned Remote Servers in every Workspace: always_visible (default), never_visible, user_choice_default_visible, or user_choice_default_personal. Forced modes override owner preferences; choice modes use the preference or their default.
-* `session_expiry_minutes` (Nullable<Int64>): Session expiry in minutes
+* `session_expiry_minutes` (Nullable<Int64>): Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 * `legacy_pairing_enabled` (bool): Allow legacy app pairing in all workspaces? Disabled for new sites; existing sites remain enabled until changed. Disabling blocks new pairing exchanges without revoking existing app credentials or affecting OAuth sign-in. Site administrators can re-enable it.
 * `ssl_required` (bool): Is SSL required?  Disabling this is insecure.
 * `ftp_tls_session_reuse_required` (bool): Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
