@@ -68,6 +68,14 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("user_id", null);
             }
+            if (!this.attributes.ContainsKey("status"))
+            {
+                this.attributes.Add("status", null);
+            }
+            if (!this.attributes.ContainsKey("status_message"))
+            {
+                this.attributes.Add("status_message", null);
+            }
             if (!this.attributes.ContainsKey("public_key_md5"))
             {
                 this.attributes.Add("public_key_md5", null);
@@ -115,6 +123,10 @@ namespace FilesCom.Models
             if (!this.attributes.ContainsKey("generate_email"))
             {
                 this.attributes.Add("generate_email", null);
+            }
+            if (!this.attributes.ContainsKey("generate_key_type"))
+            {
+                this.attributes.Add("generate_key_type", null);
             }
         }
 
@@ -238,6 +250,26 @@ namespace FilesCom.Models
         }
 
         /// <summary>
+        /// Key generation status. Only returned for generated keys.
+        /// </summary>
+        [JsonPropertyName("status")]
+        public string Status
+        {
+            get { return (string)attributes["status"]; }
+            set { attributes["status"] = value; unsaved.Add("status"); }
+        }
+
+        /// <summary>
+        /// Key generation error message. Only returned for generated keys.
+        /// </summary>
+        [JsonPropertyName("status_message")]
+        public string StatusMessage
+        {
+            get { return (string)attributes["status_message"]; }
+            set { attributes["status_message"] = value; unsaved.Add("status_message"); }
+        }
+
+        /// <summary>
         /// MD5 hash of the GPG public key
         /// </summary>
         [JsonPropertyName("public_key_md5")]
@@ -356,6 +388,16 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["generate_email"]; }
             set { attributes["generate_email"] = value; unsaved.Add("generate_email"); }
+        }
+
+        /// <summary>
+        /// Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+        /// </summary>
+        [JsonPropertyName("generate_key_type")]
+        public string GenerateKeyType
+        {
+            get { return (string)attributes["generate_key_type"]; }
+            set { attributes["generate_key_type"] = value; unsaved.Add("generate_key_type"); }
         }
 
         /// <summary>
@@ -513,7 +555,7 @@ namespace FilesCom.Models
         }
 
 
-        private static readonly string[] CreateParameterNames = { "user_id", "partner_id", "public_key", "private_key", "private_key_password", "name", "workspace_id", "generate_expires_at", "generate_keypair", "generate_full_name", "generate_email" };
+        private static readonly string[] CreateParameterNames = { "user_id", "partner_id", "public_key", "private_key", "private_key_password", "name", "workspace_id", "generate_expires_at", "generate_keypair", "generate_full_name", "generate_email", "generate_key_type" };
         private static readonly string[] UpdateParameterNames = { "id", "partner_id", "public_key", "private_key", "private_key_password", "name" };
 
         /// <summary>
@@ -743,6 +785,7 @@ namespace FilesCom.Models
         ///   generate_keypair - boolean - If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`
         ///   generate_full_name - string - Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
         ///   generate_email - string - Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+        ///   generate_key_type - string - Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -814,6 +857,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("generate_email", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: generate_email is null, which cannot be sent" : "Bad parameter: generate_email must be of type string", "generate_email");
+            }
+            if (parameters.TryGetValue("generate_key_type", out parameterValue) && !(parameterValue is string))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: generate_key_type is null, which cannot be sent" : "Bad parameter: generate_key_type must be of type string", "generate_key_type");
             }
 
             string responseJson = await FilesClient.SendStringRequest(context, $"/gpg_keys", System.Net.Http.HttpMethod.Post, parameters, options, cancellationToken);

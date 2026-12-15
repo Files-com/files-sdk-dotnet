@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "GpgKey", ("id", "int64"), ("workspace_id", "int64"), ("expires_at", "date-time"), ("name", "string"), ("partner_id", "int64"), ("partner_name", "string"), ("user_id", "int64"), ("public_key_md5", "string"), ("private_key_md5", "string"), ("generated_public_key", "string"), ("generated_private_key", "string"), ("private_key_password_md5", "string"));
+                Simulator.Conforms(record, "GpgKey", ("id", "int64"), ("workspace_id", "int64"), ("expires_at", "date-time"), ("name", "string"), ("partner_id", "int64"), ("partner_name", "string"), ("user_id", "int64"), ("status", "string"), ("status_message", "string"), ("public_key_md5", "string"), ("private_key_md5", "string"), ("generated_public_key", "string"), ("generated_private_key", "string"), ("private_key_password_md5", "string"));
             }
             return records;
         }
@@ -65,6 +65,8 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "partner_id", model.PartnerId, what);
             Simulator.Same(record, "partner_name", model.PartnerName, what);
             Simulator.Same(record, "user_id", model.UserId, what);
+            Simulator.Same(record, "status", model.Status, what);
+            Simulator.Same(record, "status_message", model.StatusMessage, what);
             Simulator.Same(record, "public_key_md5", model.PublicKeyMd5, what);
             Simulator.Same(record, "private_key_md5", model.PrivateKeyMd5, what);
             Simulator.Same(record, "generated_public_key", model.GeneratedPublicKey, what);
