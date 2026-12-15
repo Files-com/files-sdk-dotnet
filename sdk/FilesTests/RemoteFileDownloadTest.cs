@@ -149,7 +149,7 @@ namespace FilesTests
         }
 
         [TestMethod]
-        public async Task DownloadWithoutLocalPathRefusesDriveStreamAndDeviceNames()
+        public async Task DownloadRefusesDeviceDestinationsAndUnusableDefaultNames()
         {
             RequireWindows();
 
@@ -160,6 +160,31 @@ namespace FilesTests
                 Assert.IsInstanceOfType(error, typeof(InvalidParameterException), remotePath);
                 Assert.AreEqual("localPath", ((InvalidParameterException)error).ParamName, remotePath);
             }
+
+            // A local path the caller gives, file or folder, that ends in a device name is refused before anything is sent
+            // or opened.
+            FilesClient client = FilesClient.Instance;
+            foreach (string name in new[] { "NUL", "con", "COM1", "CONIN$", "conout$", "LPT0" })
+            {
+                string localPath = Path.Combine(directory, name);
+                var downloads = new (string ParamName, Func<Task> Download)[]
+                {
+                    ("localPath", () => RemoteFile.DownloadFile("remote.bin", localPath)),
+                    ("outputFile", () => DownloadableFile("http://127.0.0.1:9/").DownloadFile(localPath)),
+                    ("localPath", () => client.Transfers.DownloadFileAsync("remote.bin", localPath)),
+                    ("localDirectory", () => client.Transfers.DownloadDirectoryAsync("folder", localPath)),
+                    ("localDirectory", () => client.Transfers.DownloadDirectoryAsync("folder", localPath + Path.DirectorySeparatorChar)),
+                };
+                foreach ((string paramName, Func<Task> download) in downloads)
+                {
+                    Exception error = await CaptureException(download);
+
+                    Assert.IsInstanceOfType(error, typeof(InvalidParameterException), localPath);
+                    Assert.AreEqual(paramName, ((InvalidParameterException)error).ParamName, localPath);
+                    StringAssert.Contains(error.Message, localPath);
+                }
+            }
+            CollectionAssert.AreEqual(new string[0], Directory.GetFileSystemEntries(directory), "Nothing is created.");
         }
 
         private static RemoteFile DownloadableFile(string downloadUri)

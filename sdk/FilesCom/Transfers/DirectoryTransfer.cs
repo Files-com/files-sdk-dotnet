@@ -801,7 +801,7 @@ namespace FilesCom.Transfers
             }
             if (!IsLocalName(name))
             {
-                throw new IOException($"{path} cannot be downloaded: \"{name}\" cannot be the name of a local file here, so nothing was downloaded.");
+                throw new IOException($"{path} cannot be downloaded: the remote name \"{name}\" is not a valid file name on this computer, so nothing was downloaded.");
             }
             return name;
         }
@@ -816,12 +816,8 @@ namespace FilesCom.Transfers
             {
                 return true;
             }
-            // The reserved device names, with any extension: the serial and printer ports are COM0 to COM9 and LPT0 to
-            // LPT9, and the superscript digits ¹ ² ³, which Windows reads as those ports too.
-            string stem = name.Split('.')[0].TrimEnd(' ').ToUpperInvariant();
-            bool device = stem == "CON" || stem == "PRN" || stem == "AUX" || stem == "NUL"
-                || (stem.Length == 4 && (stem.StartsWith("COM", StringComparison.Ordinal) || stem.StartsWith("LPT", StringComparison.Ordinal))
-                    && ((stem[3] >= '0' && stem[3] <= '9') || stem[3] == '¹' || stem[3] == '²' || stem[3] == '³'));
+            // The device names, with any extension.
+            bool device = WindowsDeviceNames.IsDeviceName(name);
             return !device && name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && !name.EndsWith(".", StringComparison.Ordinal) && !name.EndsWith(" ", StringComparison.Ordinal);
         }
 

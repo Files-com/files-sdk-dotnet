@@ -1,3 +1,4 @@
+using FilesCom.Util;
 using System;
 using System.IO;
 using System.Threading;
@@ -368,7 +369,7 @@ namespace FilesCom.Transfers
         /// </para>
         /// </remarks>
         /// <exception cref="MissingParameterException"><paramref name="remotePath"/> or <paramref name="localPath"/> is null.</exception>
-        /// <exception cref="InvalidParameterException"><paramref name="localPath"/> names no file, a setting of <paramref name="options"/> is out of range, or settings of <paramref name="options"/> contradict each other.</exception>
+        /// <exception cref="InvalidParameterException"><paramref name="localPath"/> names no file or, on Windows, ends in a device name such as NUL or CON, a setting of <paramref name="options"/> is out of range, or settings of <paramref name="options"/> contradict each other.</exception>
         /// <exception cref="DownloadSourceChangedException">The file changed during the download, and changed again each time it was downloaded again, as the client's <c>MaxNetworkRetries</c> allow. Nothing was put in place.</exception>
         /// <exception cref="TransferCheckpointException">The checkpoint cannot be used, is kept where another user could have changed it, or records another transfer. Nothing was downloaded.</exception>
         /// <exception cref="DownloadPublicationException">The file was not put in place as the publication policy says, or was put in place without certainty that it will survive a crash or was recorded.</exception>
@@ -385,6 +386,7 @@ namespace FilesCom.Transfers
             {
                 throw MissingParameterException.For(nameof(localPath));
             }
+            WindowsDeviceNames.RefuseDownloadPath(nameof(localPath), localPath);
             DownloadOptions settings = (options ?? new DownloadOptions()).Snapshot();
             var context = new OperationContext(client);
 
@@ -577,7 +579,7 @@ namespace FilesCom.Transfers
         /// </para>
         /// </remarks>
         /// <exception cref="MissingParameterException"><paramref name="remoteDirectory"/> or <paramref name="localDirectory"/> is null.</exception>
-        /// <exception cref="InvalidParameterException">A setting of <paramref name="options"/> is out of range or not allowed, such as a checkpoint directory inside <paramref name="localDirectory"/>.</exception>
+        /// <exception cref="InvalidParameterException">A setting of <paramref name="options"/> is out of range or not allowed, such as a checkpoint directory inside <paramref name="localDirectory"/>, or, on Windows, <paramref name="localDirectory"/> ends in a device name such as NUL or CON.</exception>
         /// <exception cref="IOException">A remote name cannot be a local name here, or a local folder cannot be entered or created.</exception>
         /// <exception cref="TransferCheckpointException">The checkpoint directory holds the record of another transfer, or another user could have changed it. Nothing was downloaded.</exception>
         /// <exception cref="DownloadSourceChangedException">A file changed while it was downloaded, and could not be downloaded again as it is now.</exception>
@@ -594,6 +596,7 @@ namespace FilesCom.Transfers
             {
                 throw MissingParameterException.For(nameof(localDirectory));
             }
+            WindowsDeviceNames.RefuseDownloadPath(nameof(localDirectory), localDirectory);
             DirectorySettings settings = (options ?? new DirectoryDownloadOptions()).Snapshot();
             var context = new OperationContext(client);
 

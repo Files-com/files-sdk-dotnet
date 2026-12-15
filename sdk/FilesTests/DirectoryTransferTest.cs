@@ -464,10 +464,16 @@ namespace FilesTests
 
         [TestMethod]
         [Timeout(60000)]
-        [DataRow("..", DisplayName = "A name that climbs out")]
-        [DataRow(".", DisplayName = "A name that stays put")]
-        public async Task RemoteNamesThatCannotBeLocalNamesFailBeforeAnythingIsWritten(string name)
+        [DataRow("..", false, DisplayName = "A name that climbs out")]
+        [DataRow(".", false, DisplayName = "A name that stays put")]
+        [DataRow("CONIN$", true, DisplayName = "The console's input device, on Windows")]
+        [DataRow("conout$.txt", true, DisplayName = "The console's output device, with an extension, on Windows")]
+        public async Task RemoteNamesThatCannotBeLocalNamesFailBeforeAnythingIsWritten(string name, bool onlyOnWindows)
         {
+            if (onlyOnWindows && !OperatingSystem.IsWindows())
+            {
+                Assert.Inconclusive("Requires Windows.");
+            }
             using (var server = new DownloadServer(new byte[1]))
             {
                 server.AddFile("backup/a.bin", Pattern(10, 1));

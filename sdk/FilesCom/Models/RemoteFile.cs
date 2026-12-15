@@ -26,13 +26,6 @@ namespace FilesCom.Models
 
         private static readonly SdkLog log = SdkLog.For(typeof(RemoteFile));
 
-        private static readonly HashSet<string> WindowsDeviceNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
-            "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u00b9", "COM\u00b2", "COM\u00b3",
-            "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u00b9", "LPT\u00b2", "LPT\u00b3",
-        };
-
         /// <summary>
         /// Same as <see cref="Create(string, Dictionary{string, object}, Dictionary{string, object})"/>, for the path
         /// in <paramref name="parameters"/>.
@@ -51,6 +44,7 @@ namespace FilesCom.Models
         /// <param name="path">The remote path of the file.</param>
         /// <param name="localPath">The local file to write. If null, a file with the remote file's name in the current directory.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
+        /// <exception cref="InvalidParameterException">On Windows, <paramref name="localPath"/> ends in a device name, such as NUL or CON. Nothing was sent or opened.</exception>
         public static Task<RemoteFile> DownloadFile(string path, string localPath = null, Dictionary<string, object> options = null)
         {
             return DownloadFileCore(FilesClient.Instance, path, localPath, options, CancellationToken.None);
@@ -70,7 +64,14 @@ namespace FilesCom.Models
 
         internal static async Task<RemoteFile> DownloadFileCore(FilesClient client, string path, string localPath, Dictionary<string, object> options, CancellationToken cancellationToken)
         {
-            localPath = localPath != null ? localPath : DefaultLocalPath(path);
+            if (localPath != null)
+            {
+                WindowsDeviceNames.RefuseDownloadPath(nameof(localPath), localPath);
+            }
+            else
+            {
+                localPath = DefaultLocalPath(path);
+            }
             RemoteFile f = ForPath(client, path, options);
             await f.DownloadFileAsync(localPath, cancellationToken);
             return f;
@@ -83,28 +84,11 @@ namespace FilesCom.Models
         {
             string normalizedPath = PathUtil.normalize(path);
             string name = normalizedPath.Substring(normalizedPath.LastIndexOf('/') + 1);
-            if (name.IndexOfAny(System.IO.Path.GetInvalidFileNameChars()) >= 0 || IsWindowsDeviceName(name))
+            if (name.IndexOfAny(System.IO.Path.GetInvalidFileNameChars()) >= 0 || WindowsDeviceNames.OpensDevice(name))
             {
-                throw InvalidParameterException.For("localPath", $"required because \"{name}\" is not a valid local file name");
+                throw InvalidParameterException.For("localPath", $"required because \"{name}\" is not a valid file name on this computer");
             }
             return System.IO.Directory.GetCurrentDirectory() + System.IO.Path.DirectorySeparatorChar + name;
-        }
-
-        // Whether Windows opens name as a device rather than a file. A bare device name is always a device. Anything
-        // after it, such as the extension in NUL.txt, makes it a device on some Windows versions and a file on others,
-        // so Windows decides those names: it resolves a device to a \\.\ path.
-        private static bool IsWindowsDeviceName(string name)
-        {
-            if (!System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
-            {
-                return false;
-            }
-            string baseName = name.Split('.')[0].TrimEnd(' ');
-            if (!WindowsDeviceNames.Contains(baseName))
-            {
-                return false;
-            }
-            return baseName == name || System.IO.Path.GetFullPath(name).StartsWith(@"\\.\", StringComparison.Ordinal);
         }
 
         internal static async Task<RemoteFile> DownloadFileCore(FilesClient client, string path, System.IO.Stream stream, Dictionary<string, object> options, CancellationToken cancellationToken)
@@ -701,6 +685,7 @@ namespace FilesCom.Models
         /// The local file is closed when the task ends, whether the download succeeds, fails or is cancelled. After a
         /// failure or cancellation it may be left partly written.
         /// </remarks>
+        /// <exception cref="InvalidParameterException">On Windows, <paramref name="outputFile"/> ends in a device name, such as NUL or CON. Nothing was sent or opened.</exception>
         public async Task DownloadFileAsync(string outputFile, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -708,6 +693,7 @@ namespace FilesCom.Models
             {
                 throw MissingParameterException.For(nameof(outputFile));
             }
+            WindowsDeviceNames.RefuseDownloadPath(nameof(outputFile), outputFile);
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             using (OperationContext.OperationScope download = context.Begin(cancellationToken))
             {

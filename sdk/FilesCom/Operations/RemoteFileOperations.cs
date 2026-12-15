@@ -476,6 +476,7 @@ namespace FilesCom.Operations
         /// The local file is closed when the task ends, whether the download succeeds, fails or is cancelled. After a
         /// failure or cancellation it may be left partly written.
         /// </remarks>
+        /// <exception cref="InvalidParameterException">On Windows, <paramref name="localPath"/> ends in a device name, such as NUL or CON. Nothing was sent or opened.</exception>
         public Task<RemoteFile> DownloadFileAsync(string path, string localPath = null, Dictionary<string, object> options = null, CancellationToken cancellationToken = default)
         {
             return RemoteFile.DownloadFileCore(client, path, localPath, DictionaryUtil.Copy(options), cancellationToken);

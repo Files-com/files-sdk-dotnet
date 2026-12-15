@@ -1489,6 +1489,8 @@ Console.WriteLine($"Uploaded {result.Size} bytes in {result.Parts.Count} parts")
 in place only after all bytes have arrived and passed validation. **By default, it replaces an existing local
 file.** Choose `PublicationPolicy = DownloadPublicationPolicy.CreateNew` to keep anything already at that path.
 See [Putting Downloaded Files in Place](#putting-downloaded-files-in-place) for the policies and platform limits.
+On Windows, a `localPath` that ends in a name Windows reserves for a device, such as `NUL`, `CON` or `COM1`, throws
+`InvalidParameterException` before anything is requested, as it does for `RemoteFile.DownloadFile`.
 
 The SDK uses parallel parts where storage supports both ranges and reliable version checks, and fetches the whole
 file in one response when needed. It never combines different versions. When the source changes during a download
@@ -1543,7 +1545,9 @@ In static mode, `MaxConcurrentFiles` defaults to 4, and each file has its own pa
 
 Uploads exclude symbolic links and other entries that are neither regular files nor directories, and list them in
 `DirectoryTransferResult.Excluded`. Downloads refuse symbolic links in local folder paths and remote names that
-cannot be local names, such as `..` or a name containing `:` on Windows, before writing anything.
+cannot be local names, such as `..`, or on Windows a name containing `:` or a device name such as `NUL` or `CONIN$`,
+before writing anything. On Windows, a local folder path that ends in a device name throws
+`InvalidParameterException` before anything is requested.
 
 The first failure stops active files and prevents new ones from starting. The task throws that failure after all
 active files stop. **Files already completed stay completed; a folder download does not replace the tree as one
