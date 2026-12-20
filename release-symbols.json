@@ -5453,6 +5453,7 @@
         "email": "Email",
         "email_footer_custom_text": "EmailFooterCustomText",
         "enforce_parent_site_user_ip_restrictions": "EnforceParentSiteUserIpRestrictions",
+        "exavault_api_available": "ExavaultApiAvailable",
         "fedramp": "Fedramp",
         "file_activity_events_enabled": "FileActivityEventsEnabled",
         "files_com_remote_server_enabled": "FilesComRemoteServerEnabled",

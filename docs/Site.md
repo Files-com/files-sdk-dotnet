@@ -107,6 +107,7 @@
   "domain_hsts_header": true,
   "domain_letsencrypt_chain": "example",
   "email": "john.doe@files.com",
+  "exavault_api_available": true,
   "fedramp": true,
   "files_com_remote_server_enabled": true,
   "ftp_enabled": true,
@@ -452,6 +453,7 @@
 * `domain_hsts_header` / `DomainHstsHeader`  (bool): Send HSTS (HTTP Strict Transport Security) header when visitors access the site via a custom domain?
 * `domain_letsencrypt_chain` / `DomainLetsencryptChain`  (string): Letsencrypt chain to use when registering SSL Certificate for domain. No longer used as of 2026.
 * `email` / `Email`  (string): Main email for this site
+* `exavault_api_available` / `ExavaultApiAvailable`  (bool): Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
 * `fedramp` / `Fedramp`  (bool): Are FedRAMP security restrictions enabled for this site?
 * `files_com_remote_server_enabled` / `FilesComRemoteServerEnabled`  (bool): Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
 * `ftp_enabled` / `FtpEnabled`  (bool): Is FTP enabled?
@@ -783,6 +785,7 @@ Task<Site> client.Sites.UpdateAsync(
 * `users_can_create_api_keys` (bool): Allow users to create their own API keys?
 * `users_can_create_ssh_keys` (bool): Allow users to create their own SSH keys?
 * `show_user_notifications_log_in_link` (bool): Show log in link in user notifications?
+* `exavault_api_available` (bool): Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
 * `sftp_host_key_type` (string): Sftp Host Key Type
 * `active_sftp_host_key_id` (Nullable<Int64>): Id of the currently selected custom SFTP Host Key
 * `active_sftp_host_key_ids` (Nullable<Int64>[]): Ids of the selected custom SFTP Host Keys

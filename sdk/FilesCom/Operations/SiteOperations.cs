@@ -199,6 +199,7 @@ namespace FilesCom.Operations
         ///   users_can_create_api_keys - boolean - Allow users to create their own API keys?
         ///   users_can_create_ssh_keys - boolean - Allow users to create their own SSH keys?
         ///   show_user_notifications_log_in_link - boolean - Show log in link in user notifications?
+        ///   exavault_api_available - boolean - Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         ///   sftp_host_key_type - string - Sftp Host Key Type
         ///   active_sftp_host_key_id - int64 - Id of the currently selected custom SFTP Host Key
         ///   active_sftp_host_key_ids - array(int64) - Ids of the selected custom SFTP Host Keys

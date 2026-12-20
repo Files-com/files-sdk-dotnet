@@ -368,6 +368,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("email", "");
             }
+            if (!this.attributes.ContainsKey("exavault_api_available"))
+            {
+                this.attributes.Add("exavault_api_available", false);
+            }
             if (!this.attributes.ContainsKey("fedramp"))
             {
                 this.attributes.Add("fedramp", false);
@@ -1819,6 +1823,18 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["email"]; }
             private set { attributes["email"] = value; }
+        }
+
+        /// <summary>
+        /// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        /// </summary>
+        [JsonInclude]
+        [JsonConverter(typeof(BooleanJsonConverter))]
+        [JsonPropertyName("exavault_api_available")]
+        public bool ExavaultApiAvailable
+        {
+            get { return attributes["exavault_api_available"] == null ? false : (bool)attributes["exavault_api_available"]; }
+            private set { attributes["exavault_api_available"] = value; }
         }
 
         /// <summary>
@@ -3301,6 +3317,7 @@ namespace FilesCom.Models
         ///   users_can_create_api_keys - boolean - Allow users to create their own API keys?
         ///   users_can_create_ssh_keys - boolean - Allow users to create their own SSH keys?
         ///   show_user_notifications_log_in_link - boolean - Show log in link in user notifications?
+        ///   exavault_api_available - boolean - Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         ///   sftp_host_key_type - string - Sftp Host Key Type
         ///   active_sftp_host_key_id - int64 - Id of the currently selected custom SFTP Host Key
         ///   active_sftp_host_key_ids - array(int64) - Ids of the selected custom SFTP Host Keys
@@ -3865,6 +3882,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("show_user_notifications_log_in_link", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: show_user_notifications_log_in_link is null, which cannot be sent" : "Bad parameter: show_user_notifications_log_in_link must be of type bool", "show_user_notifications_log_in_link");
+            }
+            if (parameters.TryGetValue("exavault_api_available", out parameterValue) && !(parameterValue is bool))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: exavault_api_available is null, which cannot be sent" : "Bad parameter: exavault_api_available must be of type bool", "exavault_api_available");
             }
             if (parameters.TryGetValue("sftp_host_key_type", out parameterValue) && !(parameterValue is string))
             {
