@@ -530,7 +530,7 @@
 * `site_header` / `SiteHeader`  (string): Custom site header text for authenticated pages
 * `site_public_footer` / `SitePublicFooter`  (string): Custom site footer text for public pages
 * `site_public_header` / `SitePublicHeader`  (string): Custom site header text for public pages
-* `smtp_address` / `SmtpAddress`  (string): SMTP server hostname or IP
+* `smtp_address` / `SmtpAddress`  (string): SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 * `smtp_authentication` / `SmtpAuthentication`  (string): SMTP server authentication type
 * `smtp_from` / `SmtpFrom`  (string): From address to use when mailing through custom SMTP
 * `smtp_port` / `SmtpPort`  (Nullable<Int64>): SMTP server port
@@ -826,7 +826,7 @@ Task<Site> client.Sites.UpdateAsync(
 * `login_help_text` (string): Login help text
 * `use_dedicated_ips_for_smtp` (bool): If using custom SMTP, should we use dedicated IPs to deliver emails?
 * `email_footer_custom_text` (string): Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
-* `smtp_address` (string): SMTP server hostname or IP
+* `smtp_address` (string): SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 * `smtp_authentication` (string): SMTP server authentication type
 * `smtp_from` (string): From address to use when mailing through custom SMTP
 * `smtp_username` (string): SMTP server username
@@ -850,4 +850,4 @@ Task<Site> client.Sites.UpdateAsync(
 * `login_page_background_image_delete` (bool): If true, will delete the file stored in login_page_background_image
 * `disable_2fa_with_delay` (bool): If set to true, we will begin the process of disabling 2FA on this site.
 * `redirect_old_subdomain` (bool): If true, and if changing the site subdomain, then create a redirect from the previous Files.com subdomain to the new Files.com subdomain.
-* `smtp_password` (string): Password for SMTP server.
+* `smtp_password` (string): Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled.
