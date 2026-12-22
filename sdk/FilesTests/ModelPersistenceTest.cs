@@ -90,6 +90,8 @@ namespace FilesTests
             site.On("GET", "/users/9", request => LoopbackSite.Json(
                 "{\"id\":9,\"username\":\"found\",\"notes\":null,\"authenticate_until\":\"2026-10-01T00:00:00Z\",\"group_ids\":\"1,2\"}"));
             site.On("PATCH", "/users/9", request => LoopbackSite.Json("{\"id\":9,\"username\":\"found\",\"name\":\"Found User\"}"));
+            site.On("PATCH", "/files/a.txt", request => LoopbackSite.Json("{\"path\":\"a.txt\",\"size\":5,\"priority_color\":\"red\"}"));
+            site.On("POST", "/files/a.txt", request => LoopbackSite.Json("{\"path\":\"a.txt\",\"size\":5}"));
             FilesClient client = FilesClient.Create(site.Configuration());
 
             // Only the required username: none of the defaults of the other attributes are sent.
@@ -117,14 +119,25 @@ namespace FilesTests
             InvalidParameterException rejected = await Assert.ThrowsExactlyAsync<InvalidParameterException>(() => found.SaveAsync());
             Assert.AreEqual("Bad parameter: notes is null, which cannot be sent", rejected.Message);
 
+            // A file is updated at its path, unless it has an action, such as completing an upload.
+            RemoteFile file = client.RemoteFiles.New(new Dictionary<string, object> { { "path", "a.txt" } });
+            file.PriorityColor = "red";
+            await file.SaveAsync();
+            Assert.AreEqual(5, file.Size);
+            await client.RemoteFiles.New(new Dictionary<string, object> { { "path", "a.txt" }, { "action", "end" }, { "ref", "upload-1" } }).SaveAsync();
+
             site.AssertReceived(
                 "POST /users key=key-a workspace=11",
                 "POST /users key=key-a workspace=11",
                 "GET /users/9?id=9 key=key-a workspace=11",
-                "PATCH /users/9 key=key-a workspace=11");
+                "PATCH /users/9 key=key-a workspace=11",
+                "PATCH /files/a.txt key=key-a workspace=11",
+                "POST /files/a.txt key=key-a workspace=11");
             Assert.AreEqual("username=new-user", Fields(site.Requests[0].Body));
             Assert.AreEqual("ftp_permission=false notes= password_validity_days=0 username=explicit", Fields(site.Requests[1].Body));
             Assert.AreEqual("id=9 name=Found User", Fields(site.Requests[3].Body));
+            Assert.AreEqual("path=a.txt priority_color=red", Fields(site.Requests[4].Body));
+            Assert.AreEqual("action=end path=a.txt ref=upload-1", Fields(site.Requests[5].Body));
         }
 
         [TestMethod]

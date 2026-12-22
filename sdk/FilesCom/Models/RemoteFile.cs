@@ -2491,6 +2491,7 @@ namespace FilesCom.Models
 
 
         private static readonly string[] CreateParameterNames = { "path", "action", "custom_metadata", "length", "mkdir_parents", "part", "parts", "provided_mtime", "ref", "restart", "size", "copy_behaviors", "structure", "with_rename", "buffered_upload", "with_direct_connection_info" };
+        private static readonly string[] UpdateParameterNames = { "path", "custom_metadata", "provided_mtime", "priority_color" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -2501,7 +2502,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// Creates this RemoteFile on Files.com.
+        /// Creates this RemoteFile on Files.com if its action is set, or else updates it.
         /// It sends the attributes set on this object, in its constructor or with its properties, or changed in place,
         /// such as an element of an array, since it was made or last came from Files.com, of those that operation
         /// takes; it sends no other attributes, and no defaults. Each goes in the form its parameter takes, such as a
@@ -2510,6 +2511,11 @@ namespace FilesCom.Models
         /// <param name="cancellationToken">Stops the request.</param>
         public async Task SaveAsync(CancellationToken cancellationToken = default)
         {
+            if (this.attributes["action"] == null)
+            {
+                await UpdateCore(AttributesToSave(UpdateParameterNames), cancellationToken);
+                return;
+            }
             RemoteFile created = await RemoteFile.CreateCore(new OperationContext(FilesClient.Bind(ref client), origin), Path, AttributesToSave(CreateParameterNames), DictionaryUtil.Copy(this.options), cancellationToken);
             Refresh(created.getAttributes());
             origin = ((IModel)created).Origin;
