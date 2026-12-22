@@ -30,6 +30,10 @@
     3
   ],
   "partner_channel_template_id": 1,
+  "partner_channel_template_ids": [
+    1,
+    2
+  ],
   "partnership_role": "host",
   "responsible_group_id": 1,
   "responsible_user_id": 1,
@@ -57,7 +61,8 @@
 * `name` / `Name`  (string): The name of the Partner.
 * `notes` / `Notes`  (string): Notes about this Partner.
 * `partner_admin_ids` / `PartnerAdminIds`  (Nullable<Int64>[]): Array of User IDs that are Partner Admins for this Partner.
-* `partner_channel_template_id` / `PartnerChannelTemplateId`  (Nullable<Int64>): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` / `PartnerChannelTemplateId`  (Nullable<Int64>): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` / `PartnerChannelTemplateIds`  (Nullable<Int64>[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `partnership_role` / `PartnershipRole`  (string): This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.
 * `responsible_group_id` / `ResponsibleGroupId`  (Nullable<Int64>): ID of the Group responsible for this Partner.
 * `responsible_user_id` / `ResponsibleUserId`  (Nullable<Int64>): ID of the User responsible for this Partner.
@@ -158,7 +163,8 @@ Task<Partner> client.Partners.CreateAsync(
 * `allow_user_creation` (bool): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (bool): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (string): Notes about this Partner.
-* `partner_channel_template_id` (Nullable<Int64>): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Nullable<Int64>): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Nullable<Int64>[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Nullable<Int64>): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Nullable<Int64>): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (bool): Show Partner users a simplified home page built from this Partner's Channels.
@@ -202,7 +208,8 @@ Task<Partner> client.Partners.UpdateAsync(
 * `allow_user_creation` (bool): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (bool): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (string): Notes about this Partner.
-* `partner_channel_template_id` (Nullable<Int64>): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Nullable<Int64>): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Nullable<Int64>[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Nullable<Int64>): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Nullable<Int64>): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (bool): Show Partner users a simplified home page built from this Partner's Channels.
@@ -258,6 +265,7 @@ parameters.Add("allow_user_creation", false);
 parameters.Add("cc_emails_to_responsible_party", false);
 parameters.Add("notes", "This is a note about the partner.");
 parameters.Add("partner_channel_template_id", 1L);
+parameters.Add("partner_channel_template_ids", new Nullable<Int64>[] { 1, 2 });
 parameters.Add("responsible_group_id", 1L);
 parameters.Add("responsible_user_id", 1L);
 parameters.Add("show_partner_channel_home_page", false);
@@ -283,7 +291,8 @@ When it succeeds, the object takes the attributes Files.com returns. The `Partne
 * `allow_user_creation` (bool): Allow Partner Admins to create users.
 * `cc_emails_to_responsible_party` (bool): When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 * `notes` (string): Notes about this Partner.
-* `partner_channel_template_id` (Nullable<Int64>): ID of the Partner Channel Template assigned to this Partner.
+* `partner_channel_template_id` (Nullable<Int64>): First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+* `partner_channel_template_ids` (Nullable<Int64>[]): IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 * `responsible_group_id` (Nullable<Int64>): ID of the Group responsible for this Partner.
 * `responsible_user_id` (Nullable<Int64>): ID of the User responsible for this Partner.
 * `show_partner_channel_home_page` (bool): Show Partner users a simplified home page built from this Partner's Channels.

@@ -34,7 +34,7 @@ namespace FilesContractTests.Records
             List<JsonObject> made = new List<JsonObject>();
             for (int i = 0; i < count; i++)
             {
-                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["ai_assistant_personality_id"] = (Int64)7, ["allowed_ips"] = "contract-allowed_ips", ["allow_bypassing_2fa_policies"] = true, ["allow_credential_changes"] = true, ["allow_providing_gpg_keys"] = true, ["allow_user_creation"] = true, ["cc_emails_to_responsible_party"] = true, ["notes"] = "contract-notes", ["partner_channel_template_id"] = (Int64)7, ["responsible_group_id"] = (Int64)7, ["responsible_user_id"] = (Int64)7, ["show_partner_channel_home_page"] = true, ["tags"] = "contract-tags", ["name"] = "contract-name", ["root_folder"] = "contract-root_folder", ["workspace_id"] = (Int64)7 })));
+                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["ai_assistant_personality_id"] = (Int64)7, ["allowed_ips"] = "contract-allowed_ips", ["allow_bypassing_2fa_policies"] = true, ["allow_credential_changes"] = true, ["allow_providing_gpg_keys"] = true, ["allow_user_creation"] = true, ["cc_emails_to_responsible_party"] = true, ["notes"] = "contract-notes", ["partner_channel_template_id"] = (Int64)7, ["partner_channel_template_ids"] = new Nullable<Int64>[] { 3 }, ["responsible_group_id"] = (Int64)7, ["responsible_user_id"] = (Int64)7, ["show_partner_channel_home_page"] = true, ["tags"] = "contract-tags", ["name"] = "contract-name", ["root_folder"] = "contract-root_folder", ["workspace_id"] = (Int64)7 })));
             }
             return Conform(made.ToArray());
         }
@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "Partner", ("allow_bypassing_2fa_policies", "boolean"), ("allowed_ips", "string"), ("allow_credential_changes", "boolean"), ("allow_providing_gpg_keys", "boolean"), ("allow_user_creation", "boolean"), ("cc_emails_to_responsible_party", "boolean"), ("id", "int64"), ("ai_assistant_personality_id", "int64"), ("workspace_id", "int64"), ("name", "string"), ("notes", "string"), ("partner_admin_ids", "array(int64)"), ("partner_channel_template_id", "int64"), ("partnership_role", "string"), ("responsible_group_id", "int64"), ("responsible_user_id", "int64"), ("root_folder", "string"), ("show_partner_channel_home_page", "boolean"), ("tags", "string"), ("user_ids", "array(int64)"));
+                Simulator.Conforms(record, "Partner", ("allow_bypassing_2fa_policies", "boolean"), ("allowed_ips", "string"), ("allow_credential_changes", "boolean"), ("allow_providing_gpg_keys", "boolean"), ("allow_user_creation", "boolean"), ("cc_emails_to_responsible_party", "boolean"), ("id", "int64"), ("ai_assistant_personality_id", "int64"), ("workspace_id", "int64"), ("name", "string"), ("notes", "string"), ("partner_admin_ids", "array(int64)"), ("partner_channel_template_id", "int64"), ("partner_channel_template_ids", "array(int64)"), ("partnership_role", "string"), ("responsible_group_id", "int64"), ("responsible_user_id", "int64"), ("root_folder", "string"), ("show_partner_channel_home_page", "boolean"), ("tags", "string"), ("user_ids", "array(int64)"));
             }
             return records;
         }
@@ -71,6 +71,7 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "notes", model.Notes, what);
             Simulator.Same(record, "partner_admin_ids", model.PartnerAdminIds, what);
             Simulator.Same(record, "partner_channel_template_id", model.PartnerChannelTemplateId, what);
+            Simulator.Same(record, "partner_channel_template_ids", model.PartnerChannelTemplateIds, what);
             Simulator.Same(record, "partnership_role", model.PartnershipRole, what);
             Simulator.Same(record, "responsible_group_id", model.ResponsibleGroupId, what);
             Simulator.Same(record, "responsible_user_id", model.ResponsibleUserId, what);
@@ -85,11 +86,11 @@ namespace FilesContractTests.Records
         {
             string operation = await Simulator.RecordOperationAsync("Partner", "create");
             await Simulator.ResetAsync();
-            Dictionary<string, object> sent = new Dictionary<string, object> { ["ai_assistant_personality_id"] = (Int64)7, ["allowed_ips"] = "contract-allowed_ips", ["allow_bypassing_2fa_policies"] = true, ["allow_credential_changes"] = true, ["allow_providing_gpg_keys"] = true, ["allow_user_creation"] = true, ["cc_emails_to_responsible_party"] = true, ["notes"] = "contract-notes", ["partner_channel_template_id"] = (Int64)7, ["responsible_group_id"] = (Int64)7, ["responsible_user_id"] = (Int64)7, ["show_partner_channel_home_page"] = true, ["tags"] = "contract-tags", ["name"] = "contract-name", ["root_folder"] = "contract-root_folder", ["workspace_id"] = (Int64)7 };
+            Dictionary<string, object> sent = new Dictionary<string, object> { ["ai_assistant_personality_id"] = (Int64)7, ["allowed_ips"] = "contract-allowed_ips", ["allow_bypassing_2fa_policies"] = true, ["allow_credential_changes"] = true, ["allow_providing_gpg_keys"] = true, ["allow_user_creation"] = true, ["cc_emails_to_responsible_party"] = true, ["notes"] = "contract-notes", ["partner_channel_template_id"] = (Int64)7, ["partner_channel_template_ids"] = new Nullable<Int64>[] { 3 }, ["responsible_group_id"] = (Int64)7, ["responsible_user_id"] = (Int64)7, ["show_partner_channel_home_page"] = true, ["tags"] = "contract-tags", ["name"] = "contract-name", ["root_folder"] = "contract-root_folder", ["workspace_id"] = (Int64)7 };
             Partner created = await Simulator.Sdk(operation).Partners.CreateAsync(sent);
-            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["ai_assistant_personality_id"] = "number", ["allowed_ips"] = "string", ["allow_bypassing_2fa_policies"] = "boolean", ["allow_credential_changes"] = "boolean", ["allow_providing_gpg_keys"] = "boolean", ["allow_user_creation"] = "boolean", ["cc_emails_to_responsible_party"] = "boolean", ["notes"] = "string", ["partner_channel_template_id"] = "number", ["responsible_group_id"] = "number", ["responsible_user_id"] = "number", ["show_partner_channel_home_page"] = "boolean", ["tags"] = "string", ["name"] = "string", ["root_folder"] = "string", ["workspace_id"] = "number" });
+            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["ai_assistant_personality_id"] = "number", ["allowed_ips"] = "string", ["allow_bypassing_2fa_policies"] = "boolean", ["allow_credential_changes"] = "boolean", ["allow_providing_gpg_keys"] = "boolean", ["allow_user_creation"] = "boolean", ["cc_emails_to_responsible_party"] = "boolean", ["notes"] = "string", ["partner_channel_template_id"] = "number", ["partner_channel_template_ids"] = "array", ["responsible_group_id"] = "number", ["responsible_user_id"] = "number", ["show_partner_channel_home_page"] = "boolean", ["tags"] = "string", ["name"] = "string", ["root_folder"] = "string", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            Simulator.Kept(sent, record, "Partner.create", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "root_folder", "workspace_id");
+            Simulator.Kept(sent, record, "Partner.create", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "partner_channel_template_ids", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "root_folder", "workspace_id");
             AssertModel(record, created, "Partner.create");
         }
 
@@ -136,6 +137,7 @@ namespace FilesContractTests.Records
             sent["cc_emails_to_responsible_party"] = false;
             sent["notes"] = "contract-notes-2";
             sent["partner_channel_template_id"] = (Int64)8;
+            sent["partner_channel_template_ids"] = new Nullable<Int64>[] { 4 };
             sent["responsible_group_id"] = (Int64)8;
             sent["responsible_user_id"] = (Int64)8;
             sent["show_partner_channel_home_page"] = false;
@@ -144,9 +146,9 @@ namespace FilesContractTests.Records
             sent["partnership_role"] = "guest";
             sent["root_folder"] = "contract-root_folder-2";
             Partner updated = await Simulator.Sdk(operation).Partners.UpdateAsync((long)record["id"], sent);
-            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["ai_assistant_personality_id"] = "number", ["allowed_ips"] = "string", ["allow_bypassing_2fa_policies"] = "boolean", ["allow_credential_changes"] = "boolean", ["allow_providing_gpg_keys"] = "boolean", ["allow_user_creation"] = "boolean", ["cc_emails_to_responsible_party"] = "boolean", ["notes"] = "string", ["partner_channel_template_id"] = "number", ["responsible_group_id"] = "number", ["responsible_user_id"] = "number", ["show_partner_channel_home_page"] = "boolean", ["tags"] = "string", ["name"] = "string", ["partnership_role"] = "string", ["root_folder"] = "string" });
+            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["ai_assistant_personality_id"] = "number", ["allowed_ips"] = "string", ["allow_bypassing_2fa_policies"] = "boolean", ["allow_credential_changes"] = "boolean", ["allow_providing_gpg_keys"] = "boolean", ["allow_user_creation"] = "boolean", ["cc_emails_to_responsible_party"] = "boolean", ["notes"] = "string", ["partner_channel_template_id"] = "number", ["partner_channel_template_ids"] = "array", ["responsible_group_id"] = "number", ["responsible_user_id"] = "number", ["show_partner_channel_home_page"] = "boolean", ["tags"] = "string", ["name"] = "string", ["partnership_role"] = "string", ["root_folder"] = "string" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            Simulator.Kept(sent, now, "Partner.update", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "partnership_role", "root_folder");
+            Simulator.Kept(sent, now, "Partner.update", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "partner_channel_template_ids", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "partnership_role", "root_folder");
             AssertModel(now, updated, "Partner.update");
         }
 

@@ -29,7 +29,7 @@ Earlier versions of FilesCom remain available on NuGet for applications that can
 
 FilesCom 2.0 requires these versions, or later, of the packages it uses:
 
-- log4net 3.5.0
+- log4net 3.6.0
 - Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Http 10.0.16
 - Polly.Core 8.8.0
 - System.Configuration.ConfigurationManager 10.0.16

@@ -23,6 +23,10 @@ namespace FilesCom.Models
         // The names of the attributes set on this object, by its constructor or its properties, since it was made
         // or last came from Files.com. SaveAsync sends these, never the defaults of attributes nobody set.
         private readonly HashSet<string> unsaved = new HashSet<string>();
+        // The JSON, when handed out since then, of the arrays among them that callers can change in place, directly or
+        // through a model in them. SaveAsync compares each with the array's JSON now, and sends the ones that differ.
+        private readonly Dictionary<string, string> handedOut = new Dictionary<string, string>();
+        private static readonly string[] ArrayAttributeNames = { "partner_channel_template_ids" };
         /// <summary>
         /// Makes a Partner with no attributes set and no options.
         /// </summary>
@@ -96,6 +100,10 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("partner_channel_template_id", null);
             }
+            if (!this.attributes.ContainsKey("partner_channel_template_ids"))
+            {
+                this.attributes.Add("partner_channel_template_ids", new Nullable<Int64>[0]);
+            }
             if (!this.attributes.ContainsKey("partnership_role"))
             {
                 this.attributes.Add("partnership_role", null);
@@ -132,6 +140,11 @@ namespace FilesCom.Models
         /// </summary>
         public Dictionary<string, object> getAttributes()
         {
+            // The copy holds this object's own arrays, which the caller can change in place as through its properties.
+            foreach (string name in ArrayAttributeNames)
+            {
+                HandedOut(name);
+            }
             return new Dictionary<string, object>(this.attributes);
         }
 
@@ -172,6 +185,7 @@ namespace FilesCom.Models
         void IJsonOnDeserialized.OnDeserialized()
         {
             unsaved.Clear();
+            handedOut.Clear();
         }
 
 
@@ -311,13 +325,23 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [JsonPropertyName("partner_channel_template_id")]
         public Nullable<Int64> PartnerChannelTemplateId
         {
             get { return (Nullable<Int64>)attributes["partner_channel_template_id"]; }
             set { attributes["partner_channel_template_id"] = value; unsaved.Add("partner_channel_template_id"); }
+        }
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        [JsonPropertyName("partner_channel_template_ids")]
+        public Nullable<Int64>[] PartnerChannelTemplateIds
+        {
+            get { return (Nullable<Int64>[])HandedOut("partner_channel_template_ids"); }
+            set { attributes["partner_channel_template_ids"] = value; unsaved.Add("partner_channel_template_ids"); }
         }
 
         /// <summary>
@@ -401,7 +425,8 @@ namespace FilesCom.Models
         ///   allow_user_creation - boolean - Allow Partner Admins to create users.
         ///   cc_emails_to_responsible_party - boolean - When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         ///   notes - string - Notes about this Partner.
-        ///   partner_channel_template_id - int64 - ID of the Partner Channel Template assigned to this Partner.
+        ///   partner_channel_template_id - int64 - First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        ///   partner_channel_template_ids - array(int64) - IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         ///   responsible_group_id - int64 - ID of the Group responsible for this Partner.
         ///   responsible_user_id - int64 - ID of the User responsible for this Partner.
         ///   show_partner_channel_home_page - boolean - Show Partner users a simplified home page built from this Partner's Channels.
@@ -430,7 +455,8 @@ namespace FilesCom.Models
         ///   allow_user_creation - boolean - Allow Partner Admins to create users.
         ///   cc_emails_to_responsible_party - boolean - When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         ///   notes - string - Notes about this Partner.
-        ///   partner_channel_template_id - int64 - ID of the Partner Channel Template assigned to this Partner.
+        ///   partner_channel_template_id - int64 - First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        ///   partner_channel_template_ids - array(int64) - IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         ///   responsible_group_id - int64 - ID of the Group responsible for this Partner.
         ///   responsible_user_id - int64 - ID of the User responsible for this Partner.
         ///   show_partner_channel_home_page - boolean - Show Partner users a simplified home page built from this Partner's Channels.
@@ -503,6 +529,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("partner_channel_template_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_id is null, which cannot be sent" : "Bad parameter: partner_channel_template_id must be of type Nullable<Int64>", "partner_channel_template_id");
+            }
+            if (parameters.TryGetValue("partner_channel_template_ids", out parameterValue) && !(parameterValue is Nullable<Int64>[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_ids is null, which cannot be sent" : "Bad parameter: partner_channel_template_ids must be of type Nullable<Int64>[]", "partner_channel_template_ids");
             }
             if (parameters.TryGetValue("responsible_group_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
@@ -612,8 +642,8 @@ namespace FilesCom.Models
         }
 
 
-        private static readonly string[] CreateParameterNames = { "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "root_folder", "workspace_id" };
-        private static readonly string[] UpdateParameterNames = { "id", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "partnership_role", "root_folder" };
+        private static readonly string[] CreateParameterNames = { "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "partner_channel_template_ids", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "root_folder", "workspace_id" };
+        private static readonly string[] UpdateParameterNames = { "id", "ai_assistant_personality_id", "allowed_ips", "allow_bypassing_2fa_policies", "allow_credential_changes", "allow_providing_gpg_keys", "allow_user_creation", "cc_emails_to_responsible_party", "notes", "partner_channel_template_id", "partner_channel_template_ids", "responsible_group_id", "responsible_user_id", "show_partner_channel_home_page", "tags", "name", "partnership_role", "root_folder" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -650,12 +680,30 @@ namespace FilesCom.Models
             Dictionary<string, object> toSave = new Dictionary<string, object>();
             foreach (string name in parameterNames)
             {
-                if (unsaved.Contains(name))
+                if (unsaved.Contains(name) || ChangedInPlace(name))
                 {
                     toSave[name] = attributes[name];
                 }
             }
             return toSave;
+        }
+
+        // An array attribute, for a property or getAttributes to hand out. Its JSON is kept the first time, as the caller
+        // can change the array, or an array in a model in it, without setting anything.
+        private object HandedOut(string name)
+        {
+            object value = attributes[name];
+            if (value != null && !handedOut.ContainsKey(name))
+            {
+                handedOut[name] = JsonSerializer.Serialize(value, JsonUtil.Options);
+            }
+            return value;
+        }
+
+        // Whether an array handed out has been changed in place since, at any depth.
+        private bool ChangedInPlace(string name)
+        {
+            return handedOut.TryGetValue(name, out string handedOutJson) && JsonSerializer.Serialize(attributes[name], JsonUtil.Options) != handedOutJson;
         }
 
         // Takes the attributes Files.com returned for this object after saving or updating it, which the response's
@@ -664,6 +712,7 @@ namespace FilesCom.Models
         {
             attributes = saved;
             unsaved.Clear();
+            handedOut.Clear();
         }
 
         /// <summary>
@@ -809,7 +858,8 @@ namespace FilesCom.Models
         ///   allow_user_creation - boolean - Allow Partner Admins to create users.
         ///   cc_emails_to_responsible_party - boolean - When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         ///   notes - string - Notes about this Partner.
-        ///   partner_channel_template_id - int64 - ID of the Partner Channel Template assigned to this Partner.
+        ///   partner_channel_template_id - int64 - First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        ///   partner_channel_template_ids - array(int64) - IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         ///   responsible_group_id - int64 - ID of the Group responsible for this Partner.
         ///   responsible_user_id - int64 - ID of the User responsible for this Partner.
         ///   show_partner_channel_home_page - boolean - Show Partner users a simplified home page built from this Partner's Channels.
@@ -885,6 +935,10 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_id is null, which cannot be sent" : "Bad parameter: partner_channel_template_id must be of type Nullable<Int64>", "partner_channel_template_id");
             }
+            if (parameters.TryGetValue("partner_channel_template_ids", out parameterValue) && !(parameterValue is Nullable<Int64>[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_ids is null, which cannot be sent" : "Bad parameter: partner_channel_template_ids must be of type Nullable<Int64>[]", "partner_channel_template_ids");
+            }
             if (parameters.TryGetValue("responsible_group_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: responsible_group_id is null, which cannot be sent" : "Bad parameter: responsible_group_id must be of type Nullable<Int64>", "responsible_group_id");
@@ -929,7 +983,8 @@ namespace FilesCom.Models
         ///   allow_user_creation - boolean - Allow Partner Admins to create users.
         ///   cc_emails_to_responsible_party - boolean - When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         ///   notes - string - Notes about this Partner.
-        ///   partner_channel_template_id - int64 - ID of the Partner Channel Template assigned to this Partner.
+        ///   partner_channel_template_id - int64 - First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        ///   partner_channel_template_ids - array(int64) - IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         ///   responsible_group_id - int64 - ID of the Group responsible for this Partner.
         ///   responsible_user_id - int64 - ID of the User responsible for this Partner.
         ///   show_partner_channel_home_page - boolean - Show Partner users a simplified home page built from this Partner's Channels.
@@ -1013,6 +1068,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("partner_channel_template_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_id is null, which cannot be sent" : "Bad parameter: partner_channel_template_id must be of type Nullable<Int64>", "partner_channel_template_id");
+            }
+            if (parameters.TryGetValue("partner_channel_template_ids", out parameterValue) && !(parameterValue is Nullable<Int64>[]))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: partner_channel_template_ids is null, which cannot be sent" : "Bad parameter: partner_channel_template_ids must be of type Nullable<Int64>[]", "partner_channel_template_ids");
             }
             if (parameters.TryGetValue("responsible_group_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {

@@ -3848,6 +3848,7 @@
         "notes": "Notes",
         "partner_admin_ids": "PartnerAdminIds",
         "partner_channel_template_id": "PartnerChannelTemplateId",
+        "partner_channel_template_ids": "PartnerChannelTemplateIds",
         "partnership_role": "PartnershipRole",
         "responsible_group_id": "ResponsibleGroupId",
         "responsible_user_id": "ResponsibleUserId",
