@@ -1704,6 +1704,7 @@
       "properties": {
         "body": "Body",
         "id": "Id",
+        "in_use": "InUse",
         "name": "Name",
         "use_with_bundles": "UseWithBundles",
         "use_with_inboxes": "UseWithInboxes",

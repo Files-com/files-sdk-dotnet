@@ -115,7 +115,7 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   name - string - Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
-        ///   body - string - Body text of Clickwrap (supports Markdown formatting).
+        ///   body - string - Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         ///   use_with_bundles - string - Use this Clickwrap for Bundles?
         ///   use_with_inboxes - string - Use this Clickwrap for Inboxes?
         ///   use_with_users - string - Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).
@@ -136,7 +136,7 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   name - string - Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
-        ///   body - string - Body text of Clickwrap (supports Markdown formatting).
+        ///   body - string - Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         ///   use_with_bundles - string - Use this Clickwrap for Bundles?
         ///   use_with_inboxes - string - Use this Clickwrap for Inboxes?
         ///   use_with_users - string - Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).

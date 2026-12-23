@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "Clickwrap", ("id", "int64"), ("name", "string"), ("body", "string"), ("use_with_users", "string"), ("use_with_bundles", "string"), ("use_with_inboxes", "string"));
+                Simulator.Conforms(record, "Clickwrap", ("id", "int64"), ("name", "string"), ("body", "string"), ("use_with_users", "string"), ("use_with_bundles", "string"), ("use_with_inboxes", "string"), ("in_use", "boolean"));
             }
             return records;
         }
@@ -64,6 +64,7 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "use_with_users", model.UseWithUsers, what);
             Simulator.Same(record, "use_with_bundles", model.UseWithBundles, what);
             Simulator.Same(record, "use_with_inboxes", model.UseWithInboxes, what);
+            Simulator.Same(record, "in_use", model.InUse, what);
         }
 
         [TestMethod]
