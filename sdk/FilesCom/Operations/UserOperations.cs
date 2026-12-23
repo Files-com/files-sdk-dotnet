@@ -359,6 +359,7 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="id">User ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
@@ -377,6 +378,7 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="id">User ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>

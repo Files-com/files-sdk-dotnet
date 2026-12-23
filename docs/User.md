@@ -574,6 +574,7 @@ Task client.Users.DeleteAsync(
 
 * `id` (Nullable<Int64>): Required - User ID.
 * `new_owner_id` (Nullable<Int64>): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+* `revoke_bundles` (bool): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
 
 
 ---
@@ -799,6 +800,7 @@ var user = await User.Find(1L);
 var parameters = new Dictionary<string, object>();
 
 parameters.Add("new_owner_id", 1L);
+parameters.Add("revoke_bundles", false);
 
 await user.Delete(parameters);
 ```
@@ -809,6 +811,7 @@ await user.Delete(parameters);
 
 * `id` (Nullable<Int64>): Required - User ID.
 * `new_owner_id` (Nullable<Int64>): Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+* `revoke_bundles` (bool): If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
 
 
 ---

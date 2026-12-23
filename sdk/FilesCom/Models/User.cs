@@ -2168,6 +2168,7 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         public Task Delete(Dictionary<string, object> parameters)
@@ -2178,6 +2179,7 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="cancellationToken">Stops the request.</param>
@@ -2226,6 +2228,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("new_owner_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: new_owner_id is null, which cannot be sent" : "Bad parameter: new_owner_id must be of type Nullable<Int64>", "new_owner_id");
+            }
+            if (parameters.TryGetValue("revoke_bundles", out parameterValue) && !(parameterValue is bool))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: revoke_bundles is null, which cannot be sent" : "Bad parameter: revoke_bundles must be of type bool", "revoke_bundles");
             }
 
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
@@ -3420,6 +3426,7 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="id">User ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
@@ -3436,6 +3443,7 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   new_owner_id - int64 - Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+        ///   revoke_bundles - boolean - If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
         /// </summary>
         /// <param name="id">User ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
@@ -3480,6 +3488,10 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("new_owner_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: new_owner_id is null, which cannot be sent" : "Bad parameter: new_owner_id must be of type Nullable<Int64>", "new_owner_id");
+            }
+            if (parameters.TryGetValue("revoke_bundles", out parameterValue) && !(parameterValue is bool))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: revoke_bundles is null, which cannot be sent" : "Bad parameter: revoke_bundles must be of type bool", "revoke_bundles");
             }
 
             await FilesClient.SendRequestAndDiscard(context, $"/users/{System.Uri.EscapeDataString(parameters["id"].ToString())}", System.Net.Http.HttpMethod.Delete, parameters, options, cancellationToken);
