@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "As2Station", ("id", "int64"), ("workspace_id", "int64"), ("name", "string"), ("uri", "string"), ("domain", "string"), ("hex_public_certificate_serial", "string"), ("public_certificate_md5", "string"), ("public_certificate", "string"), ("private_key_md5", "string"), ("public_certificate_subject", "string"), ("public_certificate_issuer", "string"), ("public_certificate_serial", "string"), ("public_certificate_not_before", "string"), ("public_certificate_not_after", "string"), ("private_key_password_md5", "string"));
+                Simulator.Conforms(record, "As2Station", ("id", "int64"), ("workspace_id", "int64"), ("name", "string"), ("uri", "string"), ("domain", "string"), ("hex_public_certificate_serial", "string"), ("public_certificate_md5", "string"), ("public_certificate", "string"), ("private_key_md5", "string"), ("public_certificate_subject", "string"), ("public_certificate_issuer", "string"), ("public_certificate_serial", "string"), ("public_certificate_not_before", "string"), ("public_certificate_not_after", "string"));
             }
             return records;
         }
@@ -72,7 +72,6 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "public_certificate_serial", model.PublicCertificateSerial, what);
             Simulator.Same(record, "public_certificate_not_before", model.PublicCertificateNotBefore, what);
             Simulator.Same(record, "public_certificate_not_after", model.PublicCertificateNotAfter, what);
-            Simulator.Same(record, "private_key_password_md5", model.PrivateKeyPasswordMd5, what);
         }
 
         [TestMethod]

@@ -712,7 +712,6 @@
         "private_key": "PrivateKey",
         "private_key_md5": "PrivateKeyMd5",
         "private_key_password": "PrivateKeyPassword",
-        "private_key_password_md5": "PrivateKeyPasswordMd5",
         "public_certificate": "PublicCertificate",
         "public_certificate_issuer": "PublicCertificateIssuer",
         "public_certificate_md5": "PublicCertificateMd5",
@@ -759,6 +758,9 @@
           ],
           "route": "POST /as2_stations"
         }
+      },
+      "retired_properties": {
+        "private_key_password_md5": "PrivateKeyPasswordMd5"
       }
     },
     "Auto": {
@@ -2972,7 +2974,6 @@
         "private_key": "PrivateKey",
         "private_key_md5": "PrivateKeyMd5",
         "private_key_password": "PrivateKeyPassword",
-        "private_key_password_md5": "PrivateKeyPasswordMd5",
         "public_key": "PublicKey",
         "public_key_md5": "PublicKeyMd5",
         "status": "Status",
@@ -3016,6 +3017,9 @@
           ],
           "route": "POST /gpg_keys"
         }
+      },
+      "retired_properties": {
+        "private_key_password_md5": "PrivateKeyPasswordMd5"
       }
     },
     "Group": {

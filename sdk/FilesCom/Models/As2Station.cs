@@ -96,10 +96,6 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("public_certificate_not_after", null);
             }
-            if (!this.attributes.ContainsKey("private_key_password_md5"))
-            {
-                this.attributes.Add("private_key_password_md5", null);
-            }
             if (!this.attributes.ContainsKey("private_key"))
             {
                 this.attributes.Add("private_key", null);
@@ -305,16 +301,6 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["public_certificate_not_after"]; }
             set { attributes["public_certificate_not_after"] = value; unsaved.Add("public_certificate_not_after"); }
-        }
-
-        /// <summary>
-        /// MD5 hash of private key password used for message security.
-        /// </summary>
-        [JsonPropertyName("private_key_password_md5")]
-        public string PrivateKeyPasswordMd5
-        {
-            get { return (string)attributes["private_key_password_md5"]; }
-            set { attributes["private_key_password_md5"] = value; unsaved.Add("private_key_password_md5"); }
         }
 
         /// <summary>

@@ -44,7 +44,7 @@ namespace FilesContractTests.Records
         {
             foreach (JsonObject record in records)
             {
-                Simulator.Conforms(record, "GpgKey", ("id", "int64"), ("workspace_id", "int64"), ("expires_at", "date-time"), ("name", "string"), ("partner_id", "int64"), ("partner_name", "string"), ("user_id", "int64"), ("status", "string"), ("status_message", "string"), ("public_key_md5", "string"), ("private_key_md5", "string"), ("generated_public_key", "string"), ("generated_private_key", "string"), ("private_key_password_md5", "string"));
+                Simulator.Conforms(record, "GpgKey", ("id", "int64"), ("workspace_id", "int64"), ("expires_at", "date-time"), ("name", "string"), ("partner_id", "int64"), ("partner_name", "string"), ("user_id", "int64"), ("status", "string"), ("status_message", "string"), ("public_key_md5", "string"), ("private_key_md5", "string"), ("generated_public_key", "string"), ("generated_private_key", "string"));
             }
             return records;
         }
@@ -71,7 +71,6 @@ namespace FilesContractTests.Records
             Simulator.Same(record, "private_key_md5", model.PrivateKeyMd5, what);
             Simulator.Same(record, "generated_public_key", model.GeneratedPublicKey, what);
             Simulator.Same(record, "generated_private_key", model.GeneratedPrivateKey, what);
-            Simulator.Same(record, "private_key_password_md5", model.PrivateKeyPasswordMd5, what);
         }
 
         [TestMethod]

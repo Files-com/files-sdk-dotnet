@@ -92,10 +92,6 @@ namespace FilesCom.Models
             {
                 this.attributes.Add("generated_private_key", null);
             }
-            if (!this.attributes.ContainsKey("private_key_password_md5"))
-            {
-                this.attributes.Add("private_key_password_md5", null);
-            }
             if (!this.attributes.ContainsKey("public_key"))
             {
                 this.attributes.Add("public_key", null);
@@ -307,16 +303,6 @@ namespace FilesCom.Models
         {
             get { return (string)attributes["generated_private_key"]; }
             set { attributes["generated_private_key"] = value; unsaved.Add("generated_private_key"); }
-        }
-
-        /// <summary>
-        /// GPG private key password. Only required for password protected keys.
-        /// </summary>
-        [JsonPropertyName("private_key_password_md5")]
-        public string PrivateKeyPasswordMd5
-        {
-            get { return (string)attributes["private_key_password_md5"]; }
-            set { attributes["private_key_password_md5"] = value; unsaved.Add("private_key_password_md5"); }
         }
 
         /// <summary>
