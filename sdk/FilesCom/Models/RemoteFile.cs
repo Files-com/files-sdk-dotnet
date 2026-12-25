@@ -1058,7 +1058,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// User ID of the User who created the file/folder
+        /// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_id")]
         public Nullable<Int64> CreatedById
@@ -1068,7 +1068,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the API key that created the file/folder
+        /// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_api_key_id")]
         public Nullable<Int64> CreatedByApiKeyId
@@ -1078,7 +1078,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the AS2 Incoming Message that created the file/folder
+        /// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_as2_incoming_message_id")]
         public Nullable<Int64> CreatedByAs2IncomingMessageId
@@ -1088,7 +1088,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Automation that created the file/folder
+        /// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_automation_id")]
         public Nullable<Int64> CreatedByAutomationId
@@ -1098,7 +1098,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Bundle Registration that created the file/folder
+        /// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_bundle_registration_id")]
         public Nullable<Int64> CreatedByBundleRegistrationId
@@ -1108,7 +1108,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Inbox that created the file/folder
+        /// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_inbox_id")]
         public Nullable<Int64> CreatedByInboxId
@@ -1118,7 +1118,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Remote Server that created the file/folder
+        /// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_remote_server_id")]
         public Nullable<Int64> CreatedByRemoteServerId
@@ -1128,7 +1128,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Sync that created the file/folder
+        /// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("created_by_sync_id")]
         public Nullable<Int64> CreatedBySyncId
@@ -1189,7 +1189,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// User ID of the User who last modified the file/folder
+        /// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_id")]
         public Nullable<Int64> LastModifiedById
@@ -1199,7 +1199,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the API key that last modified the file/folder
+        /// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_api_key_id")]
         public Nullable<Int64> LastModifiedByApiKeyId
@@ -1209,7 +1209,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Automation that last modified the file/folder
+        /// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_automation_id")]
         public Nullable<Int64> LastModifiedByAutomationId
@@ -1219,7 +1219,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Bundle Registration that last modified the file/folder
+        /// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_bundle_registration_id")]
         public Nullable<Int64> LastModifiedByBundleRegistrationId
@@ -1229,7 +1229,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Remote Server that last modified the file/folder
+        /// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_remote_server_id")]
         public Nullable<Int64> LastModifiedByRemoteServerId
@@ -1239,7 +1239,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// ID of the Sync that last modified the file/folder
+        /// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         [JsonPropertyName("last_modified_by_sync_id")]
         public Nullable<Int64> LastModifiedBySyncId
