@@ -67,7 +67,7 @@
 * `id` / `Id`  (Nullable<Int64>): SIEM HTTP Destination ID
 * `name` / `Name`  (string): Name for this Destination
 * `destination_type` / `DestinationType`  (string): Destination Type
-* `destination_url` / `DestinationUrl`  (string): Destination Url
+* `destination_url` / `DestinationUrl`  (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 * `file_destination_path` / `FileDestinationPath`  (string): Applicable only for destination type: file. Destination folder path on Files.com.
 * `file_format` / `FileFormat`  (string): Applicable only for destination type: file. Generated file format.
 * `file_interval_minutes` / `FileIntervalMinutes`  (Nullable<Int64>): Applicable only for destination type: file. Interval, in minutes, between file deliveries.
@@ -241,7 +241,7 @@ Task<SiemHttpDestination> client.SiemHttpDestinations.CreateAsync(
 * `exavault_api_request_send_enabled` (bool): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (bool): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (string): Required - Destination Type
-* `destination_url` (string): Destination Url
+* `destination_url` (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---
@@ -271,7 +271,7 @@ Task client.SiemHttpDestinations.SendTestEntryAsync(
 
 * `siem_http_destination_id` (Nullable<Int64>): SIEM HTTP Destination ID
 * `destination_type` (string): Destination Type
-* `destination_url` (string): Destination Url
+* `destination_url` (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 * `name` (string): Name for this Destination
 * `additional_headers` (object): Additional HTTP Headers included in calls to the destination URL
 * `sending_active` (bool): Whether this SIEM HTTP Destination is currently being sent to or not
@@ -363,7 +363,7 @@ Task<SiemHttpDestination> client.SiemHttpDestinations.UpdateAsync(
 * `exavault_api_request_send_enabled` (bool): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (bool): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (string): Destination Type
-* `destination_url` (string): Destination Url
+* `destination_url` (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---
@@ -471,7 +471,7 @@ When it succeeds, the object takes the attributes Files.com returns. The `SiemHt
 * `exavault_api_request_send_enabled` (bool): Whether or not sending is enabled for exavault_api_request logs.
 * `settings_change_send_enabled` (bool): Whether or not sending is enabled for settings_change logs.
 * `destination_type` (string): Destination Type
-* `destination_url` (string): Destination Url
+* `destination_url` (string): Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 
 
 ---

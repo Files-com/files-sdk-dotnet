@@ -7,7 +7,7 @@
   },
   "schema": {
     "name": "swagger_doc-production.json",
-    "sha256": "dc0e7496db15c16f447b5cf66c680682e943e0b827f3e211dd6300707a0ab42a"
+    "sha256": "96423a9f9b19f43c1d6a29cc630e2f1f1906ccef612ba384a6e750c4129bdb79"
   },
   "profile": "api-scenarios-canonical",
   "tests": "FilesApiScenarioTests.ApiScenarioTests",

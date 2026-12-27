@@ -792,7 +792,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// LDAP host
+        /// LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         [JsonInclude]
         [JsonPropertyName("ldap_host")]
@@ -803,7 +803,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         [JsonInclude]
         [JsonPropertyName("ldap_host_2")]
@@ -814,7 +814,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         [JsonInclude]
         [JsonPropertyName("ldap_host_3")]
@@ -825,7 +825,7 @@ namespace FilesCom.Models
         }
 
         /// <summary>
-        /// LDAP port
+        /// LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
         /// </summary>
         [JsonInclude]
         [JsonPropertyName("ldap_port")]

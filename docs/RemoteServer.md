@@ -107,7 +107,7 @@
 * `max_connections` / `MaxConnections`  (Nullable<Int64>): Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
 * `pin_to_site_region` / `PinToSiteRegion`  (bool): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 * `pinned_region` / `PinnedRegion`  (string): If set, all communications with this remote server are made through the provided region.
-* `remote_server_credential_id` / `RemoteServerCredentialId`  (Nullable<Int64>): ID of Remote Server Credential, if applicable.
+* `remote_server_credential_id` / `RemoteServerCredentialId`  (Nullable<Int64>): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 * `s3_bucket` / `S3Bucket`  (string): S3 bucket name
 * `s3_region` / `S3Region`  (string): S3 region
 * `s3_kms_key_id` / `S3KmsKeyId`  (string): ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
@@ -404,7 +404,7 @@ Task<RemoteServer> client.RemoteServers.CreateAsync(
 * `pin_to_site_region` (bool): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 * `port` (Nullable<Int64>): Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 * `upload_staging_path` (string): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.
-* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable.
+* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 * `s3_assume_role_arn` (string): AWS IAM Role ARN for AssumeRole authentication.
 * `s3_assume_role_duration_seconds` (Nullable<Int64>): Session duration in seconds for AssumeRole authentication (900-43200).
 * `s3_bucket` (string): S3 bucket name
@@ -546,7 +546,7 @@ Task<RemoteServer> client.RemoteServers.UpdateAsync(
 * `pin_to_site_region` (bool): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 * `port` (Nullable<Int64>): Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 * `upload_staging_path` (string): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.
-* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable.
+* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 * `s3_assume_role_arn` (string): AWS IAM Role ARN for AssumeRole authentication.
 * `s3_assume_role_duration_seconds` (Nullable<Int64>): Session duration in seconds for AssumeRole authentication (900-43200).
 * `s3_bucket` (string): S3 bucket name
@@ -782,7 +782,7 @@ When it succeeds, the object takes the attributes Files.com returns. The `Remote
 * `pin_to_site_region` (bool): If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 * `port` (Nullable<Int64>): Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 * `upload_staging_path` (string): Upload staging path.  Applies to SFTP only.  If a path is provided here, files will first be uploaded to this path on the remote folder and the moved into the final correct path via an SFTP move command.  This is required by some remote MFT systems to emulate atomic uploads, which are otherwise not supoprted by SFTP.
-* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable.
+* `remote_server_credential_id` (Nullable<Int64>): ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 * `s3_assume_role_arn` (string): AWS IAM Role ARN for AssumeRole authentication.
 * `s3_assume_role_duration_seconds` (Nullable<Int64>): Session duration in seconds for AssumeRole authentication (900-43200).
 * `s3_bucket` (string): S3 bucket name
