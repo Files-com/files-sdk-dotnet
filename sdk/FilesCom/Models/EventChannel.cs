@@ -210,7 +210,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.
@@ -228,7 +227,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.
@@ -265,10 +263,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("description", out parameterValue) && !(parameterValue is string))
             {
@@ -362,8 +356,8 @@ namespace FilesCom.Models
         }
 
 
-        private static readonly string[] CreateParameterNames = { "name", "workspace_id", "description", "enabled", "default_channel" };
-        private static readonly string[] UpdateParameterNames = { "id", "name", "workspace_id", "description", "enabled", "default_channel" };
+        private static readonly string[] CreateParameterNames = { "name", "description", "enabled", "default_channel", "workspace_id" };
+        private static readonly string[] UpdateParameterNames = { "id", "name", "description", "enabled", "default_channel" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -552,10 +546,10 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name (required) - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.
+        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -588,10 +582,6 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
             }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
-            }
             if (parameters.TryGetValue("description", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: description is null, which cannot be sent" : "Bad parameter: description must be of type string", "description");
@@ -604,6 +594,10 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: default_channel is null, which cannot be sent" : "Bad parameter: default_channel must be of type bool", "default_channel");
             }
+            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
+            }
 
             string responseJson = await FilesClient.SendStringRequest(context, $"/event_channels", System.Net.Http.HttpMethod.Post, parameters, options, cancellationToken);
 
@@ -613,7 +607,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.
@@ -661,10 +654,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("description", out parameterValue) && !(parameterValue is string))
             {

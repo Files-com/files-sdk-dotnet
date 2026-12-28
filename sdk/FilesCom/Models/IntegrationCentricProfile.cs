@@ -175,7 +175,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   expected_remote_servers - array(object) - Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         /// </summary>
@@ -192,7 +191,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   expected_remote_servers - array(object) - Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         /// </summary>
@@ -228,10 +226,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("expected_remote_servers", out parameterValue) && !(parameterValue is object[]))
             {
@@ -322,7 +316,7 @@ namespace FilesCom.Models
 
 
         private static readonly string[] CreateParameterNames = { "name", "expected_remote_servers", "workspace_id", "use_for_all_users" };
-        private static readonly string[] UpdateParameterNames = { "id", "name", "workspace_id", "expected_remote_servers", "use_for_all_users" };
+        private static readonly string[] UpdateParameterNames = { "id", "name", "expected_remote_servers", "use_for_all_users" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -590,7 +584,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   expected_remote_servers - array(object) - Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         /// </summary>
@@ -637,10 +630,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("expected_remote_servers", out parameterValue) && !(parameterValue is object[]))
             {

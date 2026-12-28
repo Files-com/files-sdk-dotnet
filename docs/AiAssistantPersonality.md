@@ -145,7 +145,6 @@ Task<AiAssistantPersonality> client.AiAssistantPersonalities.UpdateAsync(
 * `name` (string): AI Assistant Personality name.
 * `system_prompt` (string): System prompt injected into the in-app AI Assistant.
 * `use_by_default` (bool): Whether this personality is the default personality for the Workspace.
-* `workspace_id` (Nullable<Int64>): Workspace ID. `0` means the default workspace.
 
 
 ---
@@ -189,7 +188,6 @@ parameters.Add("apply_to_all_workspaces", false);
 parameters.Add("name", "Concise Assistant");
 parameters.Add("system_prompt", "Respond as a concise operations assistant.");
 parameters.Add("use_by_default", false);
-parameters.Add("workspace_id", 0L);
 
 await aiAssistantPersonality.Update(parameters);
 ```
@@ -204,7 +202,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `AiAssi
 * `name` (string): AI Assistant Personality name.
 * `system_prompt` (string): System prompt injected into the in-app AI Assistant.
 * `use_by_default` (bool): Whether this personality is the default personality for the Workspace.
-* `workspace_id` (Nullable<Int64>): Workspace ID. `0` means the default workspace.
 
 
 ---

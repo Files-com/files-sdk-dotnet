@@ -141,7 +141,6 @@ namespace FilesCom.Operations
         ///   name - string - AI Assistant Personality name.
         ///   system_prompt - string - System prompt injected into the in-app AI Assistant.
         ///   use_by_default - boolean - Whether this personality is the default personality for the Workspace.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="id">Ai Assistant Personality ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>

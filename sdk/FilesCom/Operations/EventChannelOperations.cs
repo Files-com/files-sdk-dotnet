@@ -117,10 +117,10 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   name (required) - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.
+        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -138,7 +138,6 @@ namespace FilesCom.Operations
         /// <summary>
         /// Parameters:
         ///   name - string - Event Channel name.
-        ///   workspace_id - int64 - Workspace ID. 0 means the default workspace.
         ///   description - string - Event Channel description.
         ///   enabled - boolean - Whether this Event Channel can dispatch events.
         ///   default_channel - boolean - Whether this Event Channel is the default destination for newly published events.

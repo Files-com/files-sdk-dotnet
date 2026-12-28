@@ -140,7 +140,6 @@ Task<DesktopConfigurationProfile> client.DesktopConfigurationProfiles.UpdateAsyn
 
 * `id` (Nullable<Int64>): Required - Desktop Configuration Profile ID.
 * `name` (string): Profile name
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `mount_mappings` (object): Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
 * `use_for_all_users` (bool): Whether this profile applies to all users in the Workspace by default
 * `disable_drive_mounting` (bool): Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -184,7 +183,6 @@ var desktopConfigurationProfile = await DesktopConfigurationProfile.Find(1L);
 var parameters = new Dictionary<string, object>();
 
 parameters.Add("name", "North America Desktop Profile");
-parameters.Add("workspace_id", 1L);
 parameters.Add("mount_mappings", new Dictionary<string, object> { { "W", "Americas" } });
 parameters.Add("use_for_all_users", false);
 parameters.Add("disable_drive_mounting", false);
@@ -199,7 +197,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `Deskto
 
 * `id` (Nullable<Int64>): Required - Desktop Configuration Profile ID.
 * `name` (string): Profile name
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `mount_mappings` (object): Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
 * `use_for_all_users` (bool): Whether this profile applies to all users in the Workspace by default
 * `disable_drive_mounting` (bool): Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile

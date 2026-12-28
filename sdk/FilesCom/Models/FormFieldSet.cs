@@ -264,7 +264,6 @@ namespace FilesCom.Models
         /// Parameters:
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
@@ -284,7 +283,6 @@ namespace FilesCom.Models
         /// Parameters:
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
@@ -326,10 +324,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("require_complete_metadata_capture", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: require_complete_metadata_capture is null, which cannot be sent" : "Bad parameter: require_complete_metadata_capture must be of type bool", "require_complete_metadata_capture");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("skip_email", out parameterValue) && !(parameterValue is bool))
             {
@@ -427,8 +421,8 @@ namespace FilesCom.Models
         }
 
 
-        private static readonly string[] CreateParameterNames = { "user_id", "title", "require_complete_metadata_capture", "workspace_id", "skip_email", "skip_name", "skip_company", "form_fields" };
-        private static readonly string[] UpdateParameterNames = { "id", "title", "require_complete_metadata_capture", "workspace_id", "skip_email", "skip_name", "skip_company", "form_fields" };
+        private static readonly string[] CreateParameterNames = { "user_id", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company", "form_fields", "workspace_id" };
+        private static readonly string[] UpdateParameterNames = { "id", "title", "require_complete_metadata_capture", "skip_email", "skip_name", "skip_company", "form_fields" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -632,11 +626,11 @@ namespace FilesCom.Models
         ///   user_id - int64 - User ID.  Provide a value of `0` to operate the current session's user.
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
         ///   form_fields - array(object)
+        ///   workspace_id - int64 - Workspace ID
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -673,10 +667,6 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: require_complete_metadata_capture is null, which cannot be sent" : "Bad parameter: require_complete_metadata_capture must be of type bool", "require_complete_metadata_capture");
             }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
-            }
             if (parameters.TryGetValue("skip_email", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: skip_email is null, which cannot be sent" : "Bad parameter: skip_email must be of type bool", "skip_email");
@@ -693,6 +683,10 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: form_fields is null, which cannot be sent" : "Bad parameter: form_fields must be of type object[]", "form_fields");
             }
+            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
+            }
 
             string responseJson = await FilesClient.SendStringRequest(context, $"/form_field_sets", System.Net.Http.HttpMethod.Post, parameters, options, cancellationToken);
 
@@ -703,7 +697,6 @@ namespace FilesCom.Models
         /// Parameters:
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
@@ -756,10 +749,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("require_complete_metadata_capture", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: require_complete_metadata_capture is null, which cannot be sent" : "Bad parameter: require_complete_metadata_capture must be of type bool", "require_complete_metadata_capture");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("skip_email", out parameterValue) && !(parameterValue is bool))
             {

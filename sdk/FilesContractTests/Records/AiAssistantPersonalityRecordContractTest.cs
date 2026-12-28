@@ -119,11 +119,10 @@ namespace FilesContractTests.Records
             sent["name"] = "contract-name-2";
             sent["system_prompt"] = "contract-system_prompt-2";
             sent["use_by_default"] = false;
-            sent["workspace_id"] = (Int64)8;
             AiAssistantPersonality updated = await Simulator.Sdk(operation).AiAssistantPersonalities.UpdateAsync((long)record["id"], sent);
-            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["system_prompt"] = "string", ["use_by_default"] = "boolean", ["workspace_id"] = "number" });
+            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["apply_to_all_workspaces"] = "boolean", ["name"] = "string", ["system_prompt"] = "string", ["use_by_default"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            Simulator.Kept(sent, now, "AiAssistantPersonality.update", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id");
+            Simulator.Kept(sent, now, "AiAssistantPersonality.update", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default");
             AssertModel(now, updated, "AiAssistantPersonality.update");
         }
 

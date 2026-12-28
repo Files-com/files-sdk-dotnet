@@ -140,7 +140,6 @@ Task<IntegrationCentricProfile> client.IntegrationCentricProfiles.UpdateAsync(
 
 * `id` (Nullable<Int64>): Required - Integration Centric Profile ID.
 * `name` (string): Profile name
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `expected_remote_servers` (object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
 * `use_for_all_users` (bool): Whether this profile applies to all users in the Workspace by default
 
@@ -183,7 +182,6 @@ var integrationCentricProfile = await IntegrationCentricProfile.Find(1L);
 var parameters = new Dictionary<string, object>();
 
 parameters.Add("name", "Business Systems Onboarding");
-parameters.Add("workspace_id", 1L);
 parameters.Add("expected_remote_servers", new object[] { new Dictionary<string, object> { { "server_type", "dropbox" }, { "name", "Dropbox" } } });
 parameters.Add("use_for_all_users", false);
 
@@ -197,7 +195,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `Integr
 
 * `id` (Nullable<Int64>): Required - Integration Centric Profile ID.
 * `name` (string): Profile name
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `expected_remote_servers` (object[]): Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
 * `use_for_all_users` (bool): Whether this profile applies to all users in the Workspace by default
 

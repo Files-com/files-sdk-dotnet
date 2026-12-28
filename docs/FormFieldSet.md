@@ -129,11 +129,11 @@ Task<FormFieldSet> client.FormFieldSets.CreateAsync(
 * `user_id` (Nullable<Int64>): User ID.  Provide a value of `0` to operate the current session's user.
 * `title` (string): Title to be displayed
 * `require_complete_metadata_capture` (bool): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `skip_email` (bool): Skip validating form email
 * `skip_name` (bool): Skip validating form name
 * `skip_company` (bool): Skip validating company
 * `form_fields` (object[]): 
+* `workspace_id` (Nullable<Int64>): Workspace ID
 
 
 ---
@@ -164,7 +164,6 @@ Task<FormFieldSet> client.FormFieldSets.UpdateAsync(
 * `id` (Nullable<Int64>): Required - Form Field Set ID.
 * `title` (string): Title to be displayed
 * `require_complete_metadata_capture` (bool): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `skip_email` (bool): Skip validating form email
 * `skip_name` (bool): Skip validating form name
 * `skip_company` (bool): Skip validating company
@@ -210,7 +209,6 @@ var parameters = new Dictionary<string, object>();
 
 parameters.Add("title", "Sample Form Title");
 parameters.Add("require_complete_metadata_capture", false);
-parameters.Add("workspace_id", 1L);
 parameters.Add("skip_email", false);
 parameters.Add("skip_name", false);
 parameters.Add("skip_company", false);
@@ -227,7 +225,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `FormFi
 * `id` (Nullable<Int64>): Required - Form Field Set ID.
 * `title` (string): Title to be displayed
 * `require_complete_metadata_capture` (bool): Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-* `workspace_id` (Nullable<Int64>): Workspace ID
 * `skip_email` (bool): Skip validating form email
 * `skip_name` (bool): Skip validating form name
 * `skip_company` (bool): Skip validating company

@@ -113,13 +113,12 @@ namespace FilesContractTests.Records
             JsonObject record = (await RecordsAsync(1))[0];
             Dictionary<string, object> sent = new Dictionary<string, object> { };
             sent["name"] = "contract-name-2";
-            sent["workspace_id"] = (Int64)8;
             sent["use_for_all_users"] = false;
             sent["disable_drive_mounting"] = false;
             DesktopConfigurationProfile updated = await Simulator.Sdk(operation).DesktopConfigurationProfiles.UpdateAsync((long)record["id"], sent);
-            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["use_for_all_users"] = "boolean", ["disable_drive_mounting"] = "boolean" });
+            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["use_for_all_users"] = "boolean", ["disable_drive_mounting"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            Simulator.Kept(sent, now, "DesktopConfigurationProfile.update", "name", "workspace_id", "use_for_all_users", "disable_drive_mounting");
+            Simulator.Kept(sent, now, "DesktopConfigurationProfile.update", "name", "use_for_all_users", "disable_drive_mounting");
             AssertModel(now, updated, "DesktopConfigurationProfile.update");
         }
 

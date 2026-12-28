@@ -109,10 +109,10 @@ Task<EventChannel> client.EventChannels.CreateAsync(
 ### Parameters
 
 * `name` (string): Required - Event Channel name.
-* `workspace_id` (Nullable<Int64>): Workspace ID. 0 means the default workspace.
 * `description` (string): Event Channel description.
 * `enabled` (bool): Whether this Event Channel can dispatch events.
 * `default_channel` (bool): Whether this Event Channel is the default destination for newly published events.
+* `workspace_id` (Nullable<Int64>): Workspace ID. 0 means the default workspace.
 
 
 ---
@@ -142,7 +142,6 @@ Task<EventChannel> client.EventChannels.UpdateAsync(
 
 * `id` (Nullable<Int64>): Required - Event Channel ID.
 * `name` (string): Event Channel name.
-* `workspace_id` (Nullable<Int64>): Workspace ID. 0 means the default workspace.
 * `description` (string): Event Channel description.
 * `enabled` (bool): Whether this Event Channel can dispatch events.
 * `default_channel` (bool): Whether this Event Channel is the default destination for newly published events.
@@ -186,7 +185,6 @@ var eventChannel = await EventChannel.Find(1L);
 var parameters = new Dictionary<string, object>();
 
 parameters.Add("name", "example");
-parameters.Add("workspace_id", 1L);
 parameters.Add("description", "example");
 parameters.Add("enabled", true);
 parameters.Add("default_channel", true);
@@ -201,7 +199,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `EventC
 
 * `id` (Nullable<Int64>): Required - Event Channel ID.
 * `name` (string): Event Channel name.
-* `workspace_id` (Nullable<Int64>): Workspace ID. 0 means the default workspace.
 * `description` (string): Event Channel description.
 * `enabled` (bool): Whether this Event Channel can dispatch events.
 * `default_channel` (bool): Whether this Event Channel is the default destination for newly published events.

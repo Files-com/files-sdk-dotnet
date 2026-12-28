@@ -213,7 +213,6 @@ namespace FilesCom.Models
         ///   name - string - AI Assistant Personality name.
         ///   system_prompt - string - System prompt injected into the in-app AI Assistant.
         ///   use_by_default - boolean - Whether this personality is the default personality for the Workspace.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <remarks>
@@ -231,7 +230,6 @@ namespace FilesCom.Models
         ///   name - string - AI Assistant Personality name.
         ///   system_prompt - string - System prompt injected into the in-app AI Assistant.
         ///   use_by_default - boolean - Whether this personality is the default personality for the Workspace.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="cancellationToken">Stops the request.</param>
@@ -277,10 +275,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("use_by_default", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: use_by_default is null, which cannot be sent" : "Bad parameter: use_by_default must be of type bool", "use_by_default");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
 
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
@@ -363,7 +357,7 @@ namespace FilesCom.Models
 
 
         private static readonly string[] CreateParameterNames = { "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id" };
-        private static readonly string[] UpdateParameterNames = { "id", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default", "workspace_id" };
+        private static readonly string[] UpdateParameterNames = { "id", "apply_to_all_workspaces", "name", "system_prompt", "use_by_default" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -620,7 +614,6 @@ namespace FilesCom.Models
         ///   name - string - AI Assistant Personality name.
         ///   system_prompt - string - System prompt injected into the in-app AI Assistant.
         ///   use_by_default - boolean - Whether this personality is the default personality for the Workspace.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="id">Ai Assistant Personality ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
@@ -677,10 +670,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("use_by_default", out parameterValue) && !(parameterValue is bool))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: use_by_default is null, which cannot be sent" : "Bad parameter: use_by_default must be of type bool", "use_by_default");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
 
             string responseJson = await FilesClient.SendStringRequest(context, $"/ai_assistant_personalities/{System.Uri.EscapeDataString(parameters["id"].ToString())}", new HttpMethod("PATCH"), parameters, options, cancellationToken);

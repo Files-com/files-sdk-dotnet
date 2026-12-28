@@ -180,7 +180,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   mount_mappings - object - Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         ///   disable_drive_mounting - boolean - Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -198,7 +197,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   mount_mappings - object - Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         ///   disable_drive_mounting - boolean - Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -235,10 +233,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("mount_mappings", out parameterValue) && !(parameterValue is object))
             {
@@ -333,7 +327,7 @@ namespace FilesCom.Models
 
 
         private static readonly string[] CreateParameterNames = { "name", "mount_mappings", "workspace_id", "use_for_all_users", "disable_drive_mounting" };
-        private static readonly string[] UpdateParameterNames = { "id", "name", "workspace_id", "mount_mappings", "use_for_all_users", "disable_drive_mounting" };
+        private static readonly string[] UpdateParameterNames = { "id", "name", "mount_mappings", "use_for_all_users", "disable_drive_mounting" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -587,7 +581,6 @@ namespace FilesCom.Models
         /// <summary>
         /// Parameters:
         ///   name - string - Profile name
-        ///   workspace_id - int64 - Workspace ID
         ///   mount_mappings - object - Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
         ///   use_for_all_users - boolean - Whether this profile applies to all users in the Workspace by default
         ///   disable_drive_mounting - boolean - Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -635,10 +628,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("name", out parameterValue) && !(parameterValue is string))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: name is null, which cannot be sent" : "Bad parameter: name must be of type string", "name");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
             if (parameters.TryGetValue("mount_mappings", out parameterValue) && !(parameterValue is object))
             {

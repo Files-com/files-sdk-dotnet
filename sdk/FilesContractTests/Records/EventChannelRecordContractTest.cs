@@ -34,7 +34,7 @@ namespace FilesContractTests.Records
             List<JsonObject> made = new List<JsonObject>();
             for (int i = 0; i < count; i++)
             {
-                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["name"] = "contract-name", ["workspace_id"] = (Int64)7, ["description"] = "contract-description", ["enabled"] = true, ["default_channel"] = true })));
+                made.Add(await Simulator.CreateRawAsync(ListPath, Simulator.Json(new Dictionary<string, object> { ["name"] = "contract-name", ["description"] = "contract-description", ["enabled"] = true, ["default_channel"] = true, ["workspace_id"] = (Int64)7 })));
             }
             return Conform(made.ToArray());
         }
@@ -73,11 +73,11 @@ namespace FilesContractTests.Records
         {
             string operation = await Simulator.RecordOperationAsync("EventChannel", "create");
             await Simulator.ResetAsync();
-            Dictionary<string, object> sent = new Dictionary<string, object> { ["name"] = "contract-name", ["workspace_id"] = (Int64)7, ["description"] = "contract-description", ["enabled"] = true, ["default_channel"] = true };
+            Dictionary<string, object> sent = new Dictionary<string, object> { ["name"] = "contract-name", ["description"] = "contract-description", ["enabled"] = true, ["default_channel"] = true, ["workspace_id"] = (Int64)7 };
             EventChannel created = await Simulator.Sdk(operation).EventChannels.CreateAsync(sent);
-            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["workspace_id"] = "number", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean" });
+            await Simulator.SdkRequestAsync(operation, 201, new JsonObject { ["name"] = "string", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean", ["workspace_id"] = "number" });
             JsonObject record = await Simulator.ReadRawAsync(ListPath, $"{ListPath}/{created.Id}", null, null);
-            Simulator.Kept(sent, record, "EventChannel.create", "name", "workspace_id", "description", "enabled", "default_channel");
+            Simulator.Kept(sent, record, "EventChannel.create", "name", "description", "enabled", "default_channel", "workspace_id");
             AssertModel(record, created, "EventChannel.create");
         }
 
@@ -116,14 +116,13 @@ namespace FilesContractTests.Records
             JsonObject record = (await RecordsAsync(1))[0];
             Dictionary<string, object> sent = new Dictionary<string, object> { };
             sent["name"] = "contract-name-2";
-            sent["workspace_id"] = (Int64)8;
             sent["description"] = "contract-description-2";
             sent["enabled"] = false;
             sent["default_channel"] = false;
             EventChannel updated = await Simulator.Sdk(operation).EventChannels.UpdateAsync((long)record["id"], sent);
-            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["workspace_id"] = "number", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean" });
+            await Simulator.SdkRequestAsync(operation, 200, new JsonObject { ["id"] = "number", ["name"] = "string", ["description"] = "string", ["enabled"] = "boolean", ["default_channel"] = "boolean" });
             JsonObject now = await Simulator.ReadRawAsync(ListPath, MemberPath(record), null, null);
-            Simulator.Kept(sent, now, "EventChannel.update", "name", "workspace_id", "description", "enabled", "default_channel");
+            Simulator.Kept(sent, now, "EventChannel.update", "name", "description", "enabled", "default_channel");
             AssertModel(now, updated, "EventChannel.update");
         }
 

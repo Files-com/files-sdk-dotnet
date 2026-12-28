@@ -117,11 +117,11 @@ namespace FilesCom.Operations
         ///   user_id - int64 - User ID.  Provide a value of `0` to operate the current session's user.
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
         ///   form_fields - array(object)
+        ///   workspace_id - int64 - Workspace ID
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -140,7 +140,6 @@ namespace FilesCom.Operations
         /// Parameters:
         ///   title - string - Title to be displayed
         ///   require_complete_metadata_capture - boolean - Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-        ///   workspace_id - int64 - Workspace ID
         ///   skip_email - boolean - Skip validating form email
         ///   skip_name - boolean - Skip validating form name
         ///   skip_company - boolean - Skip validating company
