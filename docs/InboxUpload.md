@@ -62,3 +62,5 @@ FilesList<InboxUpload> client.InboxUploads.List(
 * `filter_gteq` (object): If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.
 * `filter_lt` (object): If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.
 * `filter_lteq` (object): If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.
+* `inbox_id` (Nullable<Int64>): ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+* `inbox_registration_id` (Nullable<Int64>): ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.

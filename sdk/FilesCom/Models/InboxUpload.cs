@@ -132,6 +132,8 @@ namespace FilesCom.Models
         ///   filter_gteq - object - If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.
         ///   filter_lt - object - If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.
         ///   filter_lteq - object - If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.
+        ///   inbox_id - int64 - ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+        ///   inbox_registration_id - int64 - ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -154,6 +156,8 @@ namespace FilesCom.Models
         ///   filter_gteq - object - If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.
         ///   filter_lt - object - If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.
         ///   filter_lteq - object - If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.
+        ///   inbox_id - int64 - ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+        ///   inbox_registration_id - int64 - ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="options">Request options, such as api_key, session_id or workspace_id.</param>
@@ -208,6 +212,14 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("filter_lteq", out parameterValue) && !(parameterValue is object))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: filter_lteq is null, which cannot be sent" : "Bad parameter: filter_lteq must be of type object", "filter_lteq");
+            }
+            if (parameters.TryGetValue("inbox_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: inbox_id is null, which cannot be sent" : "Bad parameter: inbox_id must be of type Nullable<Int64>", "inbox_id");
+            }
+            if (parameters.TryGetValue("inbox_registration_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
+            {
+                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: inbox_registration_id is null, which cannot be sent" : "Bad parameter: inbox_registration_id must be of type Nullable<Int64>", "inbox_registration_id");
             }
 
             return new FilesList<InboxUpload>(client, $"/inbox_uploads", System.Net.Http.HttpMethod.Get, parameters, options);
