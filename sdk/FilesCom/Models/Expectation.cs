@@ -610,7 +610,6 @@ namespace FilesCom.Models
         ///   inactivity_interval - int64 - How many quiet seconds are required before final closure.
         ///   max_open_interval - int64 - Hard-stop duration in seconds for unscheduled expectations.
         ///   criteria - object - Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <remarks>
@@ -646,7 +645,6 @@ namespace FilesCom.Models
         ///   inactivity_interval - int64 - How many quiet seconds are required before final closure.
         ///   max_open_interval - int64 - Hard-stop duration in seconds for unscheduled expectations.
         ///   criteria - object - Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
         /// <param name="cancellationToken">Stops the request.</param>
@@ -765,10 +763,6 @@ namespace FilesCom.Models
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: criteria is null, which cannot be sent" : "Bad parameter: criteria must be of type object", "criteria");
             }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
-            }
 
             OperationContext context = new OperationContext(FilesClient.Bind(ref client), origin);
             // This operation's options, for its request and the objects it returns, unaffected by later SetOption calls.
@@ -850,7 +844,7 @@ namespace FilesCom.Models
 
 
         private static readonly string[] CreateParameterNames = { "name", "description", "path", "source", "exclude_pattern", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region", "schedule_time_exceptions", "lookback_interval", "late_acceptance_interval", "inactivity_interval", "max_open_interval", "criteria", "workspace_id" };
-        private static readonly string[] UpdateParameterNames = { "id", "name", "description", "path", "source", "exclude_pattern", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region", "schedule_time_exceptions", "lookback_interval", "late_acceptance_interval", "inactivity_interval", "max_open_interval", "criteria", "workspace_id" };
+        private static readonly string[] UpdateParameterNames = { "id", "name", "description", "path", "source", "exclude_pattern", "disabled", "trigger", "interval", "recurring_day", "recurring_days", "schedule_id", "schedule_days_of_week", "schedule_interval_minutes", "schedule_times_of_day", "schedule_time_zone", "holiday_region", "schedule_time_exceptions", "lookback_interval", "late_acceptance_interval", "inactivity_interval", "max_open_interval", "criteria" };
 
         /// <summary>
         /// Same as <see cref="SaveAsync"/>, without a cancellation token.
@@ -1275,7 +1269,6 @@ namespace FilesCom.Models
         ///   inactivity_interval - int64 - How many quiet seconds are required before final closure.
         ///   max_open_interval - int64 - Hard-stop duration in seconds for unscheduled expectations.
         ///   criteria - object - Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="id">Expectation ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>
@@ -1404,10 +1397,6 @@ namespace FilesCom.Models
             if (parameters.TryGetValue("criteria", out parameterValue) && !(parameterValue is object))
             {
                 throw new InvalidParameterException(parameterValue == null ? "Bad parameter: criteria is null, which cannot be sent" : "Bad parameter: criteria must be of type object", "criteria");
-            }
-            if (parameters.TryGetValue("workspace_id", out parameterValue) && !(parameterValue is Nullable<Int64>))
-            {
-                throw new InvalidParameterException(parameterValue == null ? "Bad parameter: workspace_id is null, which cannot be sent" : "Bad parameter: workspace_id must be of type Nullable<Int64>", "workspace_id");
             }
 
             string responseJson = await FilesClient.SendStringRequest(context, $"/expectations/{System.Uri.EscapeDataString(parameters["id"].ToString())}", new HttpMethod("PATCH"), parameters, options, cancellationToken);

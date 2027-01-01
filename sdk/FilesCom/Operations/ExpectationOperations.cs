@@ -194,7 +194,6 @@ namespace FilesCom.Operations
         ///   inactivity_interval - int64 - How many quiet seconds are required before final closure.
         ///   max_open_interval - int64 - Hard-stop duration in seconds for unscheduled expectations.
         ///   criteria - object - Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-        ///   workspace_id - int64 - Workspace ID. `0` means the default workspace.
         /// </summary>
         /// <param name="id">Expectation ID.</param>
         /// <param name="parameters">The operation's parameters listed in the summary, keyed by their API names.</param>

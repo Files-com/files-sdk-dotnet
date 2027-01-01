@@ -278,7 +278,6 @@ Task<Expectation> client.Expectations.UpdateAsync(
 * `inactivity_interval` (Nullable<Int64>): How many quiet seconds are required before final closure.
 * `max_open_interval` (Nullable<Int64>): Hard-stop duration in seconds for unscheduled expectations.
 * `criteria` (object): Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-* `workspace_id` (Nullable<Int64>): Workspace ID. `0` means the default workspace.
 
 
 ---
@@ -359,7 +358,6 @@ parameters.Add("late_acceptance_interval", 900L);
 parameters.Add("inactivity_interval", 300L);
 parameters.Add("max_open_interval", 43200L);
 parameters.Add("criteria", new Dictionary<string, object> { { "count", new Dictionary<string, object> { { "exact", 1 } } }, { "extensions", new object[] { "csv" } } });
-parameters.Add("workspace_id", 0L);
 
 await expectation.Update(parameters);
 ```
@@ -392,7 +390,6 @@ When it succeeds, the object takes the attributes Files.com returns. The `Expect
 * `inactivity_interval` (Nullable<Int64>): How many quiet seconds are required before final closure.
 * `max_open_interval` (Nullable<Int64>): Hard-stop duration in seconds for unscheduled expectations.
 * `criteria` (object): Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-* `workspace_id` (Nullable<Int64>): Workspace ID. `0` means the default workspace.
 
 
 ---
